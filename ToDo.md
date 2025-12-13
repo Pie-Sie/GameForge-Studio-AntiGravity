@@ -141,7 +141,7 @@ BATCH B: Bug Fixes & Stabilität
 └─► Phase 1.6: UI Navigation Documentation (4h) - ⏳ PENDING (NEU 2025-12-05)
 
 BATCH C: Core Features
-├─► Phase 2: Drop System (14h)
+├─► Phase 2: Drop System (14h) ✅ DONE (2025-12-13) - Tasks 2.3.1-2.3.6 Complete
 ├─► Phase 3: Progression System (11h)
 └─► Phase 4: Node-Reuse (5h)
 
@@ -171,6 +171,9 @@ DONE:
 ✅ FEATURE: RMB Widget Category Change - DONE (LibraryPanel, SuperAdmin only, Logic Graph Design)
 ✅ FEATURE: Interactive Duplicate Cleanup Script - DONE (scripts/cleanup-duplicate-widgets.ts)
 ✅ BUG-009: Custom Assets nicht in DB angezeigt - FIXED (getCustomAssetsFromDB() + DB Query + loadAsset DB Integration)
+✅ BUG-DROP-001: Duplicate Drop Node Imports - FIXED (ServiceInitializer.ts) - 2025-12-13
+✅ BUG-DROP-002: Node Duplication on F5 Reload - FIXED (NodeCreationService.ts) - 2025-12-13
+✅ ENHANCEMENT: DELETE Key Persistent Deletion - DONE (useLogicGraphKeyboard.ts 4-step process) - 2025-12-13
 
 **Geschätzte Gesamtzeit:** 109h (~14 Arbeitstage à 8h)
 
