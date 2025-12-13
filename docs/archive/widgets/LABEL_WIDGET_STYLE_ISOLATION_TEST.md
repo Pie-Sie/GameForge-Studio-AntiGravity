@@ -1,0 +1,1 @@
+(Moved) Label Widget Style Isolation Test - moved to docs/widgets.

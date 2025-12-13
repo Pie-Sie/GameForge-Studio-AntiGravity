@@ -1,0 +1,921 @@
+import React from 'react';
+import { NodeBase } from '../graph/NodeBase';
+import { LogicGraphGroupService } from '../services/logicgraph/LogicGraphGroupService';
+import { EventBus } from '../ecs/EventBus';
+import { LayerLibraryService } from '../services/logicgraph/LayerLibraryService';
+import { CanvasSessionService } from '../services/logicgraph/CanvasSessionService';
+import type { LayerItem } from '../services/logicgraph/types/LayerLibrary.types';
+
+interface Group {
+    id: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    name: string;
+    note?: string;
+    hidden?: boolean;
+    parentId?: string;
+    nodeIds?: string[]; // Static Container Model: Node membership array
+}
+
+interface LayersPanelProps {
+    groups: Group[];
+    nodes: NodeBase[];
+    onDeleteGroup: (groupId: string) => void;
+    onShowGroup: (groupId: string) => void;
+    onHideGroup: (groupId: string) => void;
+    projectId: string | null; // NEW: Required for LayerLibraryService
+}
+
+const LayersPanel: React.FC<LayersPanelProps> = ({ groups, nodes, onDeleteGroup, onShowGroup, onHideGroup, projectId }) => {
+    
+    // PHASE LG-ARCH-3: Services für 2-Layer Architektur
+    const layerLibrary = LayerLibraryService.getInstance();
+    const canvasSession = CanvasSessionService.getInstance();
+    const groupService = LogicGraphGroupService.getInstance();
+    
+    // PHASE LG-ARCH-3: Layer Library Items State (persistent data source)
+    const [layerItems, setLayerItems] = React.useState<LayerItem[]>([]);
+    
+    // Selection state (for groups and nodes)
+    const [selectedItems, setSelectedItems] = React.useState<Set<string>>(new Set());
+    const [draggedNodeId, setDraggedNodeId] = React.useState<string | null>(null);
+    const [draggedGroupId, setDraggedGroupId] = React.useState<string | null>(null);
+    
+    // FEATURE 5 (2025-11-20): Groups collapsed by default
+    // User: "im layer sind die Gruppen standart zugeklappt"
+    const [collapsedGroups, setCollapsedGroups] = React.useState<Set<string>>(new Set());
+    
+    // NEW (2025-11-23): Track which groups have info line visible (via (i) Icon)
+    const [visibleInfoGroups, setVisibleInfoGroups] = React.useState<Set<string>>(new Set());
+    
+    // BUG 3 FIX: Force update when lock state changes
+    const [lockRevision, setLockRevision] = React.useState(0);
+    
+    const [lockDragActive, setLockDragActive] = React.useState(false);
+    const containerRef = React.useRef<HTMLDivElement>(null);
+    
+    // PHASE LG-ARCH-3: Load LayerLibrary items on mount & projectId change
+    React.useEffect(() => {
+        if (!projectId) return;
+        
+        layerLibrary.setProjectId(projectId);
+        layerLibrary.load();
+        setLayerItems(layerLibrary.getAllItems());
+    }, [projectId]);
+    
+    // PHASE LG-ARCH-3: Listen to LayerLibrary changes (EventBus)
+    React.useEffect(() => {
+        const eventBus = EventBus.getInstance();
+        
+        const handleLibraryChange = () => {
+            setLayerItems(layerLibrary.getAllItems());
+        };
+        
+        eventBus.subscribe('layer:item-added', handleLibraryChange);
+        eventBus.subscribe('layer:item-removed', handleLibraryChange);
+        eventBus.subscribe('layer:item-updated', handleLibraryChange);
+        eventBus.subscribe('layer:status-changed', handleLibraryChange);
+        
+        return () => {
+            eventBus.unsubscribe('layer:item-added', handleLibraryChange);
+            eventBus.unsubscribe('layer:item-removed', handleLibraryChange);
+            eventBus.unsubscribe('layer:item-updated', handleLibraryChange);
+            eventBus.unsubscribe('layer:status-changed', handleLibraryChange);
+        };
+    }, []);
+    
+    // Auto-collapse new groups when they are created
+    React.useEffect(() => {
+        const currentGroupIds = new Set(layerItems.map(item => item.id));
+        const newGroupIds = Array.from(currentGroupIds).filter(id => !collapsedGroups.has(id));
+        
+        if (newGroupIds.length > 0) {
+            setCollapsedGroups(prev => {
+                const updated = new Set(prev);
+                newGroupIds.forEach(id => updated.add(id));
+                return updated;
+            });
+        }
+    }, [layerItems]);
+    
+    // Click outside to deselect
+    React.useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+                setSelectedItems(new Set());
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+    
+    // Listen to canvas selection changes
+    React.useEffect(() => {
+        const handleCanvasSelection = (e: Event) => {
+            const evt = e as CustomEvent<{ selectedNodeIds: string[] }>;
+            setSelectedItems(new Set(evt.detail.selectedNodeIds));
+        };
+        window.addEventListener('canvas:selection-changed', handleCanvasSelection);
+        return () => window.removeEventListener('canvas:selection-changed', handleCanvasSelection);
+    }, []);
+    
+    // BUG 3 FIX: Listen to lock state changes to update icon
+    React.useEffect(() => {
+        const handleLockChange = () => {
+            setLockRevision(prev => prev + 1); // Trigger re-render
+        };
+        window.addEventListener('logicgraph:group-locked', handleLockChange);
+        return () => window.removeEventListener('logicgraph:group-locked', handleLockChange);
+    }, []);
+    
+    // NEW BUG FIX (2025-11-20): Listen to groups-updated event to sync hide/show icon state
+    React.useEffect(() => {
+        const handleGroupsUpdated = () => {
+            setLockRevision(prev => prev + 1); // Trigger re-render to update icons
+        };
+        window.addEventListener('logicgraph:groups-updated', handleGroupsUpdated);
+        return () => window.removeEventListener('logicgraph:groups-updated', handleGroupsUpdated);
+    }, []);
+    
+    // NEW BUG FIX (2025-11-20): Listen to groups-updated event to sync hide/show icon state
+    React.useEffect(() => {
+        const handleGroupsUpdated = () => {
+            setLockRevision(prev => prev + 1); // Trigger re-render to update icons
+        };
+        window.addEventListener('logicgraph:groups-updated', handleGroupsUpdated);
+        return () => window.removeEventListener('logicgraph:groups-updated', handleGroupsUpdated);
+    }, []);
+    
+    // BUG-LG-012 FIX (2025-11-23): Keyboard Delete Handler for selected groups
+    React.useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            // Edge Case: Ignore if lock drag is active
+            if (lockDragActive) return;
+            
+            // Check if Delete or Backspace key pressed
+            if (e.key === 'Delete' || e.key === 'Backspace') {
+                // Get selected groups (filter out nodes)
+                const selectedGroupIds = Array.from(selectedItems).filter(id => 
+                    groups.some(g => g.id === id)
+                );
+                
+                // Delete each selected group
+                if (selectedGroupIds.length > 0) {
+                    console.log('[LayersPanel] Delete key pressed - removing groups:', selectedGroupIds);
+                    selectedGroupIds.forEach(groupId => {
+                        onDeleteGroup(groupId);
+                    });
+                    
+                    // Clear selection after delete
+                    setSelectedItems(new Set());
+                    
+                    // Prevent default browser behavior (e.g., browser back navigation)
+                    e.preventDefault();
+                }
+            }
+        };
+        
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [selectedItems, lockDragActive, groups, onDeleteGroup]);
+    
+    // Handle item click (node or group)
+    const handleItemClick = (id: string, isGroup: boolean, e: React.MouseEvent) => {
+        e.stopPropagation();
+        
+        if (e.shiftKey) {
+            // Multi-select: toggle
+            const newSelected = new Set(selectedItems);
+            if (newSelected.has(id)) {
+                newSelected.delete(id);
+            } else {
+                newSelected.add(id);
+            }
+            setSelectedItems(newSelected);
+        } else {
+            // Single select
+            setSelectedItems(new Set([id]));
+        }
+        
+        // Notify canvas of selection change
+        if (!isGroup) {
+            window.dispatchEvent(new CustomEvent('layer:node-selected', { detail: { nodeId: id, shiftKey: e.shiftKey } }));
+        } else {
+            window.dispatchEvent(new CustomEvent('layer:group-selected', { detail: { groupId: id, shiftKey: e.shiftKey } }));
+        }
+    };
+    
+    // Handle grouping selected groups (create parent group)
+    const handleGroupSelected = () => {
+        const selectedGroupIds = Array.from(selectedItems).filter(id => groups.some(g => g.id === id));
+        if (selectedGroupIds.length < 2) return;
+        window.dispatchEvent(new CustomEvent('layer:group-groups', { detail: { groupIds: selectedGroupIds } }));
+        setSelectedItems(new Set());
+    };
+    
+    // Toggle group collapse
+    const handleToggleCollapse = (groupId: string, e: React.MouseEvent) => {
+        e.stopPropagation();
+        
+        // CRITICAL FIX (2025-11-22): Sync collapse state mit LogicGraphGroupService
+        // Problem VORHER: LayersPanel hatte eigenen React State (collapsedGroups Set)
+        // → group.collapsed im Service war undefined
+        // → CollisionDetectionService nutzte falsche Bounds (expanded statt collapsed)
+        // Lösung: toggleCollapse() im Service aufrufen (ändert group.collapsed + width/height)
+        const groupService = LogicGraphGroupService.getInstance();
+        groupService.toggleCollapse(groupId);
+        
+        // React State weiterhin für UI-Rendering (Chevron Animation, Child-Hiding)
+        setCollapsedGroups(prev => {
+            const newSet = new Set(prev);
+            if (newSet.has(groupId)) {
+                newSet.delete(groupId);
+            } else {
+                newSet.add(groupId);
+            }
+            return newSet;
+        });
+    };
+    
+    // Lock drag handlers (paint-style toggle)
+    const handleLockMouseDown = (groupId: string, e: React.MouseEvent) => {
+        e.stopPropagation();
+        e.preventDefault();
+        setLockDragActive(true);
+        window.dispatchEvent(new CustomEvent('layer:toggle-lock', { detail: { groupId } }));
+    };
+    
+    const handleLockMouseEnter = (groupId: string) => {
+        if (lockDragActive) {
+            window.dispatchEvent(new CustomEvent('layer:toggle-lock', { detail: { groupId } }));
+        }
+    };
+    
+    React.useEffect(() => {
+        const handleMouseUp = () => setLockDragActive(false);
+        document.addEventListener('mouseup', handleMouseUp);
+        return () => document.removeEventListener('mouseup', handleMouseUp);
+    }, []);
+    
+    // CRITICAL FIX (2025-11-22): Sync collapse state from Service to React State
+    // When group collapsed via Canvas (LogicGraphGroups.tsx) → update LayersPanel UI
+    React.useEffect(() => {
+        const eventBus = EventBus.getInstance();
+        const groupService = LogicGraphGroupService.getInstance();
+        
+        const handleGroupCollapsed = (data: { groupId: string; collapsed: boolean }) => {
+            setCollapsedGroups(prev => {
+                const newSet = new Set(prev);
+                if (data.collapsed) {
+                    newSet.add(data.groupId);
+                } else {
+                    newSet.delete(data.groupId);
+                }
+                return newSet;
+            });
+        };
+        
+        const handleGroupExpanded = (data: any) => {
+            setCollapsedGroups(prev => {
+                const newSet = new Set(prev);
+                newSet.delete(data.groupId);
+                return newSet;
+            });
+        };
+        
+        eventBus.subscribe('logicgraph:group-collapsed', handleGroupCollapsed);
+        eventBus.subscribe('logicgraph:group-expanded', handleGroupExpanded);
+        
+        return () => {
+            eventBus.unsubscribe('logicgraph:group-collapsed', handleGroupCollapsed);
+            eventBus.unsubscribe('logicgraph:group-expanded', handleGroupExpanded);
+        };
+    }, []);
+    
+    // PHASE LG-ARCH-3: Load/Unload from Canvas
+    const handleLoadToCanvas = (layerItemId: string) => {
+        const item = canvasSession.loadItem(layerItemId);
+        if (item) {
+            console.log(`[LayersPanel] Loaded item ${layerItemId} to canvas:`, item);
+            setLockRevision(prev => prev + 1); // Update UI to show badge change
+        } else {
+            console.warn(`[LayersPanel] Failed to load item ${layerItemId} to canvas`);
+        }
+    };
+    
+    const handleUnloadFromCanvas = (layerItemId: string) => {
+        const canvasItemId = canvasSession.getCanvasItemId(layerItemId);
+        if (canvasItemId) {
+            const success = canvasSession.unloadItem(canvasItemId);
+            if (success) {
+                console.log(`[LayersPanel] Unloaded item ${layerItemId} from canvas`);
+                setLockRevision(prev => prev + 1); // Update UI to show badge change
+            }
+        }
+    };
+    
+    // Drag & Drop handlers
+    const handleNodeDragStart = (nodeId: string, e: React.DragEvent) => {
+        e.stopPropagation();
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('layer:node', nodeId);
+        setDraggedNodeId(nodeId);
+    };
+    
+    const handleGroupDragStart = (groupId: string, e: React.DragEvent) => {
+        e.stopPropagation();
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('layer:group', groupId);
+        setDraggedGroupId(groupId);
+    };
+    
+    const handleGroupDragOver = (groupId: string, e: React.DragEvent) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+    };
+    
+    const handleGroupDrop = (targetGroupId: string, e: React.DragEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const nodeId = e.dataTransfer.getData('layer:node');
+        const groupId = e.dataTransfer.getData('layer:group');
+        
+        if (nodeId && nodeId !== targetGroupId) {
+            window.dispatchEvent(new CustomEvent('layer:node-dropped-to-group', { detail: { nodeId, groupId: targetGroupId } }));
+        } else if (groupId && groupId !== targetGroupId) {
+            // Group dropped into another group -> set parentId
+            window.dispatchEvent(new CustomEvent('layer:group-dropped-to-group', { detail: { childGroupId: groupId, parentGroupId: targetGroupId } }));
+        }
+        
+        setDraggedNodeId(null);
+        setDraggedGroupId(null);
+    };
+    
+    const handleDragEnd = () => {
+        setDraggedNodeId(null);
+        setDraggedGroupId(null);
+    };
+    
+    const handleCanvasDrop = (e: React.DragEvent) => {
+        const groupId = e.dataTransfer.getData('layer:group');
+        if (groupId) {
+            // Group dropped to canvas -> remove parentId
+            window.dispatchEvent(new CustomEvent('layer:group-dropped-to-canvas', { detail: { groupId } }));
+        }
+    };
+
+    // PHASE LG-ARCH-3: Render Status Badge for Layer Items
+    const renderStatusBadge = (layerItemId: string) => {
+        const isLoaded = canvasSession.isLoaded(layerItemId);
+        const badgeStyle: React.CSSProperties = {
+            fontSize: 9,
+            padding: '2px 6px',
+            borderRadius: 3,
+            fontWeight: 'bold',
+            backgroundColor: isLoaded ? '#4caf50' : '#666',
+            color: '#fff',
+            marginLeft: 4
+        };
+        
+        return (
+            <span style={badgeStyle} title={isLoaded ? 'Loaded in Canvas' : 'Only in Library'}>
+                {isLoaded ? '🟢 Canvas' : '📚 Library'}
+            </span>
+        );
+    };
+
+    const getNodeBounds = (node: NodeBase) => {
+        const PORT_RADIUS = 8;
+        const PORT_MARGIN_Y = 20;
+        const HEADER_HEIGHT = 30;
+        const nodeWidth = 200;
+        // CRITICAL FIX: Safe access - inputs/outputs might be undefined
+        const inputsCount = node.inputs?.size || 0;
+        const outputsCount = node.outputs?.size || 0;
+        const rows = Math.max(inputsCount, outputsCount);
+        const nodeHeight = HEADER_HEIGHT + rows * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+        return { x: node.x || 0, y: node.y || 0, width: nodeWidth, height: nodeHeight };
+    };
+
+    // PHASE LG-ARCH-3: Compute ungrouped layer items (fallback for legacy nodes/groups)
+    const ungroupedNodeIds: string[] = [];
+    nodes.forEach(n => {
+        const inAnyGroup = groups.some(g => (g as any).nodeIds?.includes(n.id));
+        if (!inAnyGroup) ungroupedNodeIds.push(n.id);
+    });
+
+    return (
+        <div ref={containerRef} style={styles.container}>
+            <div style={styles.header}>Layers (Gruppen)</div>
+            <div style={styles.list}>
+                {/* Ungrouped Nodes Section - Shows ALL ungrouped nodes (visible + hidden) */}
+                {ungroupedNodeIds.length > 0 && (
+                    <div style={{...styles.groupItem, marginBottom: 8}}>
+                        <div style={styles.groupHeader}>
+                            <div style={styles.groupName}>📦 Ungrouped Nodes</div>
+                        </div>
+                        <div style={styles.groupMeta}>Nodes: {ungroupedNodeIds.length} (Visible: {ungroupedNodeIds.filter(id => !(nodes.find(n => n.id === id) as any)?.hidden).length})</div>
+                        <div style={styles.groupNodes}>
+                            {ungroupedNodeIds.map(id => {
+                                const n = nodes.find(node => node.id === id);
+                                if (!n) return null;
+                                const displayName = n.constructor?.name?.replace('Node', '') || (n as any).type || id.substring(0, 8);
+                                const isSelected = selectedItems.has(id);
+                                const isHidden = (n as any)?.hidden;
+                                return (
+                                    <div 
+                                        key={id} 
+                                        style={{
+                                            ...styles.nodeItem, 
+                                            ...(isSelected ? styles.nodeItemSelected : {}), 
+                                            ...(isHidden ? { opacity: 0.5, fontStyle: 'italic' } : {}),
+                                            cursor: 'pointer', 
+                                            display: 'flex', 
+                                            alignItems: 'center', 
+                                            justifyContent: 'space-between',
+                                            gap: 6
+                                        }}
+                                        onClick={(e) => handleItemClick(id, false, e)}
+                                        onContextMenu={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            const isLoaded = canvasSession.isLoaded(id);
+                                            if (isLoaded) {
+                                                handleUnloadFromCanvas(id);
+                                            } else {
+                                                handleLoadToCanvas(id);
+                                            }
+                                        }}
+                                        draggable
+                                        onDragStart={(e) => handleNodeDragStart(id, e)}
+                                        onDragEnd={handleDragEnd}
+                                        title={isHidden ? 'Hidden - RMB: Load/Unload from Canvas' : 'RMB: Load/Unload from Canvas'}
+                                    >
+                                        <span style={{flex: 1, display: 'flex', alignItems: 'center', gap: 6}}>
+                                            <span>• {displayName}</span>
+                                            {/* PHASE LG-ARCH-3: Status Badge */}
+                                            {renderStatusBadge(id)}
+                                        </span>
+                                        {/* NEUE ANFORDERUNG: Visibility Icon als eigener Button rechts (konsistent mit Groups) */
+                                        <span 
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                (n as any).hidden = !(n as any).hidden;
+                                                setLockRevision(prev => prev + 1);
+                                                window.dispatchEvent(new CustomEvent('layer:node-visibility-changed', { detail: { nodeId: id, hidden: (n as any).hidden } }));
+                                            }}
+                                            style={{cursor: 'pointer', fontSize: 10, minWidth: 16}}
+                                            title={isHidden ? 'Einblenden (Restore)' : 'Ausblenden'}
+                                        >
+                                            {isHidden ? '👁‍🗨' : '👁'}
+                                        </span>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                )}
+                
+                {groups.length === 0 && nodes.length === 0 && (
+                    <div style={styles.empty}>Keine Gruppen vorhanden</div>
+                )}
+                {(() => {
+                    // Render groups hierarchically
+                    const renderGroup = (g: Group, depth: number = 0): React.ReactElement => {
+                        // Get child groups
+                        const children = groups.filter(child => child.parentId === g.id);
+                        
+                        // CRITICAL FIX: Use g.nodeIds array (Static Container Model!)
+                        // Bug: Was using bounds-intersection, showed nodes removed when dragged outside bounds
+                        // Fix: Use nodeIds array which is static and persists regardless of position
+                        const groupNodeIds = (g as any).nodeIds || [];
+                        
+                        // Filter out nodes that belong to child groups
+                        const childNodeIds = new Set<string>();
+                        children.forEach(child => {
+                            const childIds = (child as any).nodeIds || [];
+                            childIds.forEach((id: string) => childNodeIds.add(id));
+                        });
+                        
+                        const directNodes = groupNodeIds.filter((id: string) => !childNodeIds.has(id));
+                        
+                        const isGroupSelected = selectedItems.has(g.id);
+                        const isDragTarget = draggedNodeId !== null || draggedGroupId !== null;
+                        const isCollapsed = collapsedGroups.has(g.id);
+                        const isHidden = groupService.getGroup(g.id)?.hidden || false;
+                        
+                        return (
+                            <div key={g.id} style={{marginBottom: 4}}>
+                                {/* ZEILE 1: [👁] [▼ Group ℹ️] [🔓] - ALLES IN EINER ZEILE */}
+                                <div 
+                                    style={{
+                                        ...styles.groupItem, 
+                                        marginLeft: depth * 16,
+                                        ...(isGroupSelected ? styles.groupItemSelected : {}),
+                                        ...(isDragTarget ? styles.groupItemDropZone : {}),
+                                        ...(isHidden ? { opacity: 0.5, fontStyle: 'italic', border: '1px solid #666' } : {}),
+                                        cursor: 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        gap: 8,
+                                        padding: '4px 8px',
+                                        width: '100%',
+                                        boxSizing: 'border-box'
+                                    }}
+                                    draggable
+                                    onDragStart={(e) => handleGroupDragStart(g.id, e)}
+                                    onDragEnd={handleDragEnd}
+                                    onDragOver={(e) => handleGroupDragOver(g.id, e)}
+                                    onDrop={(e) => handleGroupDrop(g.id, e)}
+                                    onClick={(e) => handleItemClick(g.id, true, e)}
+                                    onContextMenu={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        const isLoaded = canvasSession.isLoaded(g.id);
+                                        if (isLoaded) {
+                                            handleUnloadFromCanvas(g.id);
+                                        } else {
+                                            handleLoadToCanvas(g.id);
+                                        }
+                                    }}
+                                    title={isHidden ? 'Hidden Group - Drag & Drop to restore' : 'RMB: Load/Unload from Canvas'}
+                                >
+                                    {/* Hide Button (GANZ LINKS) */}
+                                    <button
+                                        onClick={(e) => { 
+                                            e.stopPropagation(); 
+                                            const liveGroup = groupService.getGroup(g.id);
+                                            const isHidden = liveGroup?.hidden || false;
+                                            
+                                            if (isHidden) {
+                                                onShowGroup(g.id);
+                                            } else {
+                                                onHideGroup(g.id);
+                                            }
+                                            
+                                            setTimeout(() => setLockRevision(prev => prev + 1), 50);
+                                        }}
+                                        style={{
+                                            cursor: 'pointer',
+                                            fontSize: 14,
+                                            padding: '4px 8px',
+                                            backgroundColor: 'rgba(255,255,255,0.1)',
+                                            border: '1px solid rgba(255,255,255,0.2)',
+                                            borderRadius: 3,
+                                            color: '#ccc',
+                                            minWidth: 32,
+                                            flexShrink: 0
+                                        }}
+                                        title={(() => {
+                                            const liveGroup = groupService.getGroup(g.id);
+                                            return liveGroup?.hidden ? 'Einblenden' : 'Ausblenden';
+                                        })()}
+                                    >
+                                        {(() => {
+                                            const liveGroup = groupService.getGroup(g.id);
+                                            return liveGroup?.hidden ? '👁‍🗨' : '👁';
+                                        })()}
+                                    </button>
+                                    
+                                    {/* Gruppe (MITTE - flex grow) */}
+                                    <div style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 8,
+                                        flex: 1,
+                                        minWidth: 0
+                                    }}>
+                                        {/* Collapse Icon */}
+                                        <span 
+                                            onClick={(e) => { 
+                                                e.stopPropagation(); 
+                                                setCollapsedGroups(prev => {
+                                                    const newSet = new Set(prev);
+                                                    if (newSet.has(g.id)) {
+                                                        newSet.delete(g.id);
+                                                    } else {
+                                                        newSet.add(g.id);
+                                                    }
+                                                    return newSet;
+                                                });
+                                            }} 
+                                            style={{cursor: 'pointer', fontSize: 10, minWidth: 14, flexShrink: 0}}
+                                            title={isCollapsed ? 'Aufklappen (Nodes anzeigen)' : 'Zuklappen (Nodes verstecken)'}
+                                        >
+                                            {isCollapsed ? '▶' : '▼'}
+                                        </span>
+                                        
+                                        {/* Group Name */}
+                                        <span 
+                                            style={{...styles.groupName, cursor: 'grab', flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 6}} 
+                                            onDoubleClick={(e) => { e.stopPropagation(); window.dispatchEvent(new CustomEvent('layer:rename-group', { detail: { groupId: g.id } })); }}
+                                        >
+                                            <span>{depth > 0 && '↳ '}{g.name}</span>
+                                            {/* PHASE LG-ARCH-3: Status Badge */}
+                                            {renderStatusBadge(g.id)}
+                                        </span>
+                                        
+                                        {/* (i) Info Icon */}
+                                        <span 
+                                            onClick={(e) => { 
+                                                e.stopPropagation(); 
+                                                setVisibleInfoGroups(prev => {
+                                                    const newSet = new Set(prev);
+                                                    if (newSet.has(g.id)) {
+                                                        newSet.delete(g.id);
+                                                    } else {
+                                                        newSet.add(g.id);
+                                                    }
+                                                    return newSet;
+                                                });
+                                            }} 
+                                            style={{cursor: 'pointer', fontSize: 11, opacity: 0.7, flexShrink: 0}}
+                                            title="Info anzeigen/verstecken"
+                                        >
+                                            ℹ️
+                                        </span>
+                                    </div>
+                                    
+                                    {/* Lock Button (GANZ RECHTS) */}
+                                    <button
+                                        onMouseDown={(e) => {
+                                            e.stopPropagation();
+                                            handleLockMouseDown(g.id, e);
+                                        }}
+                                        onMouseEnter={() => handleLockMouseEnter(g.id)}
+                                        style={{
+                                            cursor: 'pointer',
+                                            fontSize: 14,
+                                            padding: '4px 8px',
+                                            backgroundColor: 'rgba(255,255,255,0.1)',
+                                            border: '1px solid rgba(255,255,255,0.2)',
+                                            borderRadius: 3,
+                                            color: '#ccc',
+                                            userSelect: 'none',
+                                            minWidth: 32,
+                                            flexShrink: 0
+                                        }}
+                                        title="Lock/Unlock (LMB+Drag)"
+                                    >
+                                        {(() => {
+                                            const liveGroup = groupService.getGroup(g.id);
+                                            return (liveGroup as any)?.locked ? '🔒' : '🔓';
+                                        })()}
+                                    </button>
+                                </div>
+                                
+                                {/* ZEILE 2: Info (Direct Nodes / Children) - togglebar via (i) Icon */}
+                                {visibleInfoGroups.has(g.id) && (
+                                    <div style={{
+                                        marginLeft: depth * 16 + 20,
+                                        fontSize: '0.7rem',
+                                        opacity: 0.6,
+                                        padding: '2px 8px',
+                                        backgroundColor: 'rgba(255,255,255,0.05)',
+                                        borderLeft: '2px solid rgba(255,255,255,0.2)'
+                                    }}>
+                                        Direct Nodes: {directNodes.length} | Children: {children.length}
+                                    </div>
+                                )}
+                                
+                                {/* NODES Rendering (innerhalb der Group-Container-Div) */}
+                                {!isCollapsed && directNodes.length > 0 && (
+                                    <div style={styles.groupNodes}>
+                                        {directNodes.map((id, nodeIndex) => {
+                                            const n = nodes.find(node => node.id === id);
+                                            if (!n) return null;
+                                            const displayName = n.constructor?.name?.replace('Node', '') || (n as any).type || id.substring(0, 8);
+                                            const isSelected = selectedItems.has(id);
+                                            const isHidden = (n as any)?.hidden;
+                                            const zebraBackground = nodeIndex % 2 === 0 ? '#2a2a2a' : '#333333';
+                                            return (
+                                                <React.Fragment key={id}>
+                                                <div 
+                                                    style={{
+                                                        ...styles.nodeItem, 
+                                                        ...(isSelected ? styles.nodeItemSelected : {}), 
+                                                        ...(isHidden ? { opacity: 0.5, fontStyle: 'italic' } : {}),
+                                                        backgroundColor: zebraBackground,
+                                                        border: '1px solid #444',
+                                                        borderRadius: 0,
+                                                        width: '100%',
+                                                        boxSizing: 'border-box',
+                                                        cursor: 'pointer', 
+                                                        display: 'flex', 
+                                                        alignItems: 'center', 
+                                                        justifyContent: 'space-between',
+                                                        gap: 6,
+                                                        padding: '6px 8px',
+                                                        marginBottom: 0
+                                                    }}
+                                                    onClick={(e) => handleItemClick(id, false, e)}
+                                                    onContextMenu={(e) => {
+                                                        e.preventDefault();
+                                                        e.stopPropagation();
+                                                        const isLoaded = canvasSession.isLoaded(id);
+                                                        if (isLoaded) {
+                                                            handleUnloadFromCanvas(id);
+                                                        } else {
+                                                            handleLoadToCanvas(id);
+                                                        }
+                                                    }}
+                                                    draggable
+                                                    onDragStart={(e) => handleNodeDragStart(id, e)}
+                                                    onDragEnd={handleDragEnd}
+                                                    title="RMB: Load/Unload from Canvas"
+                                                >
+                                                    <span style={{flex: 1, display: 'flex', alignItems: 'center', gap: 6}}>
+                                                        <span>• {displayName}</span>
+                                                        {/* PHASE LG-ARCH-3: Status Badge */}
+                                                        {renderStatusBadge(id)}
+                                                    </span>
+                                                    <span 
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            (n as any).hidden = !(n as any).hidden;
+                                                            setLockRevision(prev => prev + 1);
+                                                            window.dispatchEvent(new CustomEvent('layer:node-visibility-changed', { detail: { nodeId: id, hidden: (n as any).hidden } }));
+                                                        }}
+                                                        style={{cursor: 'pointer', fontSize: 10, minWidth: 16}}
+                                                        title={isHidden ? 'Einblenden' : 'Ausblenden'}
+                                                    >
+                                                        {isHidden ? '👁‍🗨' : '👁'}
+                                                    </span>
+                                                </div>
+                                                
+                                                {/* Info-Details: Node ID + Values (bei aktivem Info-Toggle) */}
+                                                {visibleInfoGroups.has(g.id) && (
+                                                    <div style={{
+                                                        backgroundColor: zebraBackground,
+                                                        border: '1px solid #444',
+                                                        borderTop: 'none',
+                                                        padding: '4px 8px',
+                                                        fontSize: '0.65rem',
+                                                        opacity: 0.7,
+                                                        fontFamily: 'monospace',
+                                                        color: '#aaa',
+                                                        width: '100%',
+                                                        boxSizing: 'border-box'
+                                                    }}>
+                                                        <div style={{ display: 'flex', gap: 12 }}>
+                                                            <span><strong>ID:</strong> {id.substring(0, 12)}...</span>
+                                                            {(n as any).outputs && Object.keys((n as any).outputs).length > 0 && (
+                                                                <span><strong>Values:</strong> {Object.entries((n as any).outputs).map(([key, val]: [string, any]) => `${key}=${val}`).join(', ')}</span>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                )}
+                                                </React.Fragment>
+                                            );
+                                        })}
+                                    </div>
+                                )}
+                                
+                                {/* Render child groups */}
+                                {!isCollapsed && children.map(child => renderGroup(child, depth + 1))}
+                            </div>
+                        );
+                    };
+                    
+                    // Render only root groups (no parentId)
+                    const rootGroups = groups.filter(g => !g.parentId);
+                    return rootGroups.map(g => renderGroup(g, 0));
+                })()}
+            </div>
+            
+            {/* Footer with GRP button - only for 2+ selected GROUPS */}
+            {(() => {
+                const selectedGroupIds = Array.from(selectedItems).filter(id => groups.some(g => g.id === id));
+                return selectedGroupIds.length >= 2 && (
+                    <div style={styles.footer}>
+                        <button 
+                            style={styles.grpButton as any}
+                            onClick={handleGroupSelected}
+                            title="Erstelle Parent-Gruppe für ausgewählte Gruppen"
+                        >
+                            📦 GRP ({selectedGroupIds.length} Groups)
+                        </button>
+                    </div>
+                );
+            })()}
+        </div>
+    );
+};
+
+const styles: { [key: string]: React.CSSProperties } = {
+    container: {
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        backgroundColor: '#252526',
+    },
+    header: {
+        padding: '12px 16px',
+        backgroundColor: '#2d2d30',
+        borderBottom: '1px solid #3e3e42',
+        color: '#ddd',
+        fontWeight: 600,
+        fontSize: '14px',
+    },
+    list: {
+        flex: 1,
+        overflow: 'auto',
+        padding: '12px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+    },
+    empty: {
+        color: '#888',
+        fontSize: '12px',
+        padding: '8px',
+    },
+    groupItem: {
+        border: '1px solid #3e3e42',
+        borderRadius: '6px',
+        padding: '10px',
+        backgroundColor: '#2a2a2a',
+    },
+    groupHeader: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 8,
+    },
+    groupName: {
+        fontWeight: 600,
+        color: '#ddd',
+        fontSize: '13px',
+    },
+    groupMeta: {
+        color: '#bbb',
+        fontSize: '11px',
+        marginTop: 6,
+    },
+    groupNodes: {
+        marginTop: 8,
+        paddingLeft: 8,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 3,
+        color: '#ccc',
+        fontSize: '11px',
+    },
+    nodeItem: {
+        padding: '2px 0',
+    },
+    nodeItemSelected: {
+        backgroundColor: '#0e639c',
+        paddingLeft: 4,
+        paddingRight: 4,
+        borderRadius: 3,
+    },
+    groupItemSelected: {
+        backgroundColor: '#1e3a5f',
+        border: '1px solid #0e639c',
+    },
+    groupItemDropZone: {
+        border: '1px dashed #4ade80',
+    },
+    footer: {
+        padding: '12px 16px',
+        backgroundColor: '#2d2d30',
+        borderTop: '1px solid #3e3e42',
+        display: 'flex',
+        justifyContent: 'flex-end',
+    },
+    grpButton: {
+        backgroundColor: '#0e639c',
+        color: '#fff',
+        border: 'none',
+        borderRadius: 6,
+        padding: '8px 16px',
+        fontSize: 13,
+        fontWeight: 600,
+        cursor: 'pointer',
+    },
+    iconBtn: {
+        backgroundColor: '#3a3a3d',
+        color: '#fff',
+        border: '1px solid #4a4a4e',
+        borderRadius: 4,
+        cursor: 'pointer',
+        padding: '4px 6px',
+        fontSize: 11,
+    },
+    deleteBtn: {
+        backgroundColor: '#a10000',
+        color: '#fff',
+        border: '1px solid #6a0000',
+        borderRadius: 4,
+        cursor: 'pointer',
+        padding: '4px 6px',
+        fontSize: 11,
+    },
+};
+
+export default LayersPanel;

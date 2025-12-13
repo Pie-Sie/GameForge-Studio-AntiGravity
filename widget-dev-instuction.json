@@ -1,0 +1,82 @@
+{
+  "architectureGuidelines": {
+    "version": 1.0,
+    "description": "Formale Richtlinie für die Erstellung und das Refactoring von Widgets im GameForge Studio, basierend auf der Trennung von Logik und Präsentation.",
+    "principle": "Strikte Trennung von Funktion/Logik ('FunctionalWidgets') und Präsentation/Layout ('WindowDesigns').",
+    "componentTypes": [
+      {
+        "type": "FunctionalWidget",
+        "description": "Ein 'View-Widget' oder 'Container-Widget'. Verwaltet Daten, Logik und State. Es rendert ein 'WindowDesign', enthält aber selbst KEIN direktes Layout (keine divs, spans, etc.).",
+        "exampleFile": "src/core/ui/widgets/TaskListWidget.tsx",
+        "rules": [
+          "MUSS Daten abrufen (z.B. von dataService, globalem Context oder API).",
+          "MUSS die abgerufenen Daten über einen spezifischen React Context bereitstellen (z.B. `<TaskListDataContext.Provider value={tasks}>`).",
+          "MUSS eine `windowDesignId: string` als Prop im Inspector verfügbar machen.",
+          "MUSS die Komponente rendern, die durch die `windowDesignId` spezifiziert wird (z.B. über eine `<RenderWindowDesign layout={...} />` Utility).",
+          "DARF KEINE hartkodierten Layout-Elemente (div, ul, p, section, etc.) enthalten. Die einzige Ausnahme ist ein Fehler-Zustand (z.B. wenn `windowDesignId` nicht gefunden wird).",
+          "DARF KEINE eigenen `.module.css` Stile für das Layout haben. Styling wird ausschließlich vom 'WindowDesign' gehandhabt."
+        ]
+      },
+      {
+        "type": "WindowDesign",
+        "description": "Eine wiederverwendbare Layout-Definition (Prefab), die im 'WindowEditorPanel' erstellt wird. Sie definiert das 'Wie' (Präsentation) für ein 'FunctionalWidget'.",
+        "storage": "Appwrite Collection, z.B. 'window_designs'.",
+        "exampleAsset": "Mod_Questlog_TaskList (Asset-Name)",
+        "rules": [
+          "WIRD im `WindowEditorPanel` aus `Section`, `Column` und `StandardWidget`-Komponenten zusammengesetzt.",
+          "Widgets innerhalb dieses Layouts (z.B. `TextWidget`) MÜSSEN Daten über den React Context des übergeordneten 'FunctionalWidget' konsumieren (z.B. `useTaskListData()`).",
+          "Widgets innerhalb dieses Layouts SOLLTEN eine `dataBinding: string` Prop (z.B. `dataBinding=\"title\"`) verwenden, um Datenfelder dynamisch zuzuordnen.",
+          "Styling MUSS über die internen 'StandardWidgets' und deren CSS Modules erfolgen."
+        ]
+      },
+      {
+        "type": "StandardWidget",
+        "description": "Ein einfaches, atomares und wiederverwendbares UI-Element (z.B. Text, Bild, Button, Überschrift).",
+        "exampleFile": "src/core/ui/widgets/HeadingWidget.tsx",
+        "rules": [
+          "MUSS rein präsentationsbezogen sein (logikfrei).",
+          "MUSS CSS Modules für das Styling verwenden.",
+          "DARF KEINE Daten direkt abrufen (keine `dataService`-Aufrufe). Daten MÜSSEN über Props oder Context bereitgestellt werden."
+        ]
+      }
+    ],
+    "stylingRules": {
+      "method": "CSS Modules",
+      "description": "Alle Widget-Stile MÜSSEN auf Komponentenebene gekapselt sein, um globale Konflikte zu verhindern.",
+      "implementation": "Jede `*.tsx` Widget-Datei MUSS ihre eigene `*.module.css`-Datei importieren (z.B. `import styles from './MyWidget.module.css';`).",
+      "usage": "Klassennamen MÜSSEN über das `styles`-Objekt zugewiesen werden (z.B. `className={styles.myContainer}`).",
+      "globalCss": {
+        "files": [
+          "src/styles/theme.css",
+          "src/core/ui/system/system-ui.css"
+        ],
+        "allowedContent": [
+          "CSS Variablen (z.B. --color-primary, --font-main)",
+          "Globale `body`, `html` Stile (z.B. font-family, background-color)",
+          "CSS Resets (z.B. box-sizing: border-box)"
+        ],
+        "forbiddenContent": [
+          "Globale Klassendefinitionen (z.B. `.container`, `.button`, `.card`)",
+          "Komplexe Element-Selektoren (z.B. `div > p`)"
+        ]
+      }
+    },
+    "dataFlow": {
+      "summary": "Datenfluss von der Logik zur Präsentation.",
+      "steps": [
+        "1. `FunctionalWidget` (z.B. `TaskListWidget`) ruft `dataService.getTasks()` auf.",
+        "2. `FunctionalWidget` stellt die Daten in `TaskListDataContext` bereit.",
+        "3. `FunctionalWidget` liest `props.windowDesignId`.",
+        "4. `FunctionalWidget` lädt das `WindowDesign`-Asset (z.B. 'Mod_Questlog_TaskList').",
+        "5. `FunctionalWidget` rendert `<RenderWindowDesign layout={...} />` innerhalb des `TaskListDataContext.Provider`.",
+        "6. `StandardWidgets` (z.B. `TextWidget`) innerhalb des `WindowDesign` greifen mittels `useTaskListData()` und `props.dataBinding` auf die Daten zu."
+      ],
+      "editorRequirements": {
+        "windowEditorPanel": [
+          "MUSS eine UI zur Bereitstellung von Mock-Daten (z.B. ein JSON-Textfeld) bieten, damit Designer das Layout zur Entwurfszeit mit Beispieldaten sehen können.",
+          "MUSS im Inspector eine UI zur Konfiguration von `dataBinding`-Props für Widgets bereitstellen."
+        ]
+      }
+    }
+  }
+}

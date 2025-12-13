@@ -1,0 +1,204 @@
+step,action,file,code,test,documentation
+1,create,src/core/library/CounterNode.ts,"import { Node } from '../Node';
+import { EventBus } from '../../ecs/EventBus';
+
+export class CounterNode extends Node {
+    private count: number = 0;
+
+    constructor(id: string, initialValue: number = 0) {
+        super(id, 'CounterNode');
+        this.count = initialValue;
+    }
+}","const node = new CounterNode('test-1', 0);
+console.assert(node instanceof Node);","Create file with basic class structure"
+2,add-method,src/core/library/CounterNode.ts,"private setupEventListeners(): void {
+    const eventBus = EventBus.getInstance();
+    
+    eventBus.subscribe(`node:increment:${this.id}`, () => {
+        this.execute({ action: 'increment' });
+    });
+    
+    eventBus.subscribe(`node:decrement:${this.id}`, () => {
+        this.execute({ action: 'decrement' });
+    });
+    
+    eventBus.subscribe(`node:reset:${this.id}`, () => {
+        this.execute({ action: 'reset' });
+    });
+    
+    eventBus.subscribe(`node:get-value:${this.id}`, () => {
+        this.publishCurrentValue();
+    });
+}","EventBus.getInstance().publish('node:increment:test-1');
+// Should trigger execute()","Setup EventBus listeners for all actions"
+3,add-method,src/core/library/CounterNode.ts,"execute(input: { action: 'increment' | 'decrement' | 'reset' }): { value: number } {
+    try {
+        switch (input.action) {
+            case 'increment':
+                this.count++;
+                break;
+            case 'decrement':
+                this.count--;
+                break;
+            case 'reset':
+                this.count = 0;
+                break;
+            default:
+                throw new Error(`Unknown action: ${input.action}`);
+        }
+        
+        this.publishCurrentValue();
+        return { value: this.count };
+    } catch (error) {
+        console.error(`[CounterNode] Error:`, error);
+        EventBus.getInstance().publish(`node:error:${this.id}`, {
+            error: error instanceof Error ? error.message : 'Unknown error',
+            nodeId: this.id
+        });
+        return { value: this.count };
+    }
+}","const result = node.execute({ action: 'increment' });
+console.assert(result.value === 1);","Implement execute() with all actions"
+4,add-method,src/core/library/CounterNode.ts,"private publishCurrentValue(): void {
+    EventBus.getInstance().publish(`node:value:${this.id}`, {
+        value: this.count,
+        nodeId: this.id
+    });
+}","EventBus.getInstance().subscribe('node:value:test-1', (payload) => {
+    console.log('Received:', payload.value);
+});
+node.publishCurrentValue();","Implement value publishing to EventBus"
+5,add-method,src/core/library/CounterNode.ts,"cleanup(): void {
+    const eventBus = EventBus.getInstance();
+    console.log(`[CounterNode] Cleanup: ${this.id}`);
+}","node.cleanup();
+// Check console for cleanup log","Implement cleanup() method"
+6,update-constructor,src/core/library/CounterNode.ts,"constructor(id: string, initialValue: number = 0) {
+    super(id, 'CounterNode');
+    this.count = initialValue;
+    this.setupEventListeners();
+}","const node = new CounterNode('test-1', 5);
+EventBus.getInstance().subscribe('node:value:test-1', (p) => console.log(p.value));
+EventBus.getInstance().publish('node:get-value:test-1');","Call setupEventListeners() in constructor"
+7,add-jsdoc,src/core/library/CounterNode.ts,"/**
+ * CounterNode - Verwaltet einen einfachen Zähler-State
+ * 
+ * @example
+ * const node = new CounterNode('counter-1');
+ * node.execute({ action: 'increment' });
+ * 
+ * @category State Management
+ * @subcategory Counters
+ */
+export class CounterNode extends Node {","// JSDoc visible in IDE hover","Add JSDoc to class"
+8,add-jsdoc,src/core/library/CounterNode.ts,"/**
+ * Setup EventBus Listeners
+ * Pattern: node:<action>:<nodeId>
+ */
+private setupEventListeners(): void {","// JSDoc visible in IDE hover","Add JSDoc to setupEventListeners()"
+9,add-jsdoc,src/core/library/CounterNode.ts,"/**
+ * Execute Counter Action
+ * @param input - Action to perform
+ * @returns Current count value
+ */
+execute(input: { action: 'increment' | 'decrement' | 'reset' }): { value: number } {","// JSDoc visible in IDE hover","Add JSDoc to execute()"
+10,add-jsdoc,src/core/library/CounterNode.ts,"/**
+ * Publish current count to EventBus
+ */
+private publishCurrentValue(): void {","// JSDoc visible in IDE hover","Add JSDoc to publishCurrentValue()"
+11,add-jsdoc,src/core/library/CounterNode.ts,"/**
+ * Cleanup - Unsubscribe all EventBus listeners
+ */
+cleanup(): void {","// JSDoc visible in IDE hover","Add JSDoc to cleanup()"
+12,create,docs/nodes/COUNTER_NODE.md,"# CounterNode
+
+**Category:** State Management  
+**Subcategory:** Counters  
+**Version:** 1.0.0
+
+## Beschreibung
+
+CounterNode verwaltet einen einfachen numerischen Zähler-State.
+
+## EventBus API
+
+### Subscribe (Inputs):
+- `node:increment:<nodeId>`
+- `node:decrement:<nodeId>`
+- `node:reset:<nodeId>`
+- `node:get-value:<nodeId>`
+
+### Publish (Outputs):
+- `node:value:<nodeId>` - Payload: `{ value: number, nodeId: string }`
+- `node:error:<nodeId>` - Payload: `{ error: string, nodeId: string }`
+
+## Beispiel-Verwendung
+
+```typescript
+const counter = new CounterNode('my-counter', 0);
+EventBus.getInstance().publish('node:increment:my-counter');
+```
+
+## Debugging
+
+### Console:
+```javascript
+EventBus.getInstance().publish('node:increment:my-counter');
+```
+
+## Best Practices
+
+✅ DO: Immer initialValue setzen
+❌ DON'T: Keine Mutations von außen
+","Open docs/nodes/COUNTER_NODE.md and verify content","Create documentation file"
+13,update,src/core/graph/node-manifest.json,"{
+  ""nodes"": [
+    {
+      ""id"": ""counter-node"",
+      ""name"": ""Counter Node"",
+      ""category"": ""State Management"",
+      ""subcategory"": ""Counters"",
+      ""description"": ""Manages a simple counter state"",
+      ""className"": ""CounterNode"",
+      ""filePath"": ""src/core/library/CounterNode.ts"",
+      ""inputs"": [
+        ""increment"",
+        ""decrement"",
+        ""reset"",
+        ""get-value""
+      ],
+      ""outputs"": [
+        ""value"",
+        ""error""
+      ]
+    }
+  ]
+}","// Verify manifest loads correctly","Add CounterNode entry to manifest"
+14,add-test-button,src/core/ui/SystemTestPanel.tsx,"const testCounterNode = () => {
+    const node = new CounterNode('demo-counter', 0);
+    console.log('[TEST] CounterNode initialized');
+    
+    EventBus.getInstance().subscribe('node:value:demo-counter', (payload) => {
+        console.log(`[TEST] CounterNode value: ${payload.value}`);
+    });
+    
+    EventBus.getInstance().publish('node:increment:demo-counter');
+    
+    setTimeout(() => EventBus.getInstance().publish('node:decrement:demo-counter'), 500);
+    setTimeout(() => EventBus.getInstance().publish('node:reset:demo-counter'), 1000);
+    setTimeout(() => EventBus.getInstance().publish('node:get-value:demo-counter'), 1500);
+};
+
+// In return:
+<button onClick={testCounterNode}>Test CounterNode</button>","Click button and verify console logs show:
+- CounterNode initialized
+- value: 1 (after increment)
+- value: 0 (after decrement)
+- value: 0 (after reset)
+- value: 0 (after get-value)","Add test button to SystemTestPanel"
+15,verify,all,,"Run all tests:
+1. Unit tests pass (4 tests)
+2. SystemTestPanel button works
+3. Console logs correct values
+4. No TypeScript errors
+5. No ESLint warnings","Final verification of all components"

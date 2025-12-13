@@ -1,0 +1,171 @@
+step,action,file,code,test,documentation
+1,update,src/core/ui/WidgetInspector.tsx,"// Add after existing InspectorGroups
+
+{/* ⚡ Node Configuration Section */}
+{widgetDefinition.requiresNode && (
+    <InspectorGroup title=""⚡ Node Configuration"">
+        {!widget.config?.nodeId && (
+            <WarningBox>
+                ⚠️ No Node connected. This widget requires a Node to function.
+            </WarningBox>
+        )}
+        
+        <SelectInput
+            label=""Node""
+            value={widget.config?.nodeId || ''}
+            options={[
+                { value: '', label: 'Select a Node...' },
+                ...availableNodes.map(node => ({
+                    value: node.id,
+                    label: node.name
+                }))
+            ]}
+            onChange={(value) => {
+                updateWidget({
+                    ...widget,
+                    config: {
+                        ...widget.config,
+                        nodeId: value
+                    }
+                });
+            }}
+        />
+        
+        {widget.config?.nodeId && (
+            <InfoBox>
+                ✅ Connected to: <code>{widget.config.nodeId}</code>
+            </InfoBox>
+        )}
+    </InspectorGroup>
+)}","// Select widget without nodeId
+// Verify: ⚠️ Warning Box appears
+// Select node from dropdown
+// Verify: ✅ InfoBox appears with nodeId","Add Node Configuration Section to Inspector"
+2,add-styled-components,src/core/ui/WidgetInspector.tsx,"const WarningBox = styled.div`
+    padding: 12px;
+    background: rgba(255, 152, 0, 0.1);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    border-radius: 4px;
+    color: #ff9800;
+    font-size: 13px;
+    margin-bottom: 12px;
+`;
+
+const InfoBox = styled.div`
+    padding: 12px;
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 4px;
+    color: #4caf50;
+    font-size: 13px;
+    margin-top: 12px;
+`;
+
+const code = styled.code`
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+`;","// Render WarningBox
+// Verify: Orange styling
+// Render InfoBox
+// Verify: Green styling","Add styled components for warnings and info"
+3,create,docs/features/NODE_CONFIG_PANEL.md,"# Node Configuration Panel
+
+**Feature:** P0.1  
+**Component:** WidgetInspector  
+**Version:** 1.0.0
+
+## Beschreibung
+
+Template Admins können Widgets mit Nodes verbinden über ein Dropdown im Inspector.
+
+## UI Elements
+
+### 1. Dropdown (SelectInput):
+- Label: ""Node""
+- Options: Alle verfügbaren Nodes aus node-manifest.json
+- Placeholder: ""Select a Node...""
+
+### 2. Warning Box (WarningBox):
+- Erscheint wenn: `!widget.config?.nodeId && widgetDefinition.requiresNode`
+- Message: ""⚠️ No Node connected. This widget requires a Node to function.""
+- Style: Orange background, orange border
+
+### 3. Info Box (InfoBox):
+- Erscheint wenn: `widget.config?.nodeId`
+- Message: ""✅ Connected to: <nodeId>""
+- Style: Green background, green border
+
+## Template Admin Workflow
+
+1. Widget platzieren (z.B. ClickCounterWidget)
+2. Widget selektieren → Inspector öffnet
+3. ⚠️ Warning erscheint: ""No Node connected""
+4. Dropdown öffnen → Node auswählen (z.B. ""Counter Node 1"")
+5. ✅ InfoBox erscheint: ""Connected to: counter-1""
+6. Widget funktioniert jetzt
+
+## Technical Details
+
+### Widget Manifest (requiresNode):
+```json
+{
+    ""id"": ""click-counter-widget"",
+    ""requiresNode"": true,
+    ""compatibleNodes"": [""counter-node""]
+}
+```
+
+### Widget Config (nodeId):
+```typescript
+interface WidgetConfig {
+    nodeId?: string;
+}
+```
+
+## Debugging
+
+### Problem: Dropdown leer
+**Lösung:**
+- Check node-manifest.json exists
+- Check availableNodes array
+- Console: `console.log(availableNodes)`
+
+### Problem: Warning erscheint trotz Node
+**Lösung:**
+- Check widget.config.nodeId value
+- Console: `console.log(widget.config)`
+
+## Best Practices
+
+✅ DO: requiresNode in Manifest setzen
+❌ DON'T: Keine hardcoded Node-IDs
+","Open docs/features/NODE_CONFIG_PANEL.md and verify content","Create comprehensive documentation"
+4,add-test-button,src/core/ui/SystemTestPanel.tsx,"const testNodeConfigPanel = () => {
+    console.log('[TEST] Node-Config Panel');
+    
+    const widget1 = { id: '1', type: 'click-counter', config: {} };
+    console.log('Test 1: Widget ohne Node', widget1);
+    // Expected: ⚠️ Warning Box erscheint
+    
+    const widget2 = { id: '2', type: 'click-counter', config: { nodeId: 'counter-1' } };
+    console.log('Test 2: Widget mit Node', widget2);
+    // Expected: ✅ InfoBox erscheint
+    
+    console.log('Test 3: Dropdown öffnen und Node auswählen');
+    // Expected: widget.config.nodeId wird gesetzt
+};
+
+// In return:
+<button onClick={testNodeConfigPanel}>Test Node-Config Panel</button>","Click button and verify:
+1. Console logs appear
+2. Select widget without nodeId → Warning appears
+3. Select node from dropdown → InfoBox appears
+4. widget.config.nodeId is set","Add manual test button to SystemTestPanel"
+5,verify,all,,"Run final checks:
+1. No TypeScript errors
+2. No ESLint warnings
+3. Inspector renders correctly
+4. Warning/InfoBox styling correct
+5. Documentation complete","Final verification of implementation"

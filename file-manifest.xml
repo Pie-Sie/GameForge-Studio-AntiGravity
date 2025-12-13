@@ -1,0 +1,183 @@
+<files>
+  <!-- Entry Point -->
+  <file>index.tsx</file>
+
+  <!-- Core ECS -->
+  <file>src/core/ecs/EntityManager.ts</file>
+  <file>src/core/ecs/ComponentManager.ts</file>
+  <file>src/core/ecs/SystemManager.ts</file>
+  <file>src/core/ecs/World.ts</file>
+  <file>src/core/ecs/EventBus.ts</file>
+  <file>src/core/ecs/Component.ts</file>
+  <file>src/core/ecs/ISystem.ts</file>
+  <file>src/core/ecs/GameLoop.ts</file>
+
+  <!-- Core Library -->
+  <file>src/core/library/ComponentBase.ts</file>
+  <file>src/core/library/SystemBase.ts</file>
+  <file>src/core/library/TemplateManager.ts</file>
+  <file>src/core/library/MovementSystem.ts</file>
+  <file>src/core/library/PositionComponent.ts</file>
+  <file>src/core/library/VelocityComponent.ts</file>
+  <file>src/core/library/HealthComponent.ts</file>
+  <file>src/core/library/PhysicsSystem.ts</file>
+  <file>src/core/library/RenderingSystem.ts</file>
+  <file>src/core/library/ScoringSystem.ts</file>
+  <file>src/core/library/AIPatrolSystem.ts</file>
+
+  <!-- Core Commands -->
+  <file>src/core/commands/CommandManager.ts</file>
+  <file>src/core/commands/CreateEntityCommand.ts</file>
+  <file>src/core/commands/DestroyEntityCommand.ts</file>
+  <file>src/core/commands/UpdateComponentCommand.ts</file>
+
+  <!-- Core Project Management -->
+  <file>src/core/project/ProjectManager.ts</file>
+
+  <!-- Core Data & Auth -->
+  <file>src/core/data/dataService.ts</file>
+  <file>src/core/auth/AuthService.ts</file>
+  <file>src/core/auth/AuthContext.tsx</file>
+
+  <!-- Core UI (Panels & Layout) -->
+  <file>src/core/ui/UIEditorPanel.tsx</file>
+  <file>src/core/ui/WindowEditorPanel.tsx</file>
+  <file>src/core/ui/LogicGraphPanel.tsx</file>
+  <file>src/core/ui/RightSidebar.tsx</file>
+  <file>src/core/ui/CanvasContainer.tsx</file>
+  <file>src/core/ui/Toolbar.tsx</file>
+  <file>src/core/ui/ProjectLoadModal.tsx</file>
+  <file>src/core/ui/ContextMenu.tsx</file>
+  <file>src/core/ui/WidgetPicker.tsx</file>
+  <file>src/core/ui/layout/Section.tsx</file>
+  <file>src/core/ui/layout/Column.tsx</file>
+  
+  <!-- Logic Graph Editor (Phase 1-6 Refactoring - Completed 2025-11-22, Phase 7 IN PROGRESS) -->
+  <!-- Total: 25 files in src/core/ui/logic-graph (dialogs, hooks, components, ui, utils) -->
+  <file>src/core/ui/logic-graph/dialogs/DialogStyles.ts</file>
+  <file>src/core/ui/logic-graph/dialogs/CreateGroupDialog.tsx</file>
+  <file>src/core/ui/logic-graph/dialogs/RenameGroupDialog.tsx</file>
+  <file>src/core/ui/logic-graph/dialogs/SaveDialog.tsx</file>
+  <file>src/core/ui/logic-graph/dialogs/LoadDialog.tsx</file>
+  <file>src/core/ui/logic-graph/dialogs/DeleteConfirmDialog.tsx</file>
+  <file>src/core/ui/logic-graph/dialogs/index.ts</file>
+  <file>src/core/ui/logic-graph/context/LogicGraphContext.tsx</file>
+  <file>src/core/ui/logic-graph/hooks/useLogicGraphHandlers.ts</file>
+  <file>src/core/ui/logic-graph/hooks/useLogicGraphEvents.ts</file>
+  <file>src/core/ui/logic-graph/hooks/useLogicGraphKeyboard.ts</file>
+  <file>src/core/ui/logic-graph/hooks/index.ts</file>
+  <file>src/core/ui/logic-graph/components/LogicGraphConnections.tsx</file>
+  <file>src/core/ui/logic-graph/components/LogicGraphNodes.tsx</file>
+  <file>src/core/ui/logic-graph/components/LogicGraphGroups.tsx</file>
+  <file>src/core/ui/logic-graph/components/TempConnectionLine.tsx</file>
+  <file>src/core/ui/logic-graph/components/index.ts</file>
+  <file>src/core/ui/logic-graph/ui/LogicGraphToolbar.tsx</file>
+  <file>src/core/ui/logic-graph/ui/LogicGraphContextMenu.tsx</file>
+  <file>src/core/ui/logic-graph/ui/LogicGraphStyles.ts</file>
+  <file>src/core/ui/logic-graph/ui/index.ts</file>
+  <file>src/core/ui/logic-graph/LogicGraphCanvas.tsx</file>
+
+  <!-- Core UI (Inspectors) -->
+  <file>src/core/ui/ComponentInspector.tsx</file>
+  <file>src/core/ui/WidgetInspector.tsx</file>
+  <file>src/core/ui/SectionInspector.tsx</file>
+  <file>src/core/ui/ColumnInspector.tsx</file>
+
+  <!-- Core UI (Widgets) -->
+  <file>src/core/ui/widgets/HeadingWidget.tsx</file>
+  <file>src/core/ui/widgets/ImageWidget.tsx</file>
+  <file>src/core/ui/widgets/TemplateDisplayWidget.tsx</file>
+  <file>src/core/services/WidgetManifestService.ts</file>
+  <file>scripts/upsert-widgets-from-manifest.ts</file>
+
+  <!-- Server Simulation -->
+  <file>src/server/services/db.ts</file>
+  
+  <!-- Logic Graph Services -->
+    <file>src/core/services/logicgraph/ServiceLifecycleManager.ts</file>
+    <file>src/core/services/logicgraph/LogicGraphGroupService.ts</file>
+  <file>src/core/services/logicgraph/LogicGraphPositioningService.ts</file>
+  <file>src/core/services/logicgraph/GroupBoundsService.ts</file>
+  
+  <!-- LayersPanel (God-File - Refactoring IN PROGRESS: Phase 8 COMPLETED) -->
+  <!-- Aktuell: ~1140 Zeilen | Start: 2080 Zeilen | Total Reduktion: -940 Zeilen (45%) -->
+  <!-- Ziel: ~300 Zeilen nach Extraktion (Phase 9 pending) -->
+  <file>src/core/ui/LayersPanel.tsx</file>
+  
+  <!-- PHASE 0: Debug Infrastructure (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/debug/LayersPanelDebugRegistry.ts</file>
+  <file>src/core/ui/layers-panel/debug/index.ts</file>
+  <file>src/core/ui/layers-panel/index.ts</file>
+  
+  <!-- PHASE 1: Styles Extraktion (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/styles/LayersPanelStyles.ts</file>
+  
+  <!-- PHASE 2: Context Menu Extraktion (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/components/LayerContextMenu.tsx</file>
+  <file>src/core/ui/layers-panel/components/index.ts</file>
+  
+  <!-- PHASE 3: Badge Components Extraktion (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/components/LayerStatusBadge.tsx</file>
+  <file>src/core/ui/layers-panel/components/GroupStatusBadge.tsx</file>
+  
+  <!-- PHASE 4: Section Components Extraktion (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/components/SectionErrorBoundary.tsx</file>
+  <file>src/core/ui/layers-panel/components/UnloadedGroupsSection.tsx</file>
+  <file>src/core/ui/layers-panel/components/UngroupedNodesSection.tsx</file>
+  
+  <!-- PHASE 5: Event Hooks Extraktion (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/hooks/useLayersPanelEvents.ts</file>
+  
+  <!-- PHASE 6: Selection Hook Extraktion (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/hooks/useLayersPanelSelection.ts</file>
+  
+  <!-- PHASE 7: Handlers Hook Extraktion (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/hooks/useLayersPanelHandlers.ts</file>
+  <file>src/core/ui/layers-panel/hooks/index.ts</file>
+  
+  <!-- PHASE 8: Context Provider (COMPLETED 2025-11-29) -->
+  <file>src/core/ui/layers-panel/context/LayersPanelContext.tsx</file>
+  <file>src/core/ui/layers-panel/context/index.ts</file>
+  
+  <!-- Geplante Struktur nach Refactoring:
+  <file>src/core/ui/layers-panel/LayersPanel.tsx</file>
+  <file>src/core/ui/layers-panel/context/LayersPanelContext.tsx</file>
+  <file>src/core/ui/layers-panel/hooks/useLayersPanelEvents.ts</file>
+  <file>src/core/ui/layers-panel/hooks/useLayersPanelSelection.ts</file>
+  <file>src/core/ui/layers-panel/hooks/useLayersPanelDragDrop.ts</file>
+  <file>src/core/ui/layers-panel/hooks/index.ts</file>
+  <file>src/core/ui/layers-panel/components/LayerContextMenu.tsx</file>
+  <file>src/core/ui/layers-panel/components/LayerItemRow.tsx</file>
+  <file>src/core/ui/layers-panel/components/LayerGroupSection.tsx</file>
+  <file>src/core/ui/layers-panel/components/LayerStatusBadge.tsx</file>
+  <file>src/core/ui/layers-panel/components/GroupStatusBadge.tsx</file>
+  <file>src/core/ui/layers-panel/components/UnloadedGroupsSection.tsx</file>
+  <file>src/core/ui/layers-panel/components/UngroupedNodesSection.tsx</file>
+  <file>src/core/ui/layers-panel/components/index.ts</file>
+  <file>src/core/ui/layers-panel/handlers/useLayersPanelHandlers.ts</file>
+  <file>src/core/ui/layers-panel/styles/LayersPanelStyles.ts</file>
+  <file>src/core/ui/layers-panel/index.ts</file>
+  -->
+  
+  <file>src/server/services/AuthService.ts</file>
+  <file>src/server/services/UsersService.ts</file>
+  <file>src/server/services/TasksService.ts</file>
+  <file>src/server/services/ModulesService.ts</file>
+  <file>src/server/types.ts</file>
+
+  <!-- Documentation & Configuration -->
+  <file>GEMINI.md</file>
+  <file>Anwendungsarchitektur.json</file>
+  <file>handbuch/handbuch.html</file>
+  <file>DEV_WORKFLOW.md</file>
+  <file>ToDo.md</file>
+  <file>BUGLOG.md</file>
+  <file>Changelog.md</file>
+  <file>DATABASE_SCHEMA.md</file>
+  <file>package.json</file>
+  <file>tsconfig.json</file>
+
+  <!-- Scripts -->
+  <file>scripts/schema.ts</file>
+  <file>scripts/setup-database.ts</file>
+</files>

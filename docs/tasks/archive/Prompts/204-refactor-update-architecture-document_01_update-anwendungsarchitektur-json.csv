@@ -1,0 +1,2 @@
+step_slug;prompt
+update-anwendungsarchitektur-json;Lese die `Anwendungsarchitektur.json` und aktualisiere sie gemäß der Spezifikation in `Tasks/204-refactor-update-architecture-document.md`, um die neue Datenbankarchitektur und die User-Rollen abzubilden.

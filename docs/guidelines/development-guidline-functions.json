@@ -1,0 +1,37 @@
+{
+  "guideline_id": "GFS-LOGIC-002",
+  "version": "1.2",
+  "type": "architecture_rule",
+  "subject": "Function (Subgraph) Development",
+  "workflow_enforcement": {
+    "atomic_steps": true,
+    "validation_required": true
+  },
+  "rules": {
+    "nature": "DATA_ASSET",
+    "storage": {
+      "type": "Database Document",
+      "collection": "functions",
+      "required_fields": [
+        "name (string)",
+        "description (string)",
+        "assetId (string reference)",
+        "nodes (JSON string of internal graph nodes)",
+        "connections (JSON string of internal edges)",
+        "inputs (JSON definition of external input ports)",
+        "outputs (JSON definition of external output ports)"
+      ]
+    },
+    "development_process": [
+      "STEP 1: Define Interface (I/O ports)",
+      "VALIDATION 1: Check interface against requirements",
+      "STEP 2: Design internal graph (nodes/connections)",
+      "VALIDATION 2: Verify graph integrity (no dead ends)",
+      "STEP 3: Serialize to JSON and persist via DataService",
+      "VALIDATION 3: Verify asset appears in UI"
+    ],
+    "rendering_requirements": {
+      "unique_ids": "If rendered as UI component, all div elements must have unique id attributes: format 'function-name-element-purpose'"
+    }
+  }
+}

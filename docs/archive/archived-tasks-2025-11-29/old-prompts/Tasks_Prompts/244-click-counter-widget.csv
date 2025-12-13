@@ -1,0 +1,321 @@
+step,action,file,code,test,documentation
+1,create,src/core/widgets/ClickCounterWidget.tsx,"import React, { useState, useEffect } from 'react';
+import styled from 'styled-components';
+import { EventBus } from '../../ecs/EventBus';
+
+interface ClickCounterWidgetProps {
+    config: {
+        nodeId: string;
+        label?: string;
+        showDecrement?: boolean;
+        showReset?: boolean;
+    };
+}
+
+export const ClickCounterWidget: React.FC<ClickCounterWidgetProps> = ({ config }) => {
+    const [count, setCount] = useState<number>(0);
+    return <div>Count: {count}</div>;
+};","import { ClickCounterWidget } from './ClickCounterWidget';
+const widget = <ClickCounterWidget config={{ nodeId: 'test-1' }} />;","Create basic component structure"
+2,add-state-logic,src/core/widgets/ClickCounterWidget.tsx,"const { nodeId, label = 'Count', showDecrement = false, showReset = false } = config;
+
+useEffect(() => {
+    const eventBus = EventBus.getInstance();
+
+    const handleValue = (payload: { value: number; nodeId: string }) => {
+        if (payload.nodeId === nodeId) {
+            setCount(payload.value);
+        }
+    };
+
+    eventBus.subscribe(`node:value:${nodeId}`, handleValue);
+    eventBus.publish(`node:get-value:${nodeId}`);
+
+    return () => {
+        eventBus.unsubscribe(`node:value:${nodeId}`, handleValue);
+    };
+}, [nodeId]);","// Mount component with node
+const node = new CounterNode('test-1', 5);
+// Widget should show 5","Add EventBus integration"
+3,add-handlers,src/core/widgets/ClickCounterWidget.tsx,"const handleIncrement = () => {
+    EventBus.getInstance().publish(`node:increment:${nodeId}`);
+};
+
+const handleDecrement = () => {
+    EventBus.getInstance().publish(`node:decrement:${nodeId}`);
+};
+
+const handleReset = () => {
+    EventBus.getInstance().publish(`node:reset:${nodeId}`);
+};","// Click buttons and verify EventBus publishes","Add event handlers"
+4,add-styled-components,src/core/widgets/ClickCounterWidget.tsx,"const Container = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--color-bg-secondary, #2a2a2a);
+    border: 1px solid var(--color-border, #444);
+    border-radius: 8px;
+    min-width: 200px;
+`;
+
+const Label = styled.div`
+    font-size: 14px;
+    color: var(--color-text-secondary, #aaa);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+`;
+
+const CountDisplay = styled.div`
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--color-primary, #4CAF50);
+    font-family: 'Courier New', monospace;
+`;
+
+const ButtonGroup = styled.div`
+    display: flex;
+    gap: 8px;
+`;
+
+const BaseButton = styled.button`
+    padding: 12px 24px;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    
+    &:hover {
+        transform: scale(1.05);
+    }
+    
+    &:active {
+        transform: scale(0.95);
+    }
+`;
+
+const IncrementButton = styled(BaseButton)`
+    background: var(--color-success, #4CAF50);
+    color: white;
+    
+    &:hover {
+        background: var(--color-success-hover, #45a049);
+    }
+`;
+
+const DecrementButton = styled(BaseButton)`
+    background: var(--color-warning, #ff9800);
+    color: white;
+    
+    &:hover {
+        background: var(--color-warning-hover, #e68900);
+    }
+`;
+
+const ResetButton = styled(BaseButton)`
+    background: var(--color-error, #f44336);
+    color: white;
+    padding: 12px 20px;
+    
+    &:hover {
+        background: var(--color-error-hover, #da190b);
+    }
+`;","// Render and verify styles in browser","Add styled-components"
+5,update-render,src/core/widgets/ClickCounterWidget.tsx,"return (
+    <Container>
+        <Label>{label}</Label>
+        <CountDisplay>{count}</CountDisplay>
+        <ButtonGroup>
+            <IncrementButton onClick={handleIncrement}>
+                +
+            </IncrementButton>
+            {showDecrement && (
+                <DecrementButton onClick={handleDecrement}>
+                    -
+                </DecrementButton>
+            )}
+            {showReset && (
+                <ResetButton onClick={handleReset}>
+                    🔄
+                </ResetButton>
+            )}
+        </ButtonGroup>
+    </Container>
+);","// Render with showDecrement=true
+// Verify - button appears
+// Render with showDecrement=false
+// Verify - button hidden","Update render with styled components"
+6,add-jsdoc,src/core/widgets/ClickCounterWidget.tsx,"/**
+ * ClickCounterWidget Props
+ */
+interface ClickCounterWidgetProps {
+
+/**
+ * ClickCounterWidget - Displays a counter with increment/decrement/reset buttons
+ * 
+ * @example
+ * <ClickCounterWidget 
+ *   config={{ 
+ *     nodeId: 'counter-1', 
+ *     label: 'Clicks',
+ *     showDecrement: true,
+ *     showReset: true
+ *   }} 
+ * />
+ * 
+ * @category Widgets
+ * @subcategory Input
+ */
+export const ClickCounterWidget: React.FC<ClickCounterWidgetProps> = ({ config }) => {","// JSDoc visible in IDE hover","Add JSDoc to component"
+7,create,src/core/widgets/ClickCounterWidget.manifest.json,"{
+    ""id"": ""click-counter-widget"",
+    ""name"": ""Click Counter Widget"",
+    ""category"": ""Input"",
+    ""subcategory"": ""Counters"",
+    ""description"": ""A counter widget with increment, decrement, and reset buttons"",
+    ""version"": ""1.0.0"",
+    ""author"": ""GameForge Studio"",
+    ""requiresNode"": true,
+    ""compatibleNodes"": [""counter-node""],
+    ""defaultProps"": {
+        ""config"": {
+            ""nodeId"": """",
+            ""label"": ""Count"",
+            ""showDecrement"": false,
+            ""showReset"": false
+        }
+    },
+    ""features"": [
+        {
+            ""id"": ""enable_decrementButton"",
+            ""name"": ""Enable Decrement Button"",
+            ""description"": ""Shows the decrement (-) button"",
+            ""defaultValue"": false,
+            ""propPath"": ""config.showDecrement""
+        },
+        {
+            ""id"": ""enable_resetButton"",
+            ""name"": ""Enable Reset Button"",
+            ""description"": ""Shows the reset (🔄) button"",
+            ""defaultValue"": false,
+            ""propPath"": ""config.showReset""
+        }
+    ],
+    ""eventBindings"": [
+        {
+            ""id"": ""onClick_increment"",
+            ""event"": ""onClick"",
+            ""action"": ""increment"",
+            ""description"": ""Triggers increment when widget is clicked""
+        }
+    ],
+    ""props"": [
+        {
+            ""name"": ""nodeId"",
+            ""type"": ""string"",
+            ""required"": true,
+            ""description"": ""ID of the CounterNode to connect to"",
+            ""category"": ""Node Configuration""
+        },
+        {
+            ""name"": ""label"",
+            ""type"": ""string"",
+            ""required"": false,
+            ""defaultValue"": ""Count"",
+            ""description"": ""Label displayed above the counter"",
+            ""category"": ""Appearance""
+        }
+    ]
+}","// Verify manifest loads correctly
+// Check features array
+// Check defaultProps","Create widget manifest"
+8,update,src/core/widgets/widget-registry.ts,"import { ClickCounterWidget } from './ClickCounterWidget';
+
+export const widgetRegistry = {
+    ...existingWidgets,
+    'click-counter-widget': ClickCounterWidget,
+};","// Verify widget loads from registry
+const Widget = widgetRegistry['click-counter-widget'];","Register widget in widget-registry"
+9,create,docs/widgets/CLICK_COUNTER_WIDGET.md,"# ClickCounterWidget
+
+**Category:** Input  
+**Subcategory:** Counters  
+**Version:** 1.0.0
+
+## Beschreibung
+
+ClickCounterWidget zeigt einen Zähler mit Increment/Decrement/Reset Buttons an.
+
+## Props
+
+| Prop | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `config.nodeId` | string | ✅ Yes | - | ID of CounterNode |
+| `config.label` | string | ❌ No | ""Count"" | Label above counter |
+| `config.showDecrement` | boolean | ❌ No | false | Show decrement button |
+| `config.showReset` | boolean | ❌ No | false | Show reset button |
+
+## EventBus Integration
+
+### Subscribe:
+- `node:value:<nodeId>` - Receives count updates
+
+### Publish:
+- `node:increment:<nodeId>` - On + button click
+- `node:decrement:<nodeId>` - On - button click
+- `node:reset:<nodeId>` - On 🔄 button click
+- `node:get-value:<nodeId>` - On mount
+
+## Debugging
+
+```javascript
+EventBus.getInstance().publish('node:increment:my-counter');
+```
+
+## Best Practices
+
+✅ DO: Immer nodeId prop setzen
+❌ DON'T: Keine State Mutations ohne EventBus
+","Open docs/widgets/CLICK_COUNTER_WIDGET.md and verify content","Create documentation file"
+10,add-test-button,src/core/ui/SystemTestPanel.tsx,"const testClickCounterWidget = () => {
+    const testContainer = document.createElement('div');
+    testContainer.id = 'click-counter-test';
+    document.body.appendChild(testContainer);
+    
+    const node = new CounterNode('demo-counter-widget', 0);
+    console.log('[TEST] ClickCounterWidget initialized');
+    
+    const root = ReactDOM.createRoot(testContainer);
+    root.render(
+        <ClickCounterWidget 
+            config={{ 
+                nodeId: 'demo-counter-widget',
+                label: 'Test Counter',
+                showDecrement: true,
+                showReset: true
+            }} 
+        />
+    );
+    
+    console.log('[TEST] Widget rendered. Check UI.');
+};
+
+// In return:
+<button onClick={testClickCounterWidget}>Test ClickCounterWidget</button>","Click button and verify:
+1. Widget renders in browser
+2. Shows count 0
+3. + button increments
+4. - button decrements
+5. 🔄 button resets
+6. Label shows ""Test Counter""","Add test button to SystemTestPanel"
+11,verify,all,,"Run all tests:
+1. Unit tests pass (6 tests)
+2. SystemTestPanel button works
+3. Widget renders correctly
+4. Feature toggles work
+5. EventBus integration works
+6. No TypeScript errors
+7. No ESLint warnings","Final verification of all components"

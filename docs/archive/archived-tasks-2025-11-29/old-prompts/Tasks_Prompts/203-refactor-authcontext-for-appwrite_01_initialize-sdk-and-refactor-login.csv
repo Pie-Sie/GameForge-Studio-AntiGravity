@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Refaktoriere die `AuthContext.tsx`. Importiere `Client` und `Account` aus dem `appwrite`-SDK. Initialisiere einen `Account`-Client. Schreibe die `login`-Funktion um: Entferne den `dataService`-Aufruf und implementiere stattdessen einen Aufruf an `account.createEmailPasswordSession(email, password)`. Nach dem erfolgreichen Login, rufe `account.get()` auf und setze den `user`-State mit der Antwort."

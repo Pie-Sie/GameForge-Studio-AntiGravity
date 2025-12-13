@@ -1,0 +1,1 @@
+(Moved from root) Refer to `GEMINI.md` for master guidelines. Original file relocated here for clarity.

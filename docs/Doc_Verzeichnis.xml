@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  GameForge Studio - Dokumentations-Verzeichnis
+  Version: 1.0
+  Erstellt: 2025-11-29
+  Zweck: Leitlinie für AI-Assistenten und Entwickler
+-->
+<DocumentationIndex>
+  
+  <!-- ============================================================
+       ESSENTIAL: Diese Docs IMMER konsultieren bei Entwicklung
+       ============================================================ -->
+  <Essential>
+    <Document id="MASTERPLAN" priority="1">
+      <path>docs/MASTERPLAN.md</path>
+      <purpose>Vision, Geschäftsmodell, Phasen-Roadmap</purpose>
+      <when>Vor JEDEM neuen Feature, bei Architektur-Entscheidungen</when>
+    </Document>
+    
+    <Document id="DATABASE_SCHEMA" priority="2">
+      <path>docs/DATABASE_SCHEMA.md</path>
+      <purpose>Appwrite Collection-Definitionen, Relationen</purpose>
+      <when>Bei DB-Operationen, neuen Collections, Schema-Änderungen</when>
+    </Document>
+    
+    <Document id="ANWENDUNGSARCHITEKTUR" priority="3">
+      <path>Anwendungsarchitektur.json</path>
+      <purpose>Service-Dependencies, Module, Datenfluss</purpose>
+      <when>Bei Service-Änderungen, neuen Komponenten</when>
+    </Document>
+  </Essential>
+
+  <!-- ============================================================
+       PROTOCOLS: Arbeitsabläufe für AI und Entwickler
+       ============================================================ -->
+  <Protocols>
+    <Protocol id="TASK_EXECUTION">
+      <path>docs/protocols/TASK_EXECUTION_PROTOCOL.md</path>
+      <purpose>Task-Bearbeitung, Auto-QA, Validierung</purpose>
+      <when>Bei JEDER Task-Implementierung</when>
+      <steps>
+        <step>1. User-Validierung vor Start</step>
+        <step>2. Kontext prüfen (UI/Logic/Windows Editor)</step>
+        <step>3. Auto-QA Pattern implementieren</step>
+        <step>4. Dev-Logger prüfen</step>
+        <step>5. Validierungs-Checkliste ausgeben</step>
+      </steps>
+    </Protocol>
+    
+    <Protocol id="DEBUGGING">
+      <path>docs/protocols/DEBUGGING_PROTOCOL.md</path>
+      <purpose>Autonomer Bug-Fixing mit Hypothesen</purpose>
+      <when>Bei Bug-Reports, [ERROR] Logs, Auto-QA FAIL</when>
+      <phases>
+        <phase>0. Kognitive Analyse (3 Hypothesen)</phase>
+        <phase>1. Instrumentierung (Sonden)</phase>
+        <phase>2. Stimulation (Trigger)</phase>
+        <phase>3. Validierung (Log-Analyse)</phase>
+        <phase>4. Definition of Done</phase>
+      </phases>
+    </Protocol>
+  </Protocols>
+
+  <!-- ============================================================
+       ARCHITECTURE: Technische Referenz-Dokumente
+       ============================================================ -->
+  <Architecture>
+    <Document id="LOGIC_GRAPH_2LAYER">
+      <path>docs/architecture/LOGIC_GRAPH_2_LAYER_ARCHITECTURE.md</path>
+      <purpose>2-Ebenen System (LayersPanel + Canvas)</purpose>
+      <services>
+        <service>LayerLibraryService (Persistent)</service>
+        <service>CanvasSessionService (Non-Persistent)</service>
+        <service>LogicGraphGroupService</service>
+      </services>
+    </Document>
+    
+    <Document id="WIDGET_GUIDELINES">
+      <path>docs/guidelines/WIDGET_DEVELOPMENT_GUIDELINES.md</path>
+      <purpose>Widget-Erstellung, Self-Manifest, 3-Mode System</purpose>
+      <when>Bei neuen Widgets, Widget-Bugs</when>
+    </Document>
+    
+    <Document id="NODE_INTEGRATION">
+      <path>docs/guidelines/NODE_INTEGRATION_GUIDE.md</path>
+      <purpose>Node-Widget-Verbindung, EventBus-Pattern</purpose>
+      <when>Bei Node-Erstellung, Widget-Node-Kommunikation</when>
+    </Document>
+  </Architecture>
+
+  <!-- ============================================================
+       GUIDELINES: Entwicklungs-Richtlinien
+       ============================================================ -->
+  <Guidelines>
+    <Guideline id="EXTERNAL_DEVELOPER">
+      <path>docs/guidelines/EXTERNAL_DEVELOPER_GUIDE.md</path>
+      <purpose>Einstieg für externe Asset-Entwickler</purpose>
+    </Guideline>
+    
+    <Guideline id="WIDGET_IMPORT">
+      <path>docs/guidelines/WIDGET_IMPORT_GUIDELINES.md</path>
+      <purpose>Import-Spezifikation für Custom Widgets</purpose>
+    </Guideline>
+    
+    <Guideline id="NODE_IMPORT">
+      <path>docs/guidelines/NODE_IMPORT_GUIDELINES.md</path>
+      <purpose>Import-Spezifikation für Custom Nodes</purpose>
+    </Guideline>
+  </Guidelines>
+
+  <!-- ============================================================
+       SERVICES: API-Dokumentation für Services
+       ============================================================ -->
+  <Services>
+    <Service id="COLLISION_DETECTION">
+      <path>docs/services/COLLISION_DETECTION_SERVICE.md</path>
+      <purpose>Gruppen-Kollisionserkennung</purpose>
+    </Service>
+    
+    <Service id="SELECTION_SERVICE">
+      <path>docs/services/LOGICGRAPH_SELECTION_SERVICE.md</path>
+      <purpose>Multi-Select, Box-Select</purpose>
+    </Service>
+    
+    <Service id="PROPERTY_TEMPLATES">
+      <path>docs/services/PROPERTY_TEMPLATE_SERVICES.md</path>
+      <purpose>Wiederverwendbare Property-Templates</purpose>
+    </Service>
+  </Services>
+
+  <!-- ============================================================
+       SYSTEMS: Core Game Systems Dokumentation (WIEDERHERGESTELLT)
+       ============================================================ -->
+  <Systems>
+    <System id="ENTITY_MANAGER">
+      <path>docs/systems/ENTITY_MANAGER.md</path>
+      <purpose>ECS-Kernstück - CRUD, Cache, Events</purpose>
+      <when>Bei Entity-bezogenen Features</when>
+    </System>
+    
+    <System id="STAT_SYSTEM">
+      <path>docs/systems/STAT_SYSTEM.md</path>
+      <purpose>StatManager - CRUD, Modifiers, Derived Stats</purpose>
+      <when>Bei Stat/Attribute-bezogenen Features</when>
+    </System>
+    
+    <System id="ENTITY_RELATIONS">
+      <path>docs/systems/ENTITY_RELATIONS_SYSTEM.md</path>
+      <purpose>Parent-Child, M:N Beziehungen, Cascade Delete</purpose>
+      <when>Bei Relations-Management</when>
+    </System>
+    
+    <System id="ENTITY_TEMPLATE">
+      <path>docs/systems/ENTITY_TEMPLATE_SYSTEM.md</path>
+      <purpose>Template-Blueprint System, Vererbung</purpose>
+      <when>Bei Template-Definition</when>
+    </System>
+  </Systems>
+
+  <!-- ============================================================
+       PLANNING: Roadmaps und aktive Planungen
+       ============================================================ -->
+  <Planning>
+    <Document id="MASTERPLAN_TODO">
+      <path>docs/MASTERPLAN-TODO.md</path>
+      <purpose>Detaillierte Phase 0-3 Roadmap mit Tasks</purpose>
+      <when>Bei Phase-Planung, Milestone-Tracking</when>
+    </Document>
+    
+    <Document id="WIDGET_SYSTEMS_OVERVIEW">
+      <path>docs/WIDGET_SYSTEMS_OVERVIEW.md</path>
+      <purpose>12-Widget Roadmap, 4 Game Systems</purpose>
+      <when>Bei Widget-Entwicklung, System-Integration</when>
+    </Document>
+  </Planning>
+
+  <!-- ============================================================
+       FOLDER STRUCTURE: Aktuelle Struktur nach Wiederherstellung
+       ============================================================ -->
+  <FolderStructure>
+    <folder name="docs/">
+      <folder name="architecture/">
+        <description>Technische Architektur (5 Dateien)</description>
+        <files>DATABASE_SCHEMA.md, LOGIC_GRAPH_2_LAYER_ARCHITECTURE.md, TECHNICAL_CONCEPT.md, NODE_OUTPUT_CATEGORIES.md</files>
+      </folder>
+      <folder name="protocols/">
+        <description>Arbeitsabläufe (3 Dateien)</description>
+        <files>TASK_EXECUTION_PROTOCOL.md, DEBUGGING_PROTOCOL.md, GAMEFORGE_CONTEXT.md</files>
+      </folder>
+      <folder name="guidelines/">
+        <description>Entwicklungs-Richtlinien (15+ Dateien)</description>
+      </folder>
+      <folder name="services/">
+        <description>Service-API-Dokumentation (3 Dateien)</description>
+      </folder>
+      <folder name="systems/">
+        <description>Core Game Systems (7 Dateien) - WIEDERHERGESTELLT</description>
+        <files>ENTITY_MANAGER.md, STAT_SYSTEM.md, ENTITY_RELATIONS_SYSTEM.md, ENTITY_TEMPLATE_SYSTEM.md</files>
+      </folder>
+      <folder name="widgets/">
+        <description>Widget-Dokumentation (6 Dateien)</description>
+      </folder>
+      <folder name="archive/">
+        <description>Archivierte Docs (historische Referenz)</description>
+      </folder>
+    </folder>
+  </FolderStructure>
+
+  <!-- ============================================================
+       QUICK REFERENCE: Häufige Lookup-Pfade
+       ============================================================ -->
+  <QuickReference>
+    <entry context="Widget erstellen">docs/guidelines/WIDGET_DEVELOPMENT_GUIDELINES.md</entry>
+    <entry context="Node erstellen">docs/guidelines/NODE_INTEGRATION_GUIDE.md</entry>
+    <entry context="Bug fixen">docs/protocols/DEBUGGING_PROTOCOL.md</entry>
+    <entry context="Task starten">docs/protocols/TASK_EXECUTION_PROTOCOL.md</entry>
+    <entry context="DB Schema">docs/architecture/DATABASE_SCHEMA.md</entry>
+    <entry context="Services">Anwendungsarchitektur.json</entry>
+    <entry context="Vision/Roadmap">docs/MASTERPLAN.md</entry>
+    <entry context="Tasks/Bugs">TODO.md</entry>
+  </QuickReference>
+
+  <!-- ============================================================
+       CLEANUP STATUS: 2025-11-29
+       ============================================================ -->
+  <CleanupLog date="2025-11-29">
+    <archived>83 Docs nach docs/archive/archived-docs-2025-11-29/</archived>
+    <archived>168 Tasks nach docs/archive/archived-tasks-2025-11-29/</archived>
+    <deleted>sup-todo.md, BUGLOG.md, ToDo.md, ToDos/</deleted>
+    <created>TODO.md (Single Source of Truth)</created>
+    <reorganized>
+      - docs/architecture/ (3 Dateien)
+      - docs/protocols/ (2 Dateien)
+      - docs/guidelines/ (15 Dateien)
+      - docs/services/ (3 Dateien)
+      - docs/widgets/ (3 Dateien)
+    </reorganized>
+  </CleanupLog>
+
+</DocumentationIndex>

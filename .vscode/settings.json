@@ -1,0 +1,17 @@
+{
+  "github.copilot.chat.trustedCommands": [
+    "read_file",
+    "replace_string_in_file",
+    "multi_replace_string_in_file",
+    "create_file",
+    "grep_search",
+    "semantic_search",
+    "file_search",
+    "list_dir",
+    "run_in_terminal",
+    "get_terminal_output",
+    "open_simple_browser",
+    "get_errors",
+    "list_code_usages"
+  ]
+}

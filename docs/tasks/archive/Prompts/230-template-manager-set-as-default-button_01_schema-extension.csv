@@ -1,0 +1,2 @@
+"step","prompt"
+"implementierung","Erweitere das Project Interface in src/core/data/types.ts um das neue Flag isDefaultLauncher: boolean. Dieses Flag kennzeichnet, welches Template als Standard-Launcher für neue User verwendet wird. Stelle sicher, dass das Flag optional ist (mit ?) da bestehende Projekte dieses Feld nicht haben. Füge auch JSDoc-Kommentar hinzu, der erklärt, dass nur ein Projekt gleichzeitig als Default Launcher markiert sein kann."

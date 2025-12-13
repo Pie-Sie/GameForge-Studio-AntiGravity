@@ -1,0 +1,53 @@
+{
+  "guideline_id": "GFS-GUI-001",
+  "version": "1.2",
+  "type": "architecture_rule",
+  "subject": "Widget Development",
+  "workflow_enforcement": {
+    "atomic_steps": true,
+    "validation_required": true
+  },
+  "rules": {
+    "fundamental_principle": "SEPARATION_OF_CONCERNS",
+    "components": {
+      "FunctionalWidget": {
+        "role": "LOGIC_ONLY",
+        "file_location": "src/core/ui/widgets/[Name]Widget.tsx",
+        "must_do": [
+          "Fetch data using hooks or DataService",
+          "Provide data via React Context to children",
+          "Accept 'windowDesignId' prop",
+          "Assign unique id attributes to all div elements: format 'component-name-element-purpose'"
+        ],
+        "must_not_do": [
+          "Render HTML structure (div, ul, span, etc.) directly",
+          "Contain CSS classes for layout"
+        ]
+      },
+      "WindowDesign": {
+        "role": "PRESENTATION_ONLY",
+        "storage": "Database (Collection: 'widgets' or 'window_designs')",
+        "composed_of": ["Section", "Column", "StandardWidget"]
+      },
+      "StandardWidget": {
+        "role": "ATOMIC_UI",
+        "file_location": "src/core/ui/widgets/[Name]Widget.tsx",
+        "must_do": [
+          "Receive data via Props OR consume specific React Context",
+          "Use CSS Modules or dedicated CSS files for styling",
+          "Assign unique id attributes to all div elements: format 'component-name-element-purpose'"
+        ],
+        "must_not_do": [
+          "Perform data fetching",
+          "Contain business logic"
+        ]
+      }
+    },
+    "styling": {
+      "mechanism": "CSS Modules exclusively or dedicated CSS file",
+      "naming_convention": "[ComponentName].module.css OR [ComponentName].css",
+      "global_imports_allowed": ["src/styles/theme.css (variables only)"],
+      "id_requirement": "Every div must have unique id for debugging and testing: 'component-name-element-purpose'"
+    }
+  }
+}

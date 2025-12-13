@@ -1,0 +1,1 @@
+(Moved) Label Widget Bugfix Test Guide - moved to docs/widgets.

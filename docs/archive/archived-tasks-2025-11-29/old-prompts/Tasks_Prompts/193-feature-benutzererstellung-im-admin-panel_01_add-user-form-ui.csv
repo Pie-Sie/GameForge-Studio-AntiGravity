@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Erweitere das `UserManagementPanel.tsx`. Füge einen 'Add User'-Button hinzu. Implementiere ein modales Fenster (z.B. mit der `Modal`-Komponente), das ein Formular mit Feldern für E-Mail, Passwort und einer Multi-Select-Box für Rollen enthält. Die Logik zum Speichern wird im nächsten Schritt implementiert."

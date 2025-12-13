@@ -1,0 +1,56 @@
+{
+  "guides": {
+    "appwrite": {
+      "title": "Appwrite Setup",
+      "steps": [
+        { 
+          "id": "step1", 
+          "title": "Projekt & Endpoint", 
+          "content": "1. Erstelle ein Projekt in der Appwrite Console.\n2. Gehe zu 'Settings' (Einstellungen).\n3. Kopiere 'API Endpoint' (z.B. https://cloud.appwrite.io/v1) und 'Project ID'." 
+        },
+        { 
+          "id": "step2", 
+          "title": "API Key", 
+          "content": "1. Gehe zu 'Overview' -> 'API Keys'.\n2. Erstelle einen Key mit Scopes: 'documents.read', 'documents.write', 'collections.read', 'collections.write', 'attributes.read', 'attributes.write', 'indexes.read', 'indexes.write'.\n3. Kopiere das 'API Key Secret'." 
+        },
+        { 
+          "id": "step3", 
+          "title": "Database ID", 
+          "content": "1. Gehe zu 'Databases'.\n2. Erstelle eine neue Datenbank (oder nutze eine existierende).\n3. Kopiere die 'Database ID' (steht oft neben dem Namen oder in den Settings)." 
+        }
+      ]
+    },
+    "firebase": {
+      "title": "Firebase Setup",
+      "steps": [
+        { "id": "step1", "title": "Projekt erstellen", "content": "Erstelle ein neues Projekt in der Firebase Console (console.firebase.google.com)." },
+        { "id": "step2", "title": "Firestore aktivieren", "content": "Gehe zu 'Build' -> 'Firestore Database' und klicke 'Create database'. Wähle 'Start in test mode' für den Anfang." },
+        { "id": "step3", "title": "Config finden", "content": "Gehe zu 'Project settings' (Zahnrad) -> 'General'. Scrolle nach unten zu 'Your apps'. Wähle 'Web' (</>). Registriere die App. Kopiere die 'firebaseConfig' Werte (apiKey, authDomain, projectId, etc.)." }
+      ]
+    },
+    "mongodb": {
+      "title": "MongoDB Setup",
+      "steps": [
+        { "id": "step1", "title": "Cluster erstellen", "content": "Erstelle einen Cluster in MongoDB Atlas (cloud.mongodb.com)." },
+        { "id": "step2", "title": "User & Network", "content": "1. 'Database Access': Erstelle User mit R/W Rechten.\n2. 'Network Access': Füge IP hinzu (0.0.0.0/0 für Test)." },
+        { "id": "step3", "title": "Connection String", "content": "Klicke 'Connect' -> 'Drivers'. Kopiere den String (z.B. mongodb+srv://<user>:<pass>@cluster...). Ersetze <password> mit deinem User-Passwort." }
+      ]
+    },
+    "supabase": {
+      "title": "Supabase Setup",
+      "steps": [
+        { "id": "step1", "title": "Projekt erstellen", "content": "Erstelle ein neues Projekt in Supabase (supabase.com)." },
+        { "id": "step2", "title": "URL & Key", "content": "Gehe zu 'Project Settings' -> 'API'.\n1. Kopiere 'Project URL' -> Endpoint.\n2. Kopiere 'anon' / 'public' Key -> API Key." },
+        { "id": "step3", "title": "Tabellen", "content": "Der Wizard wird versuchen, die Tabellen automatisch anzulegen. Stelle sicher, dass der Key Schreibrechte hat (RLS Policies beachten)." }
+      ]
+    },
+    "custom": {
+      "title": "Custom Configuration",
+      "steps": [
+        { "id": "step1", "title": "JSON Format", "content": "Erstelle ein valides JSON Objekt mit deiner Konfiguration. Beispiel:\n\n{\n  \"endpoint\": \"https://api.custom-db.com/v1\",\n  \"apiKey\": \"sk_prod_123456789\",\n  \"database\": \"gameforge_template_db\",\n  \"options\": {\n    \"timeout\": 5000,\n    \"retries\": 3\n  }\n}" },
+        { "id": "step2", "title": "Security", "content": "Füge KEINEN ausführbaren Code ein. Nur Daten (Strings, Numbers, Booleans)." },
+        { "id": "step3", "title": "Validation", "content": "Der Wizard prüft nur das JSON-Format. Die Verbindung wird vom Backend geprüft." }
+      ]
+    }
+  }
+}

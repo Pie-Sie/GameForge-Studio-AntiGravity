@@ -1,0 +1,253 @@
+/**
+ * LauncherBlockedScreen.css
+ * 
+ * Styles für Launcher-Only Enforcement Screen (Phase 1.5.11)
+ * 
+ * Design: Blender-Style Dark Theme mit GameForge Branding
+ * 
+ * @version 1.0.0
+ * @date 2025-12-06
+ */
+
+/* ============================================================================
+ * MAIN CONTAINER
+ * ============================================================================ */
+
+.launcher-blocked-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99999;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  color: #ffffff;
+}
+
+.launcher-blocked-content {
+  max-width: 600px;
+  padding: 60px 40px;
+  text-align: center;
+  
+  background: rgba(30, 30, 30, 0.95);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+ * ICON
+ * ============================================================================ */
+
+.launcher-blocked-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ============================================================================
+ * TITLE & MESSAGE
+ * ============================================================================ */
+
+.launcher-blocked-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.launcher-blocked-message {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #cccccc;
+  margin: 0 0 30px 0;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================================================
+ * ERROR DETAILS (EXPANDABLE)
+ * ============================================================================ */
+
+.launcher-blocked-details {
+  margin: 30px 0;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.launcher-blocked-details summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #999999;
+  user-select: none;
+  transition: all 0.2s;
+}
+
+.launcher-blocked-details summary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.launcher-blocked-details[open] summary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.launcher-blocked-error-info {
+  padding: 16px;
+}
+
+.error-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.error-row:last-child {
+  margin-bottom: 0;
+}
+
+.error-label {
+  color: #888888;
+  min-width: 120px;
+  font-weight: 500;
+}
+
+.error-value {
+  color: #ff6b6b;
+  font-family: 'Consolas', 'Monaco', monospace;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  flex: 1;
+  word-break: break-all;
+}
+
+.error-value pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+
+/* ============================================================================
+ * ACTIONS
+ * ============================================================================ */
+
+.launcher-blocked-actions {
+  margin: 30px 0;
+}
+
+.launcher-blocked-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.launcher-blocked-button:hover {
+  background: linear-gradient(135deg, #5a9ef2 0%, #4585cc 100%);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.5);
+  transform: translateY(-2px);
+}
+
+.launcher-blocked-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+}
+
+.button-icon {
+  font-size: 20px;
+}
+
+/* ============================================================================
+ * HELP TEXT
+ * ============================================================================ */
+
+.launcher-blocked-help {
+  font-size: 14px;
+  color: #888888;
+  margin: 20px 0 0 0;
+}
+
+.launcher-blocked-link {
+  color: #4a90e2;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.launcher-blocked-link:hover {
+  color: #5a9ef2;
+  text-decoration: underline;
+}
+
+/* ============================================================================
+ * RESPONSIVE
+ * ============================================================================ */
+
+@media (max-width: 768px) {
+  .launcher-blocked-content {
+    padding: 40px 20px;
+    margin: 20px;
+  }
+  
+  .launcher-blocked-title {
+    font-size: 24px;
+  }
+  
+  .launcher-blocked-message {
+    font-size: 14px;
+  }
+  
+  .launcher-blocked-button {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}

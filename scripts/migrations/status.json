@@ -1,0 +1,27 @@
+{
+  "applied": [
+    "001",
+    "002",
+    "003"
+  ],
+  "history": [
+    {
+      "version": "001",
+      "name": "create_asset_registry",
+      "appliedAt": "2025-11-30T21:33:49.240Z",
+      "status": "applied"
+    },
+    {
+      "version": "002",
+      "name": "create_drop_tables",
+      "appliedAt": "2025-11-30T21:34:17.357Z",
+      "status": "applied"
+    },
+    {
+      "version": "003",
+      "name": "create_progression",
+      "appliedAt": "2025-11-30T21:35:01.535Z",
+      "status": "applied"
+    }
+  ]
+}

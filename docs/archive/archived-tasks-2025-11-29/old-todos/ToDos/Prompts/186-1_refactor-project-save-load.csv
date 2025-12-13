@@ -1,0 +1,2 @@
+"step","prompt"
+"refactor-save-load","Refaktoriere die `handleSaveProject`- und `handleLoadProject`-Methoden im `ProjectManager` und in `index.tsx`. Entferne die Logik für Datei-Downloads und -Uploads. Rufe stattdessen die Methoden des `DataService` auf (`create`, `update`, `getAll`), um Projektzustände im LocalStorage zu persistieren und zu laden."

@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Überarbeite das `RoleManagementPanel.tsx`. Ändere die UI so, dass ein Klick auf eine Rolle ein Bearbeitungs-Modal öffnet. Implementiere in diesem Modal eine Liste von Checkboxen, die alle verfügbaren Berechtigungen aus der 'roles'-Sammlung (oder einer separaten 'permissions'-Sammlung) anzeigt. Implementiere die Speicherlogik, die bei 'Save' das `permissions`-Array der Rolle über den `dataService.update`-Aufruf aktualisiert."

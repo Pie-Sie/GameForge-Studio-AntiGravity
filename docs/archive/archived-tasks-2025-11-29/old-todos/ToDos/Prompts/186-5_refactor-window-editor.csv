@@ -1,0 +1,2 @@
+"step","prompt"
+"refactor-window-editor","Refaktoriere den `WindowEditorPanel.tsx`. Alle Änderungen an `windowDesigns` (Erstellen, Löschen, Layout-Änderungen) sollen nicht nur im lokalen State (`onDesignsChange`) verwaltet, sondern auch über den `DataService` im LocalStorage des aktuellen Projekts persistiert werden."

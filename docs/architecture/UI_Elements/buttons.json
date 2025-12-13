@@ -1,0 +1,2906 @@
+[
+  {
+    "ui_id": "ui_0027 ",
+    "label_key": "button_label_ui_0027  ",
+    "action_handler": "{handleDamage}",
+    "source_file": "src\\components\\stats\\StatComponentsTest.tsx",
+    "source_line": 212,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0029 ",
+    "label_key": "button_label_ui_0029  ",
+    "action_handler": "{handleHeal}",
+    "source_file": "src\\components\\stats\\StatComponentsTest.tsx",
+    "source_line": 225,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0041 ",
+    "label_key": "button_label_ui_0041  ",
+    "action_handler": "{handleBoost}",
+    "source_file": "src\\components\\stats\\StatComponentsTest.tsx",
+    "source_line": 252,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0179 ",
+    "label_key": "button_label_ui_0179  ",
+    "action_handler": "{() => setFilter(f)}",
+    "source_file": "src\\core\\ui\\AssetPanel.tsx",
+    "source_line": 85,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0251 ",
+    "label_key": "button_label_ui_0251  ",
+    "action_handler": "{handleOpenButtonClick}",
+    "source_file": "src\\core\\ui\\ComponentCard.tsx",
+    "source_line": 117,
+    "style_class": "{\n                                viewMode === 'list'\n                                    ? 'component-card__open-button component-card__open-button--list-mode'\n                                    : 'component-card__open-button'\n                            }"
+  },
+  {
+    "ui_id": "ui_0279 ",
+    "label_key": "button_label_ui_0279  ",
+    "action_handler": "{() => handleItemClick(item.onClick)}",
+    "source_file": "src\\core\\ui\\ContextMenu.tsx",
+    "source_line": 80,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0302 ",
+    "label_key": "button_label_ui_0302  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 205,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0314 ",
+    "label_key": "button_label_ui_0314  ",
+    "action_handler": "{handleSaveAs}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 219,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0316 ",
+    "label_key": "button_label_ui_0316  ",
+    "action_handler": "{handleDelete}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 220,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0320 ",
+    "label_key": "button_label_ui_0320  ",
+    "action_handler": "{() => setActiveCategory(cat)}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 233,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0326 ",
+    "label_key": "button_label_ui_0326  ",
+    "action_handler": "{handleRevertChanges}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 248,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0328 ",
+    "label_key": "button_label_ui_0328  ",
+    "action_handler": "{handleSaveChanges}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 251,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0337 ",
+    "label_key": "button_label_ui_0337  ",
+    "action_handler": "{() => setIsSaveAsModalOpen(false)}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 268,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0339 ",
+    "label_key": "button_label_ui_0339  ",
+    "action_handler": "{handleConfirmSaveAs}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 269,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0351 ",
+    "label_key": "button_label_ui_0351  ",
+    "action_handler": "{() => setIsDeleteConfirmOpen(false)}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 280,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0353 ",
+    "label_key": "button_label_ui_0353  ",
+    "action_handler": "{handleConfirmDelete}",
+    "source_file": "src\\core\\ui\\DraggableSettingsWindow.tsx",
+    "source_line": 281,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0366 ",
+    "label_key": "button_label_ui_0366  ",
+    "action_handler": "{loadDefaultTemplate}",
+    "source_file": "src\\core\\ui\\EndUserView.tsx",
+    "source_line": 104,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0368 ",
+    "label_key": "button_label_ui_0368  ",
+    "action_handler": "{onLogout}",
+    "source_file": "src\\core\\ui\\EndUserView.tsx",
+    "source_line": 107,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0376 ",
+    "label_key": "button_label_ui_0376  ",
+    "action_handler": "{onLogout}",
+    "source_file": "src\\core\\ui\\EndUserView.tsx",
+    "source_line": 122,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0385 ",
+    "label_key": "button_label_ui_0385  ",
+    "action_handler": "{onLogout}",
+    "source_file": "src\\core\\ui\\EndUserView.tsx",
+    "source_line": 138,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0416 ",
+    "label_key": "button_label_ui_0416  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\HelpManual.tsx",
+    "source_line": 32,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0543 ",
+    "label_key": "button_label_ui_0543  ",
+    "action_handler": "{handleGroupSelected}",
+    "source_file": "src\\core\\ui\\LayersPanel.tsx",
+    "source_line": 628,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0556 ",
+    "label_key": "button_label_ui_0556  ",
+    "action_handler": "{toggleCategoryFilterMenu}",
+    "source_file": "src\\core\\ui\\LibraryPanel.tsx",
+    "source_line": 702,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0560 ",
+    "label_key": "button_label_ui_0560  ",
+    "action_handler": "{() => setViewMode('grid')}",
+    "source_file": "src\\core\\ui\\LibraryPanel.tsx",
+    "source_line": 719,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0562 ",
+    "label_key": "button_label_ui_0562  ",
+    "action_handler": "{() => setViewMode('list')}",
+    "source_file": "src\\core\\ui\\LibraryPanel.tsx",
+    "source_line": 726,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0601 ",
+    "label_key": "button_label_ui_0601  ",
+    "action_handler": "{() => handleChangWidgetCategory(contextMenuWidget, cat)}",
+    "source_file": "src\\core\\ui\\LibraryPanel.tsx",
+    "source_line": 850,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0611 ",
+    "label_key": "button_label_ui_0611  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\LoadWindowDialog.tsx",
+    "source_line": 66,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0633 ",
+    "label_key": "button_label_ui_0633  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\LoadWindowDialog.tsx",
+    "source_line": 126,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0635 ",
+    "label_key": "button_label_ui_0635  ",
+    "action_handler": "{handleLoad}",
+    "source_file": "src\\core\\ui\\LoadWindowDialog.tsx",
+    "source_line": 129,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0696 ",
+    "label_key": "button_label_ui_0696  ",
+    "action_handler": "{() => setShowConfirmClear(false)}",
+    "source_file": "src\\core\\ui\\LogicGraphPanel.tsx",
+    "source_line": 855,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0698 ",
+    "label_key": "button_label_ui_0698  ",
+    "action_handler": "{() => {\n                                        // HIDE ALL: Groups + ungrouped nodes (persists in localStorage)\n                                        groupService.getAllGroups().forEach(g => groupService.updateGroup(g.id, { hidden: true }));\n\n                                        // Hide all ungrouped nodes\n                                        nodes.forEach(n => {\n                                            const inAnyGroup = groupService.getAllGroups().some(g => (g as any).nodeIds?.includes(n.id));\n                                            if (!inAnyGroup) {\n                                                (n as any).hidden = true;\n                                            }\n                                        });\n\n                                        const selectionService = LogicGraphSelectionService.getInstance();\n                                        selectionService.clearSelection();\n                                        setLayoutRevision(prev => prev + 1);\n                                        setShowConfirmClear(false);\n\n                                        // Notify LayersPanel\n                                        window.dispatchEvent(new CustomEvent('logicgraph:canvas-cleared'));\n                                    }}",
+    "source_file": "src\\core\\ui\\LogicGraphPanel.tsx",
+    "source_line": 856,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0725 ",
+    "label_key": "button_label_ui_0725  ",
+    "action_handler": "",
+    "source_file": "src\\core\\ui\\LoginPage.tsx",
+    "source_line": 84,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0728 ",
+    "label_key": "button_label_ui_0728  ",
+    "action_handler": "{() => handleQuickLogin('superadmin')}",
+    "source_file": "src\\core\\ui\\LoginPage.tsx",
+    "source_line": 89,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0730 ",
+    "label_key": "button_label_ui_0730  ",
+    "action_handler": "{() => handleQuickLogin('template-admin')}",
+    "source_file": "src\\core\\ui\\LoginPage.tsx",
+    "source_line": 92,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0732 ",
+    "label_key": "button_label_ui_0732  ",
+    "action_handler": "{() => handleQuickLogin('admin')}",
+    "source_file": "src\\core\\ui\\LoginPage.tsx",
+    "source_line": 95,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0734 ",
+    "label_key": "button_label_ui_0734  ",
+    "action_handler": "{() => handleQuickLogin('user')}",
+    "source_file": "src\\core\\ui\\LoginPage.tsx",
+    "source_line": 98,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0737 ",
+    "label_key": "button_label_ui_0737  ",
+    "action_handler": "{handleDebugLogin}",
+    "source_file": "src\\core\\ui\\LoginPage.tsx",
+    "source_line": 104,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0746 ",
+    "label_key": "button_label_ui_0746  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\Modal.tsx",
+    "source_line": 43,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0810 ",
+    "label_key": "button_label_ui_0810  ",
+    "action_handler": "{() => setIsLogVisible(!isLogVisible)}",
+    "source_file": "src\\core\\ui\\ProgressBarHeader.tsx",
+    "source_line": 55,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0824 ",
+    "label_key": "button_label_ui_0824  ",
+    "action_handler": "{() => {\n                            // retry fetch\n                            fetchProjects();\n                        }}",
+    "source_file": "src\\core\\ui\\ProjectLoadModal.tsx",
+    "source_line": 65,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0880 ",
+    "label_key": "button_label_ui_0880  ",
+    "action_handler": "{onToggleInspectorHelp}",
+    "source_file": "src\\core\\ui\\RightSidebar.tsx",
+    "source_line": 404,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0885 ",
+    "label_key": "button_label_ui_0885  ",
+    "action_handler": "{() => setIsOpen(!isOpen)}",
+    "source_file": "src\\core\\ui\\SectionInspector.tsx",
+    "source_line": 46,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0949 ",
+    "label_key": "button_label_ui_0949  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\SettingsPanel.tsx",
+    "source_line": 90,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0956 ",
+    "label_key": "button_label_ui_0956  ",
+    "action_handler": "{() => handleTabClick(index)}",
+    "source_file": "src\\core\\ui\\TabSystem.tsx",
+    "source_line": 56,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0968 ",
+    "label_key": "button_label_ui_0968  ",
+    "action_handler": "{onRunAllTests}",
+    "source_file": "src\\core\\ui\\TestChecklist.tsx",
+    "source_line": 41,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0981 ",
+    "label_key": "button_label_ui_0981  ",
+    "action_handler": "{() => onRunTest(taskSlug, taskName)}",
+    "source_file": "src\\core\\ui\\TestChecklist.tsx",
+    "source_line": 62,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0990 ",
+    "label_key": "button_label_ui_0990  ",
+    "action_handler": "{handleCopy}",
+    "source_file": "src\\core\\ui\\TestResultModal.tsx",
+    "source_line": 33,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0992 ",
+    "label_key": "button_label_ui_0992  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\TestResultModal.tsx",
+    "source_line": 36,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_0999 ",
+    "label_key": "button_label_ui_0999  ",
+    "action_handler": "{() => onRemove(toast.id)}",
+    "source_file": "src\\core\\ui\\ToastNotification.tsx",
+    "source_line": 56,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1004 ",
+    "label_key": "button_label_ui_1004  ",
+    "action_handler": "{(e) => {\n                            e.stopPropagation();\n                            if (isFileMenuOpen) {\n                                setIsFileMenuOpen(false);\n                            } else {\n                                openFileMenu();\n                            }\n                        }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 211,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1010 ",
+    "label_key": "button_label_ui_1010  ",
+    "action_handler": "{() => { setIsAssetCreationDialogOpen(true); setIsFileMenuOpen(false); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 257,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1012 ",
+    "label_key": "button_label_ui_1012  ",
+    "action_handler": "{() => { handleSaveAsClick(); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 267,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1016 ",
+    "label_key": "button_label_ui_1016  ",
+    "action_handler": "{() => { setIsAssetCreationDialogOpen(true); setIsFileMenuOpen(false); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 272,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1019 ",
+    "label_key": "button_label_ui_1019  ",
+    "action_handler": "{() => { setIsAssetCreationDialogOpen(true); setIsFileMenuOpen(false); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 284,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1021 ",
+    "label_key": "button_label_ui_1021  ",
+    "action_handler": "{() => { handleSaveAsClick(); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 294,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1025 ",
+    "label_key": "button_label_ui_1025  ",
+    "action_handler": "{() => { onOpenAssetLoader?.(); setIsFileMenuOpen(false); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 299,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1027 ",
+    "label_key": "button_label_ui_1027  ",
+    "action_handler": "{() => { EventBus.getInstance().publish('template:manager:open'); setIsFileMenuOpen(false); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 309,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1030 ",
+    "label_key": "button_label_ui_1030  ",
+    "action_handler": "{() => { onExportHTML(); setIsFileMenuOpen(false); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 313,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1034 ",
+    "label_key": "button_label_ui_1034  ",
+    "action_handler": "{onUndo}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 323,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1037 ",
+    "label_key": "button_label_ui_1037  ",
+    "action_handler": "{onRedo}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 326,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1040 ",
+    "label_key": "button_label_ui_1040  ",
+    "action_handler": "{() => {\n                        setDraftName(projectName);\n                        setDraftLive(isProjectLive);\n                        setIsSaveDialogOpen(true);\n                    }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 329,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1053 ",
+    "label_key": "button_label_ui_1053  ",
+    "action_handler": "{(e) => { e.stopPropagation(); setIsEditPopoverOpen(true); }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 364,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1067 ",
+    "label_key": "button_label_ui_1067  ",
+    "action_handler": "{() => setIsEditPopoverOpen(false)}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 395,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1070 ",
+    "label_key": "button_label_ui_1070  ",
+    "action_handler": "{onPreview}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 404,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1074 ",
+    "label_key": "button_label_ui_1074  ",
+    "action_handler": "{onAdminClick}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 409,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1078 ",
+    "label_key": "button_label_ui_1078  ",
+    "action_handler": "{onDebugScrollbarClick}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 415,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1081 ",
+    "label_key": "button_label_ui_1081  ",
+    "action_handler": "{onLogout}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 420,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1084 ",
+    "label_key": "button_label_ui_1084  ",
+    "action_handler": "{onSettingsClick}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 424,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1087 ",
+    "label_key": "button_label_ui_1087  ",
+    "action_handler": "{onHelpClick}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 428,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1099 ",
+    "label_key": "button_label_ui_1099  ",
+    "action_handler": "{() => setIsDeleteConfirmOpen(false)}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 436,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1101 ",
+    "label_key": "button_label_ui_1101  ",
+    "action_handler": "{handleConfirmDelete}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 437,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1115 ",
+    "label_key": "button_label_ui_1115  ",
+    "action_handler": "{() => setIsSaveDialogOpen(false)}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 472,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1117 ",
+    "label_key": "button_label_ui_1117  ",
+    "action_handler": "{() => {\n                                    onProjectNameChange(draftName);\n                                    onIsProjectLiveChange(draftLive);\n                                    onSave();\n                                    setIsSaveDialogOpen(false);\n                                }}",
+    "source_file": "src\\core\\ui\\Toolbar.tsx",
+    "source_line": 473,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1135 ",
+    "label_key": "button_label_ui_1135  ",
+    "action_handler": "{(e) => { e.stopPropagation(); handleAddSection('start'); }}",
+    "source_file": "src\\core\\ui\\UIEditorPanel.tsx",
+    "source_line": 1009,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1140 ",
+    "label_key": "button_label_ui_1140  ",
+    "action_handler": "{(e) => { e.stopPropagation(); handleAddSection('end'); }}",
+    "source_file": "src\\core\\ui\\UIEditorPanel.tsx",
+    "source_line": 1041,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1157 ",
+    "label_key": "button_label_ui_1157  ",
+    "action_handler": "{() => setDeleteWidgetId(null)}",
+    "source_file": "src\\core\\ui\\UIEditorPanel.tsx",
+    "source_line": 1104,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1159 ",
+    "label_key": "button_label_ui_1159  ",
+    "action_handler": "{() => {\n                                    EventBus.getInstance().publish('ui-widget:delete', { widgetId: deleteWidgetId });\n                                    setDeleteWidgetId(null);\n                                }}",
+    "source_file": "src\\core\\ui\\UIEditorPanel.tsx",
+    "source_line": 1111,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1164 ",
+    "label_key": "button_label_ui_1164  ",
+    "action_handler": "{() => setIsDatenMenuOpen(!isDatenMenuOpen)}",
+    "source_file": "src\\core\\ui\\ViewportControls.tsx",
+    "source_line": 113,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1194 ",
+    "label_key": "button_label_ui_1194  ",
+    "action_handler": "{handleSetFavorite}",
+    "source_file": "src\\core\\ui\\ViewportControls.tsx",
+    "source_line": 199,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1207 ",
+    "label_key": "button_label_ui_1207  ",
+    "action_handler": "{onWindowSave}",
+    "source_file": "src\\core\\ui\\ViewportControls.tsx",
+    "source_line": 221,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1209 ",
+    "label_key": "button_label_ui_1209  ",
+    "action_handler": "{onWindowLoad}",
+    "source_file": "src\\core\\ui\\ViewportControls.tsx",
+    "source_line": 224,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1214 ",
+    "label_key": "button_label_ui_1214  ",
+    "action_handler": "{() => setIsOpen(!isOpen)}",
+    "source_file": "src\\core\\ui\\WidgetInspector.tsx",
+    "source_line": 28,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1248 ",
+    "label_key": "button_label_ui_1248  ",
+    "action_handler": "{handleSelectParentSection}",
+    "source_file": "src\\core\\ui\\WidgetInspector.tsx",
+    "source_line": 282,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1251 ",
+    "label_key": "button_label_ui_1251  ",
+    "action_handler": "{handleSelectParentColumn}",
+    "source_file": "src\\core\\ui\\WidgetInspector.tsx",
+    "source_line": 287,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1254 ",
+    "label_key": "button_label_ui_1254  ",
+    "action_handler": "{() => setIsExtendedModalOpen(true)}",
+    "source_file": "src\\core\\ui\\WidgetInspector.tsx",
+    "source_line": 294,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1332 ",
+    "label_key": "button_label_ui_1332  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\WindowDesignManager.tsx",
+    "source_line": 42,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1362 ",
+    "label_key": "button_label_ui_1362  ",
+    "action_handler": "{(e) => {\n                                                        e.stopPropagation();\n                                                        onLoad(design.id);\n                                                        onClose();\n                                                    }}",
+    "source_file": "src\\core\\ui\\WindowDesignManager.tsx",
+    "source_line": 110,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1364 ",
+    "label_key": "button_label_ui_1364  ",
+    "action_handler": "{(e) => {\n                                                        e.stopPropagation();\n                                                        setEditingId(design.id);\n                                                        setEditingName(design.name);\n                                                    }}",
+    "source_file": "src\\core\\ui\\WindowDesignManager.tsx",
+    "source_line": 121,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1366 ",
+    "label_key": "button_label_ui_1366  ",
+    "action_handler": "{(e) => {\n                                                        e.stopPropagation();\n                                                        setDeleteConfirmId(design.id);\n                                                    }}",
+    "source_file": "src\\core\\ui\\WindowDesignManager.tsx",
+    "source_line": 132,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1383 ",
+    "label_key": "button_label_ui_1383  ",
+    "action_handler": "{() => setDeleteConfirmId(null)}",
+    "source_file": "src\\core\\ui\\WindowDesignManager.tsx",
+    "source_line": 194,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1385 ",
+    "label_key": "button_label_ui_1385  ",
+    "action_handler": "{() => {\n                                    if (deleteConfirmId) {\n                                        onDelete(deleteConfirmId);\n                                        setDeleteConfirmId(null);\n                                    }\n                                }}",
+    "source_file": "src\\core\\ui\\WindowDesignManager.tsx",
+    "source_line": 208,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1393 ",
+    "label_key": "button_label_ui_1393  ",
+    "action_handler": "{handleOpenPicker}",
+    "source_file": "src\\core\\ui\\WindowEditorPanel.tsx",
+    "source_line": 452,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1450 ",
+    "label_key": "button_label_ui_1450  ",
+    "action_handler": "{() => setIsDeviceDialogOpen(false)}",
+    "source_file": "src\\core\\ui\\WindowEditorPanel.tsx",
+    "source_line": 555,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1452 ",
+    "label_key": "button_label_ui_1452  ",
+    "action_handler": "{handleDeviceDialogConfirm}",
+    "source_file": "src\\core\\ui\\WindowEditorPanel.tsx",
+    "source_line": 561,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1467 ",
+    "label_key": "button_label_ui_1467  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\AdminDashboard.tsx",
+    "source_line": 214,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1471 ",
+    "label_key": "button_label_ui_1471  ",
+    "action_handler": "{() => handleTabClick(index)}",
+    "source_file": "src\\core\\ui\\admin\\AdminDashboard.tsx",
+    "source_line": 229,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1535 ",
+    "label_key": "button_label_ui_1535  ",
+    "action_handler": "{() => handleClone(d)}",
+    "source_file": "src\\core\\ui\\admin\\AdminDesignsPanel.tsx",
+    "source_line": 125,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1537 ",
+    "label_key": "button_label_ui_1537  ",
+    "action_handler": "{() => toggleExpand(d.id)}",
+    "source_file": "src\\core\\ui\\admin\\AdminDesignsPanel.tsx",
+    "source_line": 126,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1579 ",
+    "label_key": "button_label_ui_1579  ",
+    "action_handler": "{loadAllEntries}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 184,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1585 ",
+    "label_key": "button_label_ui_1585  ",
+    "action_handler": "{() => setRawSearch('')}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 199,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1587 ",
+    "label_key": "button_label_ui_1587  ",
+    "action_handler": "{() => setIsImportVisible(v => !v)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 206,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1687 ",
+    "label_key": "button_label_ui_1687  ",
+    "action_handler": "{() => saveEntry(entry.id)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 371,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1689 ",
+    "label_key": "button_label_ui_1689  ",
+    "action_handler": "{() => toggleEdit(entry.id)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 379,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1691 ",
+    "label_key": "button_label_ui_1691  ",
+    "action_handler": "{() => requestDelete(entry.id, entry.name)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 387,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1707 ",
+    "label_key": "button_label_ui_1707  ",
+    "action_handler": "{cancelDelete}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 422,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1709 ",
+    "label_key": "button_label_ui_1709  ",
+    "action_handler": "{confirmDelete}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 425,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1718 ",
+    "label_key": "button_label_ui_1718  ",
+    "action_handler": "{loadAllEntries}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 247,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1724 ",
+    "label_key": "button_label_ui_1724  ",
+    "action_handler": "{() => setRawSearch('')}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 262,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1726 ",
+    "label_key": "button_label_ui_1726  ",
+    "action_handler": "{() => setIsImportVisible(v => !v)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 269,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1867 ",
+    "label_key": "button_label_ui_1867  ",
+    "action_handler": "{() => saveEntry(entry.id)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 483,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1869 ",
+    "label_key": "button_label_ui_1869  ",
+    "action_handler": "{() => toggleEdit(entry.id)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 491,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1871 ",
+    "label_key": "button_label_ui_1871  ",
+    "action_handler": "{() => requestDelete(entry.id, entry.name)}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 499,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1887 ",
+    "label_key": "button_label_ui_1887  ",
+    "action_handler": "{cancelDelete}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 534,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1889 ",
+    "label_key": "button_label_ui_1889  ",
+    "action_handler": "{confirmDelete}",
+    "source_file": "src\\core\\ui\\admin\\AdminWidgetsPanel.tsx",
+    "source_line": 537,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1898 ",
+    "label_key": "button_label_ui_1898  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\AssetEditWindow.tsx",
+    "source_line": 162,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1927 ",
+    "label_key": "button_label_ui_1927  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\AssetEditWindow.tsx",
+    "source_line": 238,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1929 ",
+    "label_key": "button_label_ui_1929  ",
+    "action_handler": "{handleSave}",
+    "source_file": "src\\core\\ui\\admin\\AssetEditWindow.tsx",
+    "source_line": 241,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_1992 ",
+    "label_key": "button_label_ui_1992  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 216,
+    "style_class": "\"close-button\""
+  },
+  {
+    "ui_id": "ui_1999 ",
+    "label_key": "button_label_ui_1999  ",
+    "action_handler": "{() => setErrorMessage('')}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 224,
+    "style_class": ""
+  },
+  {
+    "ui_id": "ui_2007 ",
+    "label_key": "button_label_ui_2007  ",
+    "action_handler": "{handleAddCategory}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 247,
+    "style_class": "\"add-button\""
+  },
+  {
+    "ui_id": "ui_2021 ",
+    "label_key": "button_label_ui_2021  ",
+    "action_handler": "{handleSaveEdit}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 278,
+    "style_class": "\"save-edit-button\""
+  },
+  {
+    "ui_id": "ui_2023 ",
+    "label_key": "button_label_ui_2023  ",
+    "action_handler": "{() => setEditingId(null)}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 281,
+    "style_class": "\"cancel-edit-button\""
+  },
+  {
+    "ui_id": "ui_2030 ",
+    "label_key": "button_label_ui_2030  ",
+    "action_handler": "{() => handleEditCategory(category.id)}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 289,
+    "style_class": "\"edit-button\""
+  },
+  {
+    "ui_id": "ui_2033 ",
+    "label_key": "button_label_ui_2033  ",
+    "action_handler": "{() => handleDeleteCategory(category.id)}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 296,
+    "style_class": "\"delete-button\""
+  },
+  {
+    "ui_id": "ui_2036 ",
+    "label_key": "button_label_ui_2036  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 313,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_2038 ",
+    "label_key": "button_label_ui_2038  ",
+    "action_handler": "{handleSave}",
+    "source_file": "src\\core\\ui\\admin\\CategoryManager.tsx",
+    "source_line": 316,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_2073 ",
+    "label_key": "button_label_ui_2073  ",
+    "action_handler": "{() => {\n                            const next = !useRemoteDb;\n                            (dataService as any).setUseRemoteDb?.(next);\n                            setUseRemoteDb(next);\n                        }}",
+    "source_file": "src\\core\\ui\\admin\\DataServiceDebugPanel.tsx",
+    "source_line": 109,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2077 ",
+    "label_key": "button_label_ui_2077  ",
+    "action_handler": "{handleCreateTestProject}",
+    "source_file": "src\\core\\ui\\admin\\DataServiceDebugPanel.tsx",
+    "source_line": 123,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2079 ",
+    "label_key": "button_label_ui_2079  ",
+    "action_handler": "{handleReadAllProjects}",
+    "source_file": "src\\core\\ui\\admin\\DataServiceDebugPanel.tsx",
+    "source_line": 124,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2081 ",
+    "label_key": "button_label_ui_2081  ",
+    "action_handler": "{handleDeleteLastProject}",
+    "source_file": "src\\core\\ui\\admin\\DataServiceDebugPanel.tsx",
+    "source_line": 125,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2083 ",
+    "label_key": "button_label_ui_2083  ",
+    "action_handler": "{handleForceClear}",
+    "source_file": "src\\core\\ui\\admin\\DataServiceDebugPanel.tsx",
+    "source_line": 126,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2095 ",
+    "label_key": "button_label_ui_2095  ",
+    "action_handler": "{() => setIsConfirmModalOpen(false)}",
+    "source_file": "src\\core\\ui\\admin\\DataServiceDebugPanel.tsx",
+    "source_line": 146,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2097 ",
+    "label_key": "button_label_ui_2097  ",
+    "action_handler": "{handleConfirmForceClear}",
+    "source_file": "src\\core\\ui\\admin\\DataServiceDebugPanel.tsx",
+    "source_line": 147,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2108 ",
+    "label_key": "button_label_ui_2108  ",
+    "action_handler": "{onExportDb}",
+    "source_file": "src\\core\\ui\\admin\\DebugToolsPanel.tsx",
+    "source_line": 30,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2110 ",
+    "label_key": "button_label_ui_2110  ",
+    "action_handler": "{onImportDb}",
+    "source_file": "src\\core\\ui\\admin\\DebugToolsPanel.tsx",
+    "source_line": 33,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2119 ",
+    "label_key": "button_label_ui_2119  ",
+    "action_handler": "{onToggleColliders}",
+    "source_file": "src\\core\\ui\\admin\\DebugToolsPanel.tsx",
+    "source_line": 46,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2121 ",
+    "label_key": "button_label_ui_2121  ",
+    "action_handler": "{toggleDebugVisibility}",
+    "source_file": "src\\core\\ui\\admin\\DebugToolsPanel.tsx",
+    "source_line": 50,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2130 ",
+    "label_key": "button_label_ui_2130  ",
+    "action_handler": "{onOpenSystemDebug}",
+    "source_file": "src\\core\\ui\\admin\\DebugToolsPanel.tsx",
+    "source_line": 63,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2138 ",
+    "label_key": "button_label_ui_2138  ",
+    "action_handler": "{() => {\n                            const LogicGraphDebugService = (window as any).GameForge?.LogicGraphDebugService;\n                            if (LogicGraphDebugService) {\n                                const debugService = LogicGraphDebugService.getInstance();\n                                debugService.runAutomatedTests();\n                            } else {\n                                console.error('[DebugToolsPanel] LogicGraphDebugService not available');\n                            }\n                        }}",
+    "source_file": "src\\core\\ui\\admin\\DebugToolsPanel.tsx",
+    "source_line": 76,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2140 ",
+    "label_key": "button_label_ui_2140  ",
+    "action_handler": "{() => {\n                            const LogicGraphDebugService = (window as any).GameForge?.LogicGraphDebugService;\n                            if (LogicGraphDebugService) {\n                                const debugService = LogicGraphDebugService.getInstance();\n                                debugService.clearLogs();\n                            }\n                        }}",
+    "source_file": "src\\core\\ui\\admin\\DebugToolsPanel.tsx",
+    "source_line": 91,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2155 ",
+    "label_key": "button_label_ui_2155  ",
+    "action_handler": "{handleSave}",
+    "source_file": "src\\core\\ui\\admin\\EditorVisibilityManager.tsx",
+    "source_line": 170,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2157 ",
+    "label_key": "button_label_ui_2157  ",
+    "action_handler": "{handleReset}",
+    "source_file": "src\\core\\ui\\admin\\EditorVisibilityManager.tsx",
+    "source_line": 184,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2266 ",
+    "label_key": "button_label_ui_2266  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\ExportDialog.tsx",
+    "source_line": 170,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2268 ",
+    "label_key": "button_label_ui_2268  ",
+    "action_handler": "{handleExport}",
+    "source_file": "src\\core\\ui\\admin\\ExportDialog.tsx",
+    "source_line": 171,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2277 ",
+    "label_key": "button_label_ui_2277  ",
+    "action_handler": "",
+    "source_file": "src\\core\\ui\\admin\\ModuleManagementPanel.tsx",
+    "source_line": 196,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2310 ",
+    "label_key": "button_label_ui_2310  ",
+    "action_handler": "{() => handleEditAsset(module)}",
+    "source_file": "src\\core\\ui\\admin\\ModuleManagementPanel.tsx",
+    "source_line": 220,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2312 ",
+    "label_key": "button_label_ui_2312  ",
+    "action_handler": "{() => handleDeleteModule(module.id)}",
+    "source_file": "src\\core\\ui\\admin\\ModuleManagementPanel.tsx",
+    "source_line": 221,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2321 ",
+    "label_key": "button_label_ui_2321  ",
+    "action_handler": "",
+    "source_file": "src\\core\\ui\\admin\\RoleManagementPanel.tsx",
+    "source_line": 52,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2353 ",
+    "label_key": "button_label_ui_2353  ",
+    "action_handler": "{() => setActiveSubTab('tests')}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 143,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2355 ",
+    "label_key": "button_label_ui_2355  ",
+    "action_handler": "{() => setActiveSubTab('debug')}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 150,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2357 ",
+    "label_key": "button_label_ui_2357  ",
+    "action_handler": "{() => setActiveSubTab('stattest')}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 157,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2359 ",
+    "label_key": "button_label_ui_2359  ",
+    "action_handler": "{() => setActiveSubTab('dataservice')}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 164,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2361 ",
+    "label_key": "button_label_ui_2361  ",
+    "action_handler": "{() => setActiveSubTab('bugtest')}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 171,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2363 ",
+    "label_key": "button_label_ui_2363  ",
+    "action_handler": "{() => setActiveSubTab('dataflow')}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 178,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2370 ",
+    "label_key": "button_label_ui_2370  ",
+    "action_handler": "{handleRunAllTests}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 192,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2383 ",
+    "label_key": "button_label_ui_2383  ",
+    "action_handler": "{() => handleRunSingleTest(slug)}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 215,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2398 ",
+    "label_key": "button_label_ui_2398  ",
+    "action_handler": "{onExportDb}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 244,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2401 ",
+    "label_key": "button_label_ui_2401  ",
+    "action_handler": "{onImportDb}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 249,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2410 ",
+    "label_key": "button_label_ui_2410  ",
+    "action_handler": "{onToggleColliders}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 263,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2412 ",
+    "label_key": "button_label_ui_2412  ",
+    "action_handler": "{toggleDebugVisibility}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 267,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2421 ",
+    "label_key": "button_label_ui_2421  ",
+    "action_handler": "{onOpenSystemDebug}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 280,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2477 ",
+    "label_key": "button_label_ui_2477  ",
+    "action_handler": "{() => {\n                                    console.log('🔍 Starting BUG-LG-ARCH-3-1 Visual Check...');\n                                    const layersPanel = document.querySelector('[id*=\"layers\"]');\n                                    if (layersPanel) {\n                                        const badges = layersPanel.querySelectorAll('span[title*=\"Canvas\"], span[title*=\"Library\"]');\n                                        console.log(`✓ Found ${badges.length} status badges`);\n                                        badges.forEach((badge, i) => {\n                                            const style = window.getComputedStyle(badge);\n                                            console.log(`Badge ${i + 1}:`, {\n                                                text: badge.textContent,\n                                                fontSize: style.fontSize,\n                                                color: style.color,\n                                                backgroundColor: style.backgroundColor,\n                                                display: style.display,\n                                                visibility: style.visibility,\n                                            });\n                                        });\n                                    } else {\n                                        console.error('❌ LayersPanel not found in DOM');\n                                    }\n                                }}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 353,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2479 ",
+    "label_key": "button_label_ui_2479  ",
+    "action_handler": "{() => {\n                                    console.log('🔍 Starting BUG-LG-ARCH-3-2 RMB Handler Check...');\n                                    console.log('⚠️ MANUAL TEST REQUIRED:');\n                                    console.log('1. Right-click on a Group item in LayersPanel');\n                                    console.log('2. Check if \"[LayersPanel] handleLoadToCanvas\" appears in console');\n                                    console.log('3. Check if custom menu appears (instead of browser menu)');\n                                    alert('⚠️ MANUAL TEST:\\n\\n1. Right-click on a Group/Node in LayersPanel\\n2. Check Console for handler logs\\n3. Expected: Custom menu (not browser menu)');\n                                }}",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 379,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2519 ",
+    "label_key": "button_label_ui_2519  ",
+    "action_handler": "",
+    "source_file": "src\\core\\ui\\admin\\TaskManagementPanel.tsx",
+    "source_line": 93,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2548 ",
+    "label_key": "button_label_ui_2548  ",
+    "action_handler": "{() => handleDeleteTask(task.id)}",
+    "source_file": "src\\core\\ui\\admin\\TaskManagementPanel.tsx",
+    "source_line": 115,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2555 ",
+    "label_key": "button_label_ui_2555  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 459,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2567 ",
+    "label_key": "button_label_ui_2567  ",
+    "action_handler": "{handleDeleteSelected}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 483,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2605 ",
+    "label_key": "button_label_ui_2605  ",
+    "action_handler": "{() => handleToggleLock(project.$id, project.isLocked || false)}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 536,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2612 ",
+    "label_key": "button_label_ui_2612  ",
+    "action_handler": "{() => handleToggleLive(project.$id, project.isLive, project.ownerId, (project as any).assetId)}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 562,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2626 ",
+    "label_key": "button_label_ui_2626  ",
+    "action_handler": "{() => handleSetDefaultLauncher(project.$id, project.isDefaultLauncher)}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 588,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2628 ",
+    "label_key": "button_label_ui_2628  ",
+    "action_handler": "{() => handleEdit(project)}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 600,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2630 ",
+    "label_key": "button_label_ui_2630  ",
+    "action_handler": "{() => handleDelete(project.$id)}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 607,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2634 ",
+    "label_key": "button_label_ui_2634  ",
+    "action_handler": "{() => {\n                                                                onProjectSelected(project.$id, project.name);\n                                                                onClose();\n                                                            }}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 628,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2637 ",
+    "label_key": "button_label_ui_2637  ",
+    "action_handler": "{loadProjects}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 660,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2639 ",
+    "label_key": "button_label_ui_2639  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 663,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2647 ",
+    "label_key": "button_label_ui_2647  ",
+    "action_handler": "{() => setEditingTemplate(null)}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 675,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2685 ",
+    "label_key": "button_label_ui_2685  ",
+    "action_handler": "{handleSendStrike}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 749,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2688 ",
+    "label_key": "button_label_ui_2688  ",
+    "action_handler": "{() => setEditingTemplate(null)}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 764,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2690 ",
+    "label_key": "button_label_ui_2690  ",
+    "action_handler": "{handleSaveEdit}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 767,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2705 ",
+    "label_key": "button_label_ui_2705  ",
+    "action_handler": "{cancelLiveChange}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 785,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2707 ",
+    "label_key": "button_label_ui_2707  ",
+    "action_handler": "{confirmLiveChange}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 786,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2717 ",
+    "label_key": "button_label_ui_2717  ",
+    "action_handler": "{cancelDefaultLauncherChange}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 803,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2719 ",
+    "label_key": "button_label_ui_2719  ",
+    "action_handler": "{executeDefaultLauncherChange}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 804,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2735 ",
+    "label_key": "button_label_ui_2735  ",
+    "action_handler": "{() => {\n                                    console.log('[TemplateManager] Cancel button clicked');\n                                    setIsDeleteModalOpen(false);\n                                }}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 820,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2737 ",
+    "label_key": "button_label_ui_2737  ",
+    "action_handler": "{(e) => {\n                                    console.log('[TemplateManager] Delete confirmation button clicked');\n                                    e.preventDefault();\n                                    e.stopPropagation();\n                                    confirmDeleteSelected();\n                                }}",
+    "source_file": "src\\core\\ui\\admin\\TemplateManager.tsx",
+    "source_line": 829,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2745 ",
+    "label_key": "button_label_ui_2745  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\UserEditModal.tsx",
+    "source_line": 111,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2810 ",
+    "label_key": "button_label_ui_2810  ",
+    "action_handler": "{handleSave}",
+    "source_file": "src\\core\\ui\\admin\\UserEditModal.tsx",
+    "source_line": 262,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2812 ",
+    "label_key": "button_label_ui_2812  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\UserEditModal.tsx",
+    "source_line": 270,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2890 ",
+    "label_key": "button_label_ui_2890  ",
+    "action_handler": "{() => setShowOnlyActive(!showOnlyActive)}",
+    "source_file": "src\\core\\ui\\admin\\UserManagementPanel.tsx",
+    "source_line": 179,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2892 ",
+    "label_key": "button_label_ui_2892  ",
+    "action_handler": "{() => setShowCreateForm(!showCreateForm)}",
+    "source_file": "src\\core\\ui\\admin\\UserManagementPanel.tsx",
+    "source_line": 186,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2894 ",
+    "label_key": "button_label_ui_2894  ",
+    "action_handler": "{fetchUsers}",
+    "source_file": "src\\core\\ui\\admin\\UserManagementPanel.tsx",
+    "source_line": 193,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2921 ",
+    "label_key": "button_label_ui_2921  ",
+    "action_handler": "{handleCreateUser}",
+    "source_file": "src\\core\\ui\\admin\\UserManagementPanel.tsx",
+    "source_line": 262,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2923 ",
+    "label_key": "button_label_ui_2923  ",
+    "action_handler": "{() => setShowCreateForm(false)}",
+    "source_file": "src\\core\\ui\\admin\\UserManagementPanel.tsx",
+    "source_line": 269,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2967 ",
+    "label_key": "button_label_ui_2967  ",
+    "action_handler": "{() => handleEditUser(user)}",
+    "source_file": "src\\core\\ui\\admin\\UserManagementPanel.tsx",
+    "source_line": 316,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_2969 ",
+    "label_key": "button_label_ui_2969  ",
+    "action_handler": "{() => handleDeleteUser(user.$id, user.name || user.email)}",
+    "source_file": "src\\core\\ui\\admin\\UserManagementPanel.tsx",
+    "source_line": 324,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3011 ",
+    "label_key": "button_label_ui_3011  ",
+    "action_handler": "{handleOpenInDatabaseEditor}",
+    "source_file": "src\\core\\ui\\database\\DatabaseFieldsPanel.tsx",
+    "source_line": 133,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3057 ",
+    "label_key": "button_label_ui_3057  ",
+    "action_handler": "{handleToggleLogging}",
+    "source_file": "src\\core\\ui\\debug\\EventBusLoggerPanel.tsx",
+    "source_line": 166,
+    "style_class": "{`${styles.toggleButton} ${isEnabled ? styles.stop : styles.start}`}"
+  },
+  {
+    "ui_id": "ui_3060 ",
+    "label_key": "button_label_ui_3060  ",
+    "action_handler": "{handleClearHistory}",
+    "source_file": "src\\core\\ui\\debug\\EventBusLoggerPanel.tsx",
+    "source_line": 173,
+    "style_class": "{styles.clearButton}"
+  },
+  {
+    "ui_id": "ui_3062 ",
+    "label_key": "button_label_ui_3062  ",
+    "action_handler": "{handleExportHistory}",
+    "source_file": "src\\core\\ui\\debug\\EventBusLoggerPanel.tsx",
+    "source_line": 181,
+    "style_class": "{styles.exportButton}"
+  },
+  {
+    "ui_id": "ui_3156 ",
+    "label_key": "button_label_ui_3156  ",
+    "action_handler": "{enableTracking}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 159,
+    "style_class": "{styles.enableButton}"
+  },
+  {
+    "ui_id": "ui_3163 ",
+    "label_key": "button_label_ui_3163  ",
+    "action_handler": "{startNewFlow}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 172,
+    "style_class": "{styles.startFlowButton}"
+  },
+  {
+    "ui_id": "ui_3168 ",
+    "label_key": "button_label_ui_3168  ",
+    "action_handler": "{refreshData}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 183,
+    "style_class": "{styles.refreshButton}"
+  },
+  {
+    "ui_id": "ui_3171 ",
+    "label_key": "button_label_ui_3171  ",
+    "action_handler": "{() => setView('flows')}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 190,
+    "style_class": "{view === 'flows' ? styles.viewActive : styles.view}"
+  },
+  {
+    "ui_id": "ui_3176 ",
+    "label_key": "button_label_ui_3176  ",
+    "action_handler": "{() => setView('steps')}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 198,
+    "style_class": "{view === 'steps' ? styles.viewActive : styles.view}"
+  },
+  {
+    "ui_id": "ui_3180 ",
+    "label_key": "button_label_ui_3180  ",
+    "action_handler": "{() => setView('analytics')}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 204,
+    "style_class": "{view === 'analytics' ? styles.viewActive : styles.view}"
+  },
+  {
+    "ui_id": "ui_3210 ",
+    "label_key": "button_label_ui_3210  ",
+    "action_handler": "{(e) => {e.stopPropagation(); endSelectedFlow();}}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 237,
+    "style_class": "{styles.endFlowButton}"
+  },
+  {
+    "ui_id": "ui_3217 ",
+    "label_key": "button_label_ui_3217  ",
+    "action_handler": "{clearHistory}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 253,
+    "style_class": "{styles.clearButton}"
+  },
+  {
+    "ui_id": "ui_3249 ",
+    "label_key": "button_label_ui_3249  ",
+    "action_handler": "{startNewFlow}",
+    "source_file": "src\\core\\ui\\debug\\ExecutionFlowPanel.tsx",
+    "source_line": 289,
+    "style_class": "{styles.startFlowButton}"
+  },
+  {
+    "ui_id": "ui_3388 ",
+    "label_key": "button_label_ui_3388  ",
+    "action_handler": "{enableMonitoring}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 162,
+    "style_class": "{styles.enableButton}"
+  },
+  {
+    "ui_id": "ui_3398 ",
+    "label_key": "button_label_ui_3398  ",
+    "action_handler": "{refreshData}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 183,
+    "style_class": "{styles.refreshButton}"
+  },
+  {
+    "ui_id": "ui_3401 ",
+    "label_key": "button_label_ui_3401  ",
+    "action_handler": "{() => setFilter('all')}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 190,
+    "style_class": "{filter === 'all' ? styles.filterActive : styles.filter}"
+  },
+  {
+    "ui_id": "ui_3405 ",
+    "label_key": "button_label_ui_3405  ",
+    "action_handler": "{() => setFilter('executing')}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 196,
+    "style_class": "{filter === 'executing' ? styles.filterActive : styles.filter}"
+  },
+  {
+    "ui_id": "ui_3409 ",
+    "label_key": "button_label_ui_3409  ",
+    "action_handler": "{() => setFilter('errors')}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 202,
+    "style_class": "{filter === 'errors' ? styles.filterActive : styles.filter}"
+  },
+  {
+    "ui_id": "ui_3413 ",
+    "label_key": "button_label_ui_3413  ",
+    "action_handler": "{() => setFilter('breakpoints')}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 208,
+    "style_class": "{filter === 'breakpoints' ? styles.filterActive : styles.filter}"
+  },
+  {
+    "ui_id": "ui_3464 ",
+    "label_key": "button_label_ui_3464  ",
+    "action_handler": "{() => toggleBreakpoint(selectedNode.nodeId)}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 258,
+    "style_class": "{selectedNode.isBreakpoint ? styles.removeBreakpoint : styles.addBreakpoint}"
+  },
+  {
+    "ui_id": "ui_3601 ",
+    "label_key": "button_label_ui_3601  ",
+    "action_handler": "{clearHistory}",
+    "source_file": "src\\core\\ui\\debug\\NodeInspectorPanel.tsx",
+    "source_line": 413,
+    "style_class": "{styles.clearHistoryButton}"
+  },
+  {
+    "ui_id": "ui_3626 ",
+    "label_key": "button_label_ui_3626  ",
+    "action_handler": "{(e) => { e.stopPropagation(); scanContainers(); }}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 190,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3628 ",
+    "label_key": "button_label_ui_3628  ",
+    "action_handler": "{(e) => { e.stopPropagation(); enableAll(); }}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 204,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3630 ",
+    "label_key": "button_label_ui_3630  ",
+    "action_handler": "{(e) => { e.stopPropagation(); disableAll(); }}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 218,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3632 ",
+    "label_key": "button_label_ui_3632  ",
+    "action_handler": "{(e) => { e.stopPropagation(); resetAll(); }}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 232,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3634 ",
+    "label_key": "button_label_ui_3634  ",
+    "action_handler": "{(e) => { e.stopPropagation(); onClose(); }}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 246,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3672 ",
+    "label_key": "button_label_ui_3672  ",
+    "action_handler": "{() => setOverflow(container.id, 'scroll')}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 348,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3674 ",
+    "label_key": "button_label_ui_3674  ",
+    "action_handler": "{() => setOverflow(container.id, 'hidden')}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 364,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3676 ",
+    "label_key": "button_label_ui_3676  ",
+    "action_handler": "{() => setOverflow(container.id, 'auto')}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 380,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3688 ",
+    "label_key": "button_label_ui_3688  ",
+    "action_handler": "{apply}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 478,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3690 ",
+    "label_key": "button_label_ui_3690  ",
+    "action_handler": "{clear}",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 479,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3699 ",
+    "label_key": "button_label_ui_3699  ",
+    "action_handler": "{(e) => { e.stopPropagation(); onClose(); }}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 366,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3702 ",
+    "label_key": "button_label_ui_3702  ",
+    "action_handler": "{() => setActiveTab('lock-trace')}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 389,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3704 ",
+    "label_key": "button_label_ui_3704  ",
+    "action_handler": "{() => setActiveTab('scrollbar')}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 405,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3706 ",
+    "label_key": "button_label_ui_3706  ",
+    "action_handler": "{() => setActiveTab('services')}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 421,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3708 ",
+    "label_key": "button_label_ui_3708  ",
+    "action_handler": "{() => setActiveTab('bug-tests')}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 437,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3740 ",
+    "label_key": "button_label_ui_3740  ",
+    "action_handler": "{runBugLG009Test}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 715,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3742 ",
+    "label_key": "button_label_ui_3742  ",
+    "action_handler": "{() => {\n                        navigator.clipboard.writeText(testResult).then(() => {\n                            console.log('[BUG-LG-009 Test] ✅ Results copied to clipboard');\n                        }).catch(err => {\n                            console.error('[BUG-LG-009 Test] ❌ Copy failed:', err);\n                        });\n                    }}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 732,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3763 ",
+    "label_key": "button_label_ui_3763  ",
+    "action_handler": "{async () => {\n                            setTestRunning(true);\n                            setTestResult('🔄 BUG-LG-017 Test läuft...\\n');\n                            \n                            const log = (msg: string) => {\n                                setTestResult(prev => prev + msg + '\\n');\n                                console.log(`[BUG-LG-017 Test] ${msg}`);\n                            };\n\n                            try {\n                                log('=== TEST START: BUG-LG-017 - Expand Collision with Collapsed Groups ===');\n                                \n                                const w = window as any;\n                                if (!w.GameForge || !w.GameForge.createNode || !w.GameForge.groupService) {\n                                    throw new Error('window.GameForge nicht vollständig initialisiert!');\n                                }\n                                \n                                const graph = w.GameForge.activeGraph;\n                                const groupService = w.GameForge.groupService;\n                                \n                                if (!graph) throw new Error('activeGraph nicht verfügbar!');\n                                \n                                log('✅ Services verfügbar');\n                                \n                                // SZENARIO: 2 Gruppen, Gruppe A ist collapsed\n                                // Gruppe B ist daneben (aber weit genug weg für collapsed Bounds)\n                                // Beim Expand von A soll KEIN Sprung passieren (collapsed Bounds passen!)\n                                \n                                // Gruppe A: Collapsed (200x40px)\n                                const nodeA = await w.GameForge.createNode('CounterNode', 100, 100);\n                                graph.addNode(nodeA);\n                                const groupA = groupService.createGroup({\n                                    name: 'Group A (collapsed)',\n                                    x: 80,\n                                    y: 80,\n                                    width: 400,  // Expanded width\n                                    height: 300, // Expanded height\n                                    nodeIds: [nodeA.id]\n                                });\n                                log(`✅ Gruppe A erstellt: ${groupA.id} (expanded 400x300px)`);\n                                \n                                // Klapp A zu\n                                groupService.toggleCollapse(groupA.id);\n                                await new Promise(r => setTimeout(r, 300));\n                                \n                                const groupACollapsed = groupService.getGroup(groupA.id);\n                                if (!groupACollapsed.collapsed) throw new Error('Gruppe A nicht zugeklappt!');\n                                log(`✅ Gruppe A collapsed (${groupACollapsed.width}x${groupACollapsed.height})`);\n                                \n                                // Gruppe B: Daneben positioniert (250px right = 200px collapsed + 50px spacing)\n                                // CRITICAL: Bei collapsed Bounds (200x40px) sollte KEINE Collision sein!\n                                const nodeB = await w.GameForge.createNode('CounterNode', 350, 100);\n                                graph.addNode(nodeB);\n                                const groupB = groupService.createGroup({\n                                    name: 'Group B (neighbor)',\n                                    x: 330, // 80 (groupA.x) + 200 (collapsed width) + 50 (spacing)\n                                    y: 80,\n                                    width: 400,\n                                    height: 300,\n                                    nodeIds: [nodeB.id]\n                                });\n                                log(`✅ Gruppe B erstellt: ${groupB.id} at (${groupB.x}, ${groupB.y})`);\n                                \n                                await new Promise(r => setTimeout(r, 300));\n                                \n                                // Position VOR Expand\n                                const groupAPosBeforeExpand = { x: groupACollapsed.x, y: groupACollapsed.y };\n                                log(`📍 Gruppe A VOR Expand: (${groupAPosBeforeExpand.x}, ${groupAPosBeforeExpand.y})`);\n                                \n                                // CRITICAL TEST: Expand Gruppe A\n                                // Erwartung: Gruppe A bleibt an gleicher Position (keine Collision mit B)\n                                // Problem VORHER: Collapsed Group wurde als expanded (400x300px) behandelt\n                                //                → Collision Detection dachte \"Overlap!\" → Gruppe springt zu weit\n                                // Lösung: Collapsed Group nutzt AKTUELLE Bounds (200x40px) für Collision\n                                //         → Keine Overlap mit B → Gruppe bleibt an Position (deltaX=0, deltaY=0)\n                                \n                                log('⏳ Triggere Group A Expand...');\n                                groupService.toggleCollapse(groupA.id);\n                                await new Promise(r => setTimeout(r, 500));\n                                \n                                const groupAExpanded = groupService.getGroup(groupA.id);\n                                if (groupAExpanded.collapsed) throw new Error('Gruppe A nicht aufgeklappt!');\n                                log(`✅ Gruppe A expanded (${groupAExpanded.width}x${groupAExpanded.height})`);\n                                \n                                const groupAPosAfterExpand = { x: groupAExpanded.x, y: groupAExpanded.y };\n                                log(`📍 Gruppe A NACH Expand: (${groupAPosAfterExpand.x}, ${groupAPosAfterExpand.y})`);\n                                \n                                // Delta berechnen\n                                const deltaX = groupAPosAfterExpand.x - groupAPosBeforeExpand.x;\n                                const deltaY = groupAPosAfterExpand.y - groupAPosBeforeExpand.y;\n                                log(`📐 Position-Delta: (${deltaX}, ${deltaY})`);\n                                \n                                // ERWARTUNG: Delta sollte (0, 0) sein (keine Verschiebung)\n                                // Wenn Delta > 0: Bug existiert noch (collapsed Gruppe wird als expanded behandelt)\n                                \n                                const tolerance = 5; // 5px Toleranz für Positionierung-Algorithmus\n                                const noMovement = Math.abs(deltaX) <= tolerance && Math.abs(deltaY) <= tolerance;\n                                \n                                log('');\n                                log('=== ERGEBNIS ===');\n                                if (noMovement) {\n                                    log('✅✅✅ TEST PASSED: BUG-LG-017 FIX VERIFIED!');\n                                    log('✅ Collapsed Group nutzt AKTUELLE Bounds (200x40px)');\n                                    log('✅ Keine falsche Collision Detection');\n                                    log('✅ Gruppe bleibt an Position (kein unnötiger Sprung)');\n                                } else {\n                                    log('❌❌❌ TEST FAILED: Gruppe unnötig verschoben!');\n                                    log(`❌ Delta: (${deltaX}, ${deltaY}) > Toleranz (${tolerance}px)`);\n                                    log('❌ Vermutlich: Collapsed Group wird als expanded (400x300px) behandelt');\n                                    log('❌ Fix erforderlich: CollisionDetectionService.getGroupBounds()');\n                                }\n                                log('=== TEST END ===');\n                                \n                                // CLEANUP: Gruppen löschen\n                                groupService.deleteGroup(groupA.id);\n                                groupService.deleteGroup(groupB.id);\n                                graph.nodes.delete(nodeA.id);\n                                graph.nodes.delete(nodeB.id);\n                                log('🧹 Cleanup abgeschlossen');\n                                \n                            } catch (error: any) {\n                                log(`❌ TEST ERROR: ${error.message}`);\n                                console.error('[BUG-LG-017 Test] ERROR:', error);\n                            }\n                            \n                            setTestRunning(false);\n                        }}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 797,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3783 ",
+    "label_key": "button_label_ui_3783  ",
+    "action_handler": "{async () => {\n                            setTestRunning(true);\n                            setTestResult('🔄 Test läuft...\\n');\n                            \n                            const log = (msg: string) => {\n                                setTestResult(prev => prev + msg + '\\n');\n                                console.log(`[BUG-LG-012 Test] ${msg}`);\n                            };\n\n                            try {\n                                log('=== TEST START: BUG-LG-012 ===');\n                                \n                                // Get required services\n                                const w = window as any;\n                                if (!w.GameForge || !w.GameForge.createNode) {\n                                    throw new Error('window.GameForge.createNode nicht verfügbar!');\n                                }\n                                \n                                const graph = w.GameForge.activeGraph;\n                                const groupService = w.GameForge.groupService;\n                                \n                                if (!graph || !groupService) {\n                                    throw new Error('Services nicht verfügbar!');\n                                }\n                                \n                                // Step 1: Erstelle Test-Nodes\n                                const node1 = await w.GameForge.createNode('CounterNode', 100, 100);\n                                const node2 = await w.GameForge.createNode('CounterNode', 250, 100);\n                                graph.addNode(node1);\n                                graph.addNode(node2);\n                                const nodeIds = [node1.id, node2.id];\n                                log(`✅ Test-Nodes erstellt: ${nodeIds.join(', ')}`);\n                                \n                                // Step 2: Erstelle Test-Gruppe\n                                const testGroup = groupService.createGroup({\n                                    name: 'Test Group DELETE',\n                                    x: 80,\n                                    y: 80,\n                                    width: 300,\n                                    height: 150,\n                                    nodeIds: nodeIds\n                                });\n                                log(`✅ Test-Gruppe erstellt: ${testGroup.id}`);\n                                \n                                await new Promise(r => setTimeout(r, 300));\n                                \n                                // Step 3: Simuliere Group Selection (LayersPanel click)\n                                // LayersPanel dispatcht dieses Event bei Group-Click\n                                window.dispatchEvent(new CustomEvent('layer:group-selected', { \n                                    detail: { groupId: testGroup.id, shiftKey: false } \n                                }));\n                                log('✅ Group Selection simuliert (layer:group-selected Event)');\n                                \n                                await new Promise(r => setTimeout(r, 200));\n                                \n                                // Step 4: Count groups BEFORE delete\n                                const groupsBeforeCount = groupService.getAllGroups().length;\n                                log(`📊 Groups VOR Delete: ${groupsBeforeCount}`);\n                                \n                                // Step 5: Simuliere Delete Key Press\n                                const deleteEvent = new KeyboardEvent('keydown', {\n                                    key: 'Delete',\n                                    bubbles: true,\n                                    cancelable: true\n                                });\n                                window.dispatchEvent(deleteEvent);\n                                log('✅ Delete Key simuliert (keydown Event)');\n                                \n                                await new Promise(r => setTimeout(r, 300));\n                                \n                                // Step 6: Verify Results\n                                const groupsAfterCount = groupService.getAllGroups().length;\n                                const groupStillExists = groupService.getGroup(testGroup.id);\n                                const node1Exists = graph.nodes.has(node1.id);\n                                const node2Exists = graph.nodes.has(node2.id);\n                                \n                                log('');\n                                log('=== ERGEBNIS ===');\n                                log(`📊 Groups NACH Delete: ${groupsAfterCount}`);\n                                log(`Group existiert noch: ${groupStillExists ? 'JA ❌' : 'NEIN ✅'}`);\n                                log(`Node 1 existiert: ${node1Exists ? 'JA ✅' : 'NEIN ❌'}`);\n                                log(`Node 2 existiert: ${node2Exists ? 'JA ✅' : 'NEIN ❌'}`);\n                                \n                                // Verify expectations\n                                const groupDeleted = !groupStillExists;\n                                const nodesPreserved = node1Exists && node2Exists;\n                                const groupCountReduced = groupsAfterCount < groupsBeforeCount;\n                                \n                                if (groupDeleted && nodesPreserved && groupCountReduced) {\n                                    log('');\n                                    log('✅✅✅ TEST PASSED: BUG-LG-012 FIX VERIFIED!');\n                                    log('✅ Gruppe wurde gelöscht');\n                                    log('✅ Nodes blieben erhalten');\n                                    log('✅ Delete Key Handler funktioniert');\n                                } else {\n                                    log('');\n                                    log('❌❌❌ TEST FAILED!');\n                                    if (!groupDeleted) log('❌ Gruppe wurde NICHT gelöscht');\n                                    if (!nodesPreserved) log('❌ Nodes wurden versehentlich gelöscht');\n                                    if (!groupCountReduced) log('❌ Group Count unverändert');\n                                }\n                                log('=== TEST END ===');\n                                \n                                // CLEANUP: Nur wenn Group noch existiert\n                                if (groupStillExists) {\n                                    groupService.deleteGroup(testGroup.id);\n                                }\n                                graph.nodes.delete(node1.id);\n                                graph.nodes.delete(node2.id);\n                                log('🧹 Cleanup abgeschlossen');\n                                \n                            } catch (error: any) {\n                                log(`❌ TEST ERROR: ${error.message}`);\n                                console.error('[BUG-LG-012 Test] ERROR:', error);\n                            }\n                            \n                            setTestRunning(false);\n                        }}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 968,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3785 ",
+    "label_key": "button_label_ui_3785  ",
+    "action_handler": "{() => {\n                            navigator.clipboard.writeText(testResult).then(() => {\n                                console.log('[BUG-LG-012 Test] ✅ Results copied to clipboard');\n                            }).catch(err => {\n                                console.error('[BUG-LG-012 Test] ❌ Copy failed:', err);\n                            });\n                        }}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1102,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3790 ",
+    "label_key": "button_label_ui_3790  ",
+    "action_handler": "{onInstall}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1145,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3792 ",
+    "label_key": "button_label_ui_3792  ",
+    "action_handler": "{onUninstall}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1161,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3794 ",
+    "label_key": "button_label_ui_3794  ",
+    "action_handler": "{onClear}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1177,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3796 ",
+    "label_key": "button_label_ui_3796  ",
+    "action_handler": "{() => {\n                        const logsText = traceLogs.map(log => \n                            `[${log.timestamp.toString().padStart(5, '0')}ms] ${log.message}${log.detail ? '\\n  ' + log.detail : ''}`\n                        ).join('\\n\\n');\n                        navigator.clipboard.writeText(logsText).then(() => {\n                            console.log('[SystemDebugPanel] ✅ Logs copied to clipboard');\n                        }).catch(err => {\n                            console.error('[SystemDebugPanel] ❌ Failed to copy logs:', err);\n                        });\n                    }}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1191,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3798 ",
+    "label_key": "button_label_ui_3798  ",
+    "action_handler": "{onTest}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1215,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3841 ",
+    "label_key": "button_label_ui_3841  ",
+    "action_handler": "{() => onSetOverflow(container.id, 'scroll')}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1350,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3843 ",
+    "label_key": "button_label_ui_3843  ",
+    "action_handler": "{() => onSetOverflow(container.id, 'hidden')}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1365,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3845 ",
+    "label_key": "button_label_ui_3845  ",
+    "action_handler": "{() => onSetOverflow(container.id, 'auto')}",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1380,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3860 ",
+    "label_key": "button_label_ui_3860  ",
+    "action_handler": "{handleRunTests}",
+    "source_file": "src\\core\\ui\\dev\\AdminPanel.tsx",
+    "source_line": 56,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3862 ",
+    "label_key": "button_label_ui_3862  ",
+    "action_handler": "{toggleDebugVisibility}",
+    "source_file": "src\\core\\ui\\dev\\AdminPanel.tsx",
+    "source_line": 59,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3865 ",
+    "label_key": "button_label_ui_3865  ",
+    "action_handler": "{onOpenSystemDebug}",
+    "source_file": "src\\core\\ui\\dev\\AdminPanel.tsx",
+    "source_line": 63,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3867 ",
+    "label_key": "button_label_ui_3867  ",
+    "action_handler": "{() => window.open('/docs/architecture/DATA_FLOW_MAP.md', '_blank')}",
+    "source_file": "src\\core\\ui\\dev\\AdminPanel.tsx",
+    "source_line": 67,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3939 ",
+    "label_key": "button_label_ui_3939  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\dev\\AdminPanel.tsx",
+    "source_line": 226,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_3956 ",
+    "label_key": "button_label_ui_3956  ",
+    "action_handler": "{handleClose}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 230,
+    "style_class": "\"close-button\""
+  },
+  {
+    "ui_id": "ui_4065 ",
+    "label_key": "button_label_ui_4065  ",
+    "action_handler": "{handleClose}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 578,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_4069 ",
+    "label_key": "button_label_ui_4069  ",
+    "action_handler": "{() => setStep(1)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 584,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_4072 ",
+    "label_key": "button_label_ui_4072  ",
+    "action_handler": "{scanCurrentProject}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 590,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4075 ",
+    "label_key": "button_label_ui_4075  ",
+    "action_handler": "{handleSave}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog-DESKTOP-A2DNR5Q.tsx",
+    "source_line": 600,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4084 ",
+    "label_key": "button_label_ui_4084  ",
+    "action_handler": "{handleClose}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog.tsx",
+    "source_line": 245,
+    "style_class": "\"close-button\""
+  },
+  {
+    "ui_id": "ui_4148 ",
+    "label_key": "button_label_ui_4148  ",
+    "action_handler": "{() => setShowDatabaseWizard(true)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog.tsx",
+    "source_line": 498,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_4210 ",
+    "label_key": "button_label_ui_4210  ",
+    "action_handler": "{handleClose}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog.tsx",
+    "source_line": 646,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_4214 ",
+    "label_key": "button_label_ui_4214  ",
+    "action_handler": "{() => setStep(1)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog.tsx",
+    "source_line": 652,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_4217 ",
+    "label_key": "button_label_ui_4217  ",
+    "action_handler": "{scanCurrentProject}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog.tsx",
+    "source_line": 658,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4220 ",
+    "label_key": "button_label_ui_4220  ",
+    "action_handler": "{handleSave}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetCreationDialog.tsx",
+    "source_line": 668,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4245 ",
+    "label_key": "button_label_ui_4245  ",
+    "action_handler": "{handleCloseDialog}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 524,
+    "style_class": "\"close-button\""
+  },
+  {
+    "ui_id": "ui_4256 ",
+    "label_key": "button_label_ui_4256  ",
+    "action_handler": "{() => setIsCategoryManagerOpen(true)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 548,
+    "style_class": "\"manage-categories-button\""
+  },
+  {
+    "ui_id": "ui_4258 ",
+    "label_key": "button_label_ui_4258  ",
+    "action_handler": "{() => setSelectedCategory('all')}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 558,
+    "style_class": "{`category-button ${selectedCategory === 'all' ? 'active' : ''}`}"
+  },
+  {
+    "ui_id": "ui_4263 ",
+    "label_key": "button_label_ui_4263  ",
+    "action_handler": "{() => setSelectedCategory(category.id)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 568,
+    "style_class": "{`category-button ${selectedCategory === category.id ? 'active' : ''}`}"
+  },
+  {
+    "ui_id": "ui_4271 ",
+    "label_key": "button_label_ui_4271  ",
+    "action_handler": "{onLogout}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 582,
+    "style_class": "\"logout-button\""
+  },
+  {
+    "ui_id": "ui_4288 ",
+    "label_key": "button_label_ui_4288  ",
+    "action_handler": "{loadAvailableAssets}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 606,
+    "style_class": "\"retry-button\""
+  },
+  {
+    "ui_id": "ui_4374 ",
+    "label_key": "button_label_ui_4374  ",
+    "action_handler": "{() => handleLoadAsset(selectedAsset.id)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 711,
+    "style_class": "\"load-button primary\""
+  },
+  {
+    "ui_id": "ui_4383 ",
+    "label_key": "button_label_ui_4383  ",
+    "action_handler": "",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 727,
+    "style_class": "\"load-button locked\""
+  },
+  {
+    "ui_id": "ui_4385 ",
+    "label_key": "button_label_ui_4385  ",
+    "action_handler": "{() => {\n                                                    // TODO: Marketplace purchase flow\n                                                    alert('Marketplace coming soon!');\n                                                }}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 733,
+    "style_class": "\"purchase-button\""
+  },
+  {
+    "ui_id": "ui_4389 ",
+    "label_key": "button_label_ui_4389  ",
+    "action_handler": "{() => handleUnloadAsset(selectedAsset.id)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 746,
+    "style_class": "\"load-button secondary\""
+  },
+  {
+    "ui_id": "ui_4396 ",
+    "label_key": "button_label_ui_4396  ",
+    "action_handler": "{() => handleDeleteAsset(selectedAsset.id)}",
+    "source_file": "src\\core\\ui\\dialogs\\AssetLoaderDialog.tsx",
+    "source_line": 764,
+    "style_class": "\"load-button danger\""
+  },
+  {
+    "ui_id": "ui_4424 ",
+    "label_key": "button_label_ui_4424  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 137,
+    "style_class": "\"close-button\""
+  },
+  {
+    "ui_id": "ui_4452 ",
+    "label_key": "button_label_ui_4452  ",
+    "action_handler": "{() => {\n                        console.log('[DatabaseWizard] Applying preset:', preset.name);\n                        setConfig(prev => ({\n                          ...prev,\n                          ...preset.config,\n                          credentials: {\n                            ...prev.credentials,\n                            ...preset.config?.credentials\n                          }\n                          // Note: The structure in getDevPresets is slightly different (nested config.config), fixed below\n                        }));\n                        // Direct fix for structure mismatch in my previous thought vs actual service\n                        setConfig(prev => ({\n                          ...prev,\n                          ...preset.config,\n                          name: preset.name, // Auto-fill name from preset\n                          credentials: {\n                            ...prev.credentials,\n                            ...preset.config.credentials\n                          }\n                        }));\n                      }}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 181,
+    "style_class": "\"button small dev-button\""
+  },
+  {
+    "ui_id": "ui_4487 ",
+    "label_key": "button_label_ui_4487  ",
+    "action_handler": "{handleTestConnection}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 282,
+    "style_class": "\"button primary large\""
+  },
+  {
+    "ui_id": "ui_4528 ",
+    "label_key": "button_label_ui_4528  ",
+    "action_handler": "{() => setStep(step - 1)}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 336,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_4532 ",
+    "label_key": "button_label_ui_4532  ",
+    "action_handler": "{() => setStep(step + 1)}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 341,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4535 ",
+    "label_key": "button_label_ui_4535  ",
+    "action_handler": "{() => setStep(3)}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 344,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4538 ",
+    "label_key": "button_label_ui_4538  ",
+    "action_handler": "{() => setStep(4)}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 347,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_4541 ",
+    "label_key": "button_label_ui_4541  ",
+    "action_handler": "{handleSave}",
+    "source_file": "src\\core\\ui\\dialogs\\DatabaseWizard.tsx",
+    "source_line": 350,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4550 ",
+    "label_key": "button_label_ui_4550  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\dialogs\\ProjectDashboard.tsx",
+    "source_line": 182,
+    "style_class": "\"close-button\""
+  },
+  {
+    "ui_id": "ui_4558 ",
+    "label_key": "button_label_ui_4558  ",
+    "action_handler": "{() => setIsCreating(true)}",
+    "source_file": "src\\core\\ui\\dialogs\\ProjectDashboard.tsx",
+    "source_line": 200,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4585 ",
+    "label_key": "button_label_ui_4585  ",
+    "action_handler": "{handleCancel}",
+    "source_file": "src\\core\\ui\\dialogs\\ProjectDashboard.tsx",
+    "source_line": 308,
+    "style_class": "\"button secondary\""
+  },
+  {
+    "ui_id": "ui_4587 ",
+    "label_key": "button_label_ui_4587  ",
+    "action_handler": "{handleCreateProject}",
+    "source_file": "src\\core\\ui\\dialogs\\ProjectDashboard.tsx",
+    "source_line": 315,
+    "style_class": "\"button primary\""
+  },
+  {
+    "ui_id": "ui_4606 ",
+    "label_key": "button_label_ui_4606  ",
+    "action_handler": "{handleDisconnect}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 389,
+    "style_class": "\"btn-disconnect\""
+  },
+  {
+    "ui_id": "ui_4609 ",
+    "label_key": "button_label_ui_4609  ",
+    "action_handler": "{() => setShowConnectionDialog(true)}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 399,
+    "style_class": "\"btn-primary btn-sm\""
+  },
+  {
+    "ui_id": "ui_4612 ",
+    "label_key": "button_label_ui_4612  ",
+    "action_handler": "{async () => {\n              if (confirm('⚠️ ACHTUNG: Dies löscht ALLE Collections in der Datenbank! Nur für Dev/Test nutzen.\\n\\nFortfahren?')) {\n                const loading = true; // Could add loading state\n                try {\n                  const res = await DatabaseSchemaService.getInstance().resetDatabase();\n                  if (res.success) {\n                    alert('Datenbank wurde zurückgesetzt.');\n                    loadCollections(); // Refresh\n                  } else {\n                    alert('Fehler beim Reset: ' + res.message);\n                  }\n                } catch (e) { alert('Reset failed'); }\n              }\n            }}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 408,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_4614 ",
+    "label_key": "button_label_ui_4614  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 429,
+    "style_class": "\"btn-close\""
+  },
+  {
+    "ui_id": "ui_4621 ",
+    "label_key": "button_label_ui_4621  ",
+    "action_handler": "{() => setShowNewCollectionDialog(true)}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 440,
+    "style_class": "\"btn-primary btn-sm\""
+  },
+  {
+    "ui_id": "ui_4633 ",
+    "label_key": "button_label_ui_4633  ",
+    "action_handler": "{(e) => {\n                          e.stopPropagation();\n                          handleDeleteCollection(collection);\n                        }}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 458,
+    "style_class": "\"btn-delete-inline\""
+  },
+  {
+    "ui_id": "ui_4640 ",
+    "label_key": "button_label_ui_4640  ",
+    "action_handler": "{() => setShowNewFieldDialog(true)}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 480,
+    "style_class": "\"btn-primary btn-sm\""
+  },
+  {
+    "ui_id": "ui_4685 ",
+    "label_key": "button_label_ui_4685  ",
+    "action_handler": "{(e) => {\n                            e.stopPropagation();\n                            handleDeleteField(fieldName);\n                          }}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 526,
+    "style_class": "\"btn-delete-inline\""
+  },
+  {
+    "ui_id": "ui_4754 ",
+    "label_key": "button_label_ui_4754  ",
+    "action_handler": "{() => setShowNewCollectionDialog(false)}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 621,
+    "style_class": "\"btn-close\""
+  },
+  {
+    "ui_id": "ui_4762 ",
+    "label_key": "button_label_ui_4762  ",
+    "action_handler": "{() => setShowNewCollectionDialog(false)}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 637,
+    "style_class": "\"btn-secondary\""
+  },
+  {
+    "ui_id": "ui_4764 ",
+    "label_key": "button_label_ui_4764  ",
+    "action_handler": "{handleCreateCollection}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 640,
+    "style_class": "\"btn-primary\""
+  },
+  {
+    "ui_id": "ui_4772 ",
+    "label_key": "button_label_ui_4772  ",
+    "action_handler": "{() => setShowNewFieldDialog(false)}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 654,
+    "style_class": "\"btn-close\""
+  },
+  {
+    "ui_id": "ui_4798 ",
+    "label_key": "button_label_ui_4798  ",
+    "action_handler": "{() => setShowNewFieldDialog(false)}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 682,
+    "style_class": "\"btn-secondary\""
+  },
+  {
+    "ui_id": "ui_4800 ",
+    "label_key": "button_label_ui_4800  ",
+    "action_handler": "{handleCreateField}",
+    "source_file": "src\\core\\ui\\editors\\DatabaseEditor.tsx",
+    "source_line": 685,
+    "style_class": "\"btn-primary\""
+  },
+  {
+    "ui_id": "ui_4807 ",
+    "label_key": "button_label_ui_4807  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\editors\\DBConnectionDialog.tsx",
+    "source_line": 118,
+    "style_class": "\"db-dialog-close\""
+  },
+  {
+    "ui_id": "ui_4815 ",
+    "label_key": "button_label_ui_4815  ",
+    "action_handler": "{() => setActiveTab('template')}",
+    "source_file": "src\\core\\ui\\editors\\DBConnectionDialog.tsx",
+    "source_line": 132,
+    "style_class": "{`db-dialog-tab ${activeTab === 'template' ? 'active' : ''}`}"
+  },
+  {
+    "ui_id": "ui_4819 ",
+    "label_key": "button_label_ui_4819  ",
+    "action_handler": "{() => setActiveTab('asset')}",
+    "source_file": "src\\core\\ui\\editors\\DBConnectionDialog.tsx",
+    "source_line": 138,
+    "style_class": "{`db-dialog-tab ${activeTab === 'asset' ? 'active' : ''}`}"
+  },
+  {
+    "ui_id": "ui_4871 ",
+    "label_key": "button_label_ui_4871  ",
+    "action_handler": "{handleCreateNew}",
+    "source_file": "src\\core\\ui\\editors\\DBConnectionDialog.tsx",
+    "source_line": 230,
+    "style_class": "\"db-dialog-btn db-dialog-btn-secondary\""
+  },
+  {
+    "ui_id": "ui_4874 ",
+    "label_key": "button_label_ui_4874  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\editors\\DBConnectionDialog.tsx",
+    "source_line": 237,
+    "style_class": "\"db-dialog-btn db-dialog-btn-tertiary\""
+  },
+  {
+    "ui_id": "ui_4876 ",
+    "label_key": "button_label_ui_4876  ",
+    "action_handler": "{handleConnect}",
+    "source_file": "src\\core\\ui\\editors\\DBConnectionDialog.tsx",
+    "source_line": 243,
+    "style_class": "\"db-dialog-btn db-dialog-btn-primary\""
+  },
+  {
+    "ui_id": "ui_4937 ",
+    "label_key": "button_label_ui_4937  ",
+    "action_handler": "{handleCopyId}",
+    "source_file": "src\\core\\ui\\graph\\Node.tsx",
+    "source_line": 737,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_4942 ",
+    "label_key": "button_label_ui_4942  ",
+    "action_handler": "{() => {\n                            setContextMenuVisible(false);\n                            onDelete && onDelete(node.id);\n                        }}",
+    "source_file": "src\\core\\ui\\graph\\Node.tsx",
+    "source_line": 758,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5010 ",
+    "label_key": "button_label_ui_5010  ",
+    "action_handler": "{() => setIsOpen(!isOpen)}",
+    "source_file": "src\\core\\ui\\inputs\\NodeSelector.tsx",
+    "source_line": 104,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5022 ",
+    "label_key": "button_label_ui_5022  ",
+    "action_handler": "{() => handleSelect(node.type)}",
+    "source_file": "src\\core\\ui\\inputs\\NodeSelector.tsx",
+    "source_line": 134,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5042 ",
+    "label_key": "button_label_ui_5042  ",
+    "action_handler": "{handleOpenModal}",
+    "source_file": "src\\core\\ui\\inputs\\NodeSelectorInput.tsx",
+    "source_line": 87,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5045 ",
+    "label_key": "button_label_ui_5045  ",
+    "action_handler": "{handleClear}",
+    "source_file": "src\\core\\ui\\inputs\\NodeSelectorInput.tsx",
+    "source_line": 97,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5053 ",
+    "label_key": "button_label_ui_5053  ",
+    "action_handler": "{handleCloseModal}",
+    "source_file": "src\\core\\ui\\inputs\\NodeSelectorInput.tsx",
+    "source_line": 114,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5078 ",
+    "label_key": "button_label_ui_5078  ",
+    "action_handler": "{handleCloseModal}",
+    "source_file": "src\\core\\ui\\inputs\\NodeSelectorInput.tsx",
+    "source_line": 153,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5135 ",
+    "label_key": "button_label_ui_5135  ",
+    "action_handler": "{() => setIsFormVisible(true)}",
+    "source_file": "src\\core\\ui\\inspector\\StatDefinitionSection.tsx",
+    "source_line": 174,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5197 ",
+    "label_key": "button_label_ui_5197  ",
+    "action_handler": "",
+    "source_file": "src\\core\\ui\\inspector\\StatDefinitionSection.tsx",
+    "source_line": 288,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5199 ",
+    "label_key": "button_label_ui_5199  ",
+    "action_handler": "{() => {\n                                setIsFormVisible(false);\n                                setErrors({});\n                            }}",
+    "source_file": "src\\core\\ui\\inspector\\StatDefinitionSection.tsx",
+    "source_line": 291,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5239 ",
+    "label_key": "button_label_ui_5239  ",
+    "action_handler": "{(e) => handleAddClick(e, 0)}",
+    "source_file": "src\\core\\ui\\layout\\Column.tsx",
+    "source_line": 265,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5244 ",
+    "label_key": "button_label_ui_5244  ",
+    "action_handler": "{(e) => handleAddClick(e, 0)}",
+    "source_file": "src\\core\\ui\\layout\\Column.tsx",
+    "source_line": 274,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5270 ",
+    "label_key": "button_label_ui_5270  ",
+    "action_handler": "{(e) => handleAddClick(e, widgets.length)}",
+    "source_file": "src\\core\\ui\\layout\\Column.tsx",
+    "source_line": 381,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5365 ",
+    "label_key": "button_label_ui_5365  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\modals\\ExtendedPropertiesModal.tsx",
+    "source_line": 321,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5539 ",
+    "label_key": "button_label_ui_5539  ",
+    "action_handler": "{() => setIsOpen(!isOpen)}",
+    "source_file": "src\\core\\ui\\modals\\ExtendedPropertiesModal.tsx",
+    "source_line": 618,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5632 ",
+    "label_key": "button_label_ui_5632  ",
+    "action_handler": "{handleClick}",
+    "source_file": "src\\core\\ui\\widgets\\ButtonWidget.tsx",
+    "source_line": 144,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5644 ",
+    "label_key": "button_label_ui_5644  ",
+    "action_handler": "{handleIncrement}",
+    "source_file": "src\\core\\ui\\widgets\\ClickCounterWidget.tsx",
+    "source_line": 134,
+    "style_class": "{`${styles.button} ${styles.incrementButton}`}"
+  },
+  {
+    "ui_id": "ui_5647 ",
+    "label_key": "button_label_ui_5647  ",
+    "action_handler": "{handleDecrement}",
+    "source_file": "src\\core\\ui\\widgets\\ClickCounterWidget.tsx",
+    "source_line": 143,
+    "style_class": "{`${styles.button} ${styles.decrementButton}`}"
+  },
+  {
+    "ui_id": "ui_5650 ",
+    "label_key": "button_label_ui_5650  ",
+    "action_handler": "{handleReset}",
+    "source_file": "src\\core\\ui\\widgets\\ClickCounterWidget.tsx",
+    "source_line": 153,
+    "style_class": "{`${styles.button} ${styles.resetButton}`}"
+  },
+  {
+    "ui_id": "ui_5680 ",
+    "label_key": "button_label_ui_5680  ",
+    "action_handler": "",
+    "source_file": "src\\core\\ui\\widgets\\CreateTaskFormWidget.tsx",
+    "source_line": 103,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5812 ",
+    "label_key": "button_label_ui_5812  ",
+    "action_handler": "{() => handleDeleteTask(task.id)}",
+    "source_file": "src\\core\\ui\\widgets\\TaskListWidget.tsx",
+    "source_line": 92,
+    "style_class": "{`${styles.actionButton} ${styles.deleteButton}`}"
+  },
+  {
+    "ui_id": "ui_5829 ",
+    "label_key": "button_label_ui_5829  ",
+    "action_handler": "{handleRunAllTests}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 285,
+    "style_class": "\"btn-run-all-tests\""
+  },
+  {
+    "ui_id": "ui_5831 ",
+    "label_key": "button_label_ui_5831  ",
+    "action_handler": "{handleEnableAll}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 293,
+    "style_class": "\"btn-enable-all\""
+  },
+  {
+    "ui_id": "ui_5833 ",
+    "label_key": "button_label_ui_5833  ",
+    "action_handler": "{handleDisableAll}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 296,
+    "style_class": "\"btn-disable-all\""
+  },
+  {
+    "ui_id": "ui_5852 ",
+    "label_key": "button_label_ui_5852  ",
+    "action_handler": "{() => handleTriggerCategory(category.id)}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 320,
+    "style_class": "\"btn-category-trigger\""
+  },
+  {
+    "ui_id": "ui_5854 ",
+    "label_key": "button_label_ui_5854  ",
+    "action_handler": "{() => handleToggleCategory(category.id, true)}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 327,
+    "style_class": "\"btn-category-toggle\""
+  },
+  {
+    "ui_id": "ui_5856 ",
+    "label_key": "button_label_ui_5856  ",
+    "action_handler": "{() => handleToggleCategory(category.id, false)}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 334,
+    "style_class": "\"btn-category-toggle\""
+  },
+  {
+    "ui_id": "ui_5879 ",
+    "label_key": "button_label_ui_5879  ",
+    "action_handler": "{() => onTrigger(service.id)}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 449,
+    "style_class": "\"btn-trigger\""
+  },
+  {
+    "ui_id": "ui_5882 ",
+    "label_key": "button_label_ui_5882  ",
+    "action_handler": "{() => !isRunningExample && onTriggerExample(service.id)}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 459,
+    "style_class": "{`btn-trigger btn-example ${isRunningExample ? 'running' : ''} ${isExampleCompleted ? 'completed' : ''}`}"
+  },
+  {
+    "ui_id": "ui_5886 ",
+    "label_key": "button_label_ui_5886  ",
+    "action_handler": "{() => {\n                if (!isStepsMenuOpen && stepsButtonRef.current) {\n                  // Calculate if dropdown should open upward using viewport\n                  const rect = stepsButtonRef.current.getBoundingClientRect();\n                  const viewportHeight = window.innerHeight;\n                  const dropdownHeight = (steps.length * 36) + 60; // approx height per step + header\n                  // Check space below button relative to viewport bottom\n                  const spaceBelow = viewportHeight - rect.bottom - 20; // 20px safety margin\n                  setDropdownPosition(spaceBelow < dropdownHeight ? 'top' : 'bottom');\n                }\n                onStepsMenuToggle(!isStepsMenuOpen);\n              }}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 472,
+    "style_class": "\"btn-trigger\""
+  },
+  {
+    "ui_id": "ui_5893 ",
+    "label_key": "button_label_ui_5893  ",
+    "action_handler": "{() => {\n                      onStepsMenuToggle(false);\n                      DataflowServiceRegistry.triggerAllSteps(service.id);\n                    }}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 513,
+    "style_class": "\"btn-set-auto\""
+  },
+  {
+    "ui_id": "ui_5896 ",
+    "label_key": "button_label_ui_5896  ",
+    "action_handler": "{() => {\n                      onStepsMenuToggle(false);\n                      DataflowServiceRegistry.triggerStep(service.id, s.id);\n                    }}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 523,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_5905 ",
+    "label_key": "button_label_ui_5905  ",
+    "action_handler": "{() => onCancelAutoTrigger(service.id)}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 544,
+    "style_class": "\"btn-cancel-auto\""
+  },
+  {
+    "ui_id": "ui_5909 ",
+    "label_key": "button_label_ui_5909  ",
+    "action_handler": "{() => {\n                const seconds = parseInt(autoTriggerInput) || 3;\n                onSetAutoTrigger(service.id, seconds);\n              }}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 564,
+    "style_class": "\"btn-set-auto\""
+  },
+  {
+    "ui_id": "ui_5922 ",
+    "label_key": "button_label_ui_5922  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 620,
+    "style_class": "\"btn-close-modal\""
+  },
+  {
+    "ui_id": "ui_5973 ",
+    "label_key": "button_label_ui_5973  ",
+    "action_handler": "{onCopy}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 674,
+    "style_class": "\"btn-copy-results\""
+  },
+  {
+    "ui_id": "ui_5975 ",
+    "label_key": "button_label_ui_5975  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 677,
+    "style_class": "\"btn-close-results\""
+  },
+  {
+    "ui_id": "ui_6019 ",
+    "label_key": "button_label_ui_6019  ",
+    "action_handler": "{(e) => { \n                                e.stopPropagation();\n                                \n                                // BUG-LG-021 FIX: Execute ungroup logic DIRECTLY\n                                const canvasId = g.id;\n                                const layerItemId = canvasSession.getLayerIdForCanvasItem(canvasId);\n                                \n                                if (layerItemId) {\n                                    const groupToUngroup = groupService.getGroup(canvasId);\n                                    \n                                    if (groupToUngroup) {\n                                        if (DEBUG) {\n                                            console.log(`[PHASE-9][GROUPS] Ungrouping \"${groupToUngroup.name}\":`, {\n                                                groupId: canvasId,\n                                                layerItemId,\n                                                nodeCount: groupToUngroup.nodeIds?.length || 0\n                                            });\n                                        }\n                                        \n                                        const nodeIds = groupService.getNodeIdsInGroup(canvasId);\n                                        \n                                        nodeIds.forEach((nodeId: string) => {\n                                            groupService.removeNodeFromGroup(nodeId, canvasId);\n                                        });\n                                        \n                                        groupService.deleteGroup(canvasId, true);\n                                        layerLibrary.removeItem(layerItemId);\n                                        \n                                        eventBus.publish('logicgraph:groups-updated', { \n                                            groups: groupService.getAllGroups() \n                                        });\n                                        \n                                        forceUpdate();\n                                    }\n                                }\n                            }}",
+    "source_file": "src\\core\\ui\\layers-panel\\components\\LayerGroupSection.tsx",
+    "source_line": 290,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6050 ",
+    "label_key": "button_label_ui_6050  ",
+    "action_handler": "{this.handleRetry}",
+    "source_file": "src\\core\\ui\\layers-panel\\components\\SectionErrorBoundary.tsx",
+    "source_line": 95,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6064 ",
+    "label_key": "button_label_ui_6064  ",
+    "action_handler": "{handleLoadAll}",
+    "source_file": "src\\core\\ui\\layers-panel\\components\\UngroupedNodesSection.tsx",
+    "source_line": 181,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6141 ",
+    "label_key": "button_label_ui_6141  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\CreateGroupDialog.tsx",
+    "source_line": 60,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6143 ",
+    "label_key": "button_label_ui_6143  ",
+    "action_handler": "{handleSubmit}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\CreateGroupDialog.tsx",
+    "source_line": 63,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6152 ",
+    "label_key": "button_label_ui_6152  ",
+    "action_handler": "{onCancel}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\DeleteConfirmDialog.tsx",
+    "source_line": 30,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6154 ",
+    "label_key": "button_label_ui_6154  ",
+    "action_handler": "{onConfirm}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\DeleteConfirmDialog.tsx",
+    "source_line": 33,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6180 ",
+    "label_key": "button_label_ui_6180  ",
+    "action_handler": "{(e) => {\n                                            e.stopPropagation();\n                                            onDelete(fn.key, fn.name);\n                                        }}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\LoadDialog.tsx",
+    "source_line": 107,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6183 ",
+    "label_key": "button_label_ui_6183  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\LoadDialog.tsx",
+    "source_line": 131,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6195 ",
+    "label_key": "button_label_ui_6195  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\RenameGroupDialog.tsx",
+    "source_line": 56,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6197 ",
+    "label_key": "button_label_ui_6197  ",
+    "action_handler": "{handleSubmit}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\RenameGroupDialog.tsx",
+    "source_line": 59,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6257 ",
+    "label_key": "button_label_ui_6257  ",
+    "action_handler": "{onClose}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\SaveDialog.tsx",
+    "source_line": 326,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6259 ",
+    "label_key": "button_label_ui_6259  ",
+    "action_handler": "{handleSubmit}",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\SaveDialog.tsx",
+    "source_line": 329,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6265 ",
+    "label_key": "button_label_ui_6265  ",
+    "action_handler": "{() => {\n                                item.onClick();\n                                onClose();\n                            }}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphContextMenu.tsx",
+    "source_line": 119,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6271 ",
+    "label_key": "button_label_ui_6271  ",
+    "action_handler": "{() => setShowLayoutDropdown(v => !v)}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 185,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6278 ",
+    "label_key": "button_label_ui_6278  ",
+    "action_handler": "{onSave}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 213,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6280 ",
+    "label_key": "button_label_ui_6280  ",
+    "action_handler": "{onLoad}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 220,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6282 ",
+    "label_key": "button_label_ui_6282  ",
+    "action_handler": "{handleUndo}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 229,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6284 ",
+    "label_key": "button_label_ui_6284  ",
+    "action_handler": "{handleRedo}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 240,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6286 ",
+    "label_key": "button_label_ui_6286  ",
+    "action_handler": "{onClear}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 253,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6288 ",
+    "label_key": "button_label_ui_6288  ",
+    "action_handler": "{onRefresh}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 261,
+    "style_class": "inline-style"
+  },
+  {
+    "ui_id": "ui_6291 ",
+    "label_key": "button_label_ui_6291  ",
+    "action_handler": "{() => setShowUIOptions(v => !v)}",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphToolbar.tsx",
+    "source_line": 271,
+    "style_class": "inline-style"
+  }
+]

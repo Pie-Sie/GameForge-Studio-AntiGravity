@@ -1,0 +1,2 @@
+"step","prompt"
+"define-interfaces","Erstelle eine neue Datei `src/core/data/types.ts`. Definiere in dieser Datei die TypeScript-Interfaces für `Project`, `WindowDesign`, `Popup`, `EntityTemplate` und `Form` basierend auf den Anforderungen der Backend-Simulation mit LocalStorage."

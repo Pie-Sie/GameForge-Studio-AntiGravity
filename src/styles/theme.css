@@ -1,0 +1,25 @@
+:root{
+  --app-font-size:14px;
+  --app-text-color:#cccccc;
+  --app-font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  --app-accent-color:#007acc;
+  --app-bg:#1e1e1e;
+  --app-spacing:8px;
+}
+html, body, #root{ height:100%; }
+html, body { overflow:hidden; }
+body{
+  margin:0;
+  font-size:var(--app-font-size);
+  color:var(--app-text-color);
+  font-family:var(--app-font-family);
+  background:var(--app-bg);
+}
+/* Utility classes can progressively adopt variables */
+.app-accent{ color: var(--app-accent-color); }
+.border-accent{ border-color: var(--app-accent-color); }
+.bg-app{ background: var(--app-bg); }
+.text-app{ color: var(--app-text-color); }
+.spacing-sm{ padding: calc(var(--app-spacing) * 0.5); }
+.spacing{ padding: var(--app-spacing); }
+.spacing-lg{ padding: calc(var(--app-spacing) * 1.5); }

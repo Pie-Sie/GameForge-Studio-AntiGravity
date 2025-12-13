@@ -1,0 +1,759 @@
+{
+  "project_name": "GameForge Studio (Pie-Sie)",
+  "architectural_style": "Hybrid (React/ECS/Service-Oriented)",
+  "core_functionalities": [
+    "Benutzerauthentifizierung und Rollenverwaltung",
+    "Entity-Component-System (ECS) für die Szene-Simulation",
+    "Visueller UI-Editor für wiederverwendbare Fenster/Widgets (UI-Designs)",
+    "Logik-Graphen-Editor und -Interpreter für Spiel- und App-Logik",
+    "Projektpersistenz (Laden/Speichern) über Data Service (Appwrite- oder LocalStorage-Simulation)"
+  ],
+  "main_data_flows": [
+    "UI-Events (z.B. Save-Button) -> index.tsx/handleSave -> ProjectManager -> DataService (Persistenz)",
+    "AuthContext -> index.tsx -> DataService (Laden/Speichern von Benutzer-Einstellungen)",
+    "ECS World State <-> ProjectManager (Serialisierung/Deserialisierung für Speichern/Laden/Undo)",
+    "UI-Element-Auswahl -> EventBus ('ui-element:selected') -> RightSidebar/Inspector (Inspektions-Panel-Aktualisierung)",
+    "ECS Events (z.B. Collision) -> EventBus -> LogicSystem -> GraphInterpreter (Logik-Ausführung)"
+  ],
+  "map_version": "2.4",
+  "modules": [
+    {
+      "module_name": "App-Entrypoint & Orchestration",
+      "path": "index.tsx",
+      "purpose": "Der Haupt-Einstiegspunkt der Client-Anwendung. Initialisiert die globalen Zustände (React, ECS, Graph), verwaltet die Authentifizierung und organisiert das Haupt-UI-Layout der Entwicklungsumgebung.",
+      "responsibility_scope": [
+        "Anwendungs-Bootstrapping (React, Styles, ECS-Systeme)",
+        "View-Navigation und Layout-Struktur (MainApplication, MainViewTabs)",
+        "Projekt- und Einstellungs-Speicherlogik (HandleSave, HandleSettingsSave)",
+        "Globaler Event-Bus-Abonnement-Manager (z.B. für 'file:save')"
+      ],
+      "components": [
+        {
+          "component_name": "index.tsx",
+          "type": "Presentation Layer/Entrypoint",
+          "lines_of_code": 1675,
+          "internal_structure": "React-Komponenten App, MainApplication, MainViewTabs. Verwaltet globalen State (ProjectData, WindowDesign, LayoutState).",
+          "dependencies_out": [
+            { "target_module": "Core-Services", "dependency_type": "Import/Instantiation", "criticality_level": "HIGH", "reasoning": "Importiert WidgetManifestService und WindowDefinitionService." },
+            { "target_module": "ECS-Core", "dependency_type": "Instantiation", "criticality_level": "HIGH", "reasoning": "Initialisiert ECS World." },
+            { "target_module": "UI-Core", "dependency_type": "Rendering", "criticality_level": "HIGH", "reasoning": "Rendert Hauptlayout." }
+          ],
+          "dependencies_in": ["N/A"],
+          "ui_elements": [
+            { "element_type": "Button (Tab)", "content_text": "Scene/UI Editor/Logic/Layers/Windows", "dynamic": true, "design_class": "styles.mainViewTab", "action_triggered": "onTabChange" },
+            { "element_type": "Modal", "content_text": "Settings/Save/Load", "dynamic": true, "design_class": "dialogStyles.modal", "action_triggered": "Multiple Handlers" }
+          ],
+          "style_analysis": {
+            "all_found_texts": ["Loading...", "Settings", "Save", "Export"],
+            "main_containers": [{ "tag_or_component": "div", "dynamic_creation": false, "purpose": "Main App Container", "inherited_from": "Inline", "critical_css": "flex-direction: column, height: 100vh" }]
+          }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "MASTERPLAN.md", "description": "Definiert die High-Level-Ziele, die hier orchestriert werden." },
+        { "doc_name": "DEV_WORKFLOW.md", "description": "Beschreibt den Entwicklungszyklus, der über diesen Entrypoint gestartet wird." },
+        { "doc_name": "DEFAULT_LAUNCHER_API.md", "description": "Beschreibt die API für den Default-Launcher, der hier initialisiert wird." }
+      ],
+      "associated_scripts": [
+        { "script_name": "setup-editor-visibility-config.ts", "description": "Konfiguriert die Sichtbarkeit der Editoren, die in index.tsx (MainViewTabs) gesteuert wird." }
+      ]
+    },
+    {
+      "module_name": "ECS-Core",
+      "path": "src/core/ecs",
+      "purpose": "Die zentrale Engine-Klasse (World), die Entity-, Component- und System-Manager kapselt.",
+      "responsibility_scope": [
+        "ECS-Kernlogik-Orchestrierung",
+        "Entitätserstellung",
+        "Serialisierung ECS-Zustand"
+      ],
+      "components": [
+        {
+          "component_name": "World.ts",
+          "type": "Business Logic/ECS Core",
+          "lines_of_code": 158,
+          "internal_structure": "Verwaltet EntityManager, ComponentManager, SystemManager.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core-Managers", "dependency_type": "Composition", "criticality_level": "HIGH", "reasoning": "Delegation an Manager." }
+          ],
+          "dependencies_in": ["index.tsx", "ProjectManager.ts"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "System-Architecture/ENTITY_MANAGER.md", "description": "Architektur des Entity Managers." },
+        { "doc_name": "System-Architecture/ENTITY_TEMPLATE_SYSTEM.md", "description": "Details zum Template-System für Entitäten." },
+        { "doc_name": "System-Architecture/STAT_SYSTEM.md", "description": "Beschreibung des Statistik-Systems (Health, Mana), das im ECS lebt." }
+      ],
+      "associated_scripts": [
+        { "script_name": "seed-entity-templates.ts", "description": "Erstellt initiale Entity-Templates in der Datenbank." },
+        { "script_name": "seed-components.ts", "description": "Registriert die Kern-Komponenten in der Datenbank." }
+      ]
+    },
+    {
+      "module_name": "Logic-Graph-Engine",
+      "path": "src/core/graph",
+      "purpose": "Führt visuelle Logik-Graphen aus.",
+      "responsibility_scope": [
+        "Ereignis-Handler für Logik",
+        "Ausführungskontext"
+      ],
+      "components": [
+        {
+          "component_name": "GraphInterpreter.ts",
+          "type": "Business Logic/Control Flow",
+          "lines_of_code": 33,
+          "internal_structure": "Methode executeEvent (aktuell Platzhalter).",
+          "dependencies_out": [
+            { "target_module": "Graph-Core", "dependency_type": "Instantiation", "criticality_level": "MEDIUM", "reasoning": "Erstellt ExecutionContext." }
+          ],
+          "dependencies_in": ["index.tsx"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "LOGIC_GRAPH_CONNECTION_TUTORIAL.md", "description": "Erklärt die Verbindung von Nodes, die der Interpreter verarbeitet." },
+        { "doc_name": "nodes/COUNTER_NODE.md", "description": "Spezifikation eines Logik-Knotens." },
+        { "doc_name": "development-guidline-nodes.json", "description": "Regeln für die Implementierung von Nodes." }
+      ],
+      "associated_scripts": [
+        { "script_name": "seed-nodes.ts", "description": "Importiert Node-Definitionen aus dem Manifest in die DB." },
+        { "script_name": "add-node-manifests.ts", "description": "Hilfsskript zum Erweitern von Node-Manifesten." }
+      ]
+    },
+    {
+      "module_name": "UI-Window-Editor",
+      "path": "src/core/ui/WindowEditorPanel.tsx",
+      "purpose": "Editor für wiederverwendbare UI-Elemente (Windows, Popups).",
+      "responsibility_scope": [
+        "Window Design Management",
+        "Layout-Editing (Events)"
+      ],
+      "components": [
+        {
+          "component_name": "WindowEditorPanel.tsx",
+          "type": "Presentation Layer/Editor",
+          "lines_of_code": 487,
+          "internal_structure": "Verwaltet TabSystem. Reagiert auf 'ui-section:update-prop' Events.",
+          "dependencies_out": [
+            { "target_module": "UI-Core", "dependency_type": "Composition", "criticality_level": "HIGH", "reasoning": "Nutzt TabSystem." }
+          ],
+          "dependencies_in": ["index.tsx"],
+          "ui_elements": [
+            { "element_type": "Button", "content_text": "+ (New Design)", "dynamic": false, "design_class": "styles.newTabButton", "action_triggered": "handleOpenPicker" }
+          ],
+          "style_analysis": { "all_found_texts": ["Create Design", "Name"], "main_containers": [] }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "WIDGET_SYSTEMS_OVERVIEW.md", "description": "Gesamtüberblick über das Widget-System." },
+        { "doc_name": "UI-DESIGN-GUIDE.md", "description": "Design-Richtlinien für den Editor." },
+        { "doc_name": "HOVER_SYSTEM_ARCHITECTURE.md", "description": "Spezifikation für Hover-Fenster." }
+      ],
+      "associated_scripts": [
+        { "script_name": "test-window-editor-automated.ts", "description": "Automatisierter Test für den Window Editor." },
+        { "script_name": "run-window-service-test.ts", "description": "Testet die Persistenz von Window-Designs." }
+      ]
+    },
+    {
+      "module_name": "Data-Access & Config",
+      "path": "src/core/data",
+      "purpose": "Abstraktion der Datenbank (Appwrite) und Konfiguration.",
+      "responsibility_scope": [
+        "Appwrite Config",
+        "Database Client"
+      ],
+      "components": [
+        {
+          "component_name": "appwrite.ts",
+          "type": "Configuration",
+          "lines_of_code": 8,
+          "internal_structure": "Projekt-ID und Endpoint Konstanten.",
+          "dependencies_out": [],
+          "dependencies_in": ["dataService.ts"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "DATABASE_SCHEMA.md", "description": "Detaillierte Feldbeschreibung der DB-Collections." },
+        { "doc_name": "System-Architecture/DATABASE_SCHEMA.md", "description": "Architektonische Sicht auf das Schema." },
+        { "doc_name": "DATABASE_ASSET_REGISTRY_SCHEMA.md", "description": "Schema der Asset Registry." }
+      ],
+      "associated_scripts": [
+        { "script_name": "setup-database.ts", "description": "Erstellt die Datenbankstruktur in Appwrite." },
+        { "script_name": "setup-appwrite-schema.ts", "description": "Definiert Attribute und Indizes." },
+        { "script_name": "appwrite-client.ts", "description": "Backend-Client für die Skripte." }
+      ]
+    },
+    {
+      "module_name": "Service-Layer",
+      "path": "src/core/project",
+      "purpose": "Verwaltung von Projektdaten und Persistenz.",
+      "responsibility_scope": [
+        "Save/Load Logic",
+        "Serialization"
+      ],
+      "components": [
+        {
+          "component_name": "ProjectManager.ts",
+          "type": "Business Logic/Service",
+          "lines_of_code": 220,
+          "internal_structure": "Singleton. Orchestriert ECS- und Graph-Serialisierung.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core", "dependency_type": "Call", "criticality_level": "HIGH", "reasoning": "Holt ECS State." },
+            { "target_module": "Data-Access", "dependency_type": "Call", "criticality_level": "HIGH", "reasoning": "Speichert in DB." }
+          ],
+          "dependencies_in": ["index.tsx"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "examples/INVENTORY_SYSTEM_SERVICE_EXAMPLE.md", "description": "Referenzimplementierung für Services." }
+      ],
+      "associated_scripts": [
+        { "script_name": "seed-projects.ts", "description": "Erstellt ein Beispielprojekt in der Datenbank." }
+      ]
+    },
+    {
+      "module_name": "Logic-Graph-Services",
+      "path": "src/core/services/logicgraph",
+      "purpose": "Microservices für 2-Ebenen Logic Graph Architektur (Persistent Layer Library + Non-Persistent Canvas).",
+      "responsibility_scope": [
+        "Layer Library CRUD (persistent)",
+        "Canvas Session Management (runtime)",
+        "LocalStorage Persistenz",
+        "EventBus Integration"
+      ],
+      "components": [
+        {
+          "component_name": "LayerLibraryService.ts",
+          "type": "Business Logic/Service",
+          "lines_of_code": 350,
+          "internal_structure": "Singleton Service. Verwaltet LayerLibrary (Nodes + Groups) persistent in LocalStorage. CRUD Operations, Filtering, Canvas Status Tracking.",
+          "dependencies_out": [
+            { "target_module": "EventBus", "dependency_type": "Publish/Subscribe", "criticality_level": "HIGH", "reasoning": "Publiziert layer:item-added, layer:item-removed, layer:item-updated Events." },
+            { "target_module": "LayerItemValidator", "dependency_type": "Composition", "criticality_level": "HIGH", "reasoning": "Validiert Layer Items vor Persistierung." }
+          ],
+          "dependencies_in": ["LayersPanel.tsx", "CanvasSessionService.ts"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        },
+        {
+          "component_name": "types/LayerLibrary.types.ts",
+          "type": "Type Definitions",
+          "lines_of_code": 110,
+          "internal_structure": "TypeScript Interfaces für LayerItem, LayerLibrary, NodeMetadata, GroupMetadata, EventBus Payloads.",
+          "dependencies_out": [],
+          "dependencies_in": ["LayerLibraryService.ts", "LayerItemValidator.ts"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        },
+        {
+          "component_name": "validation/LayerItemValidator.ts",
+          "type": "Business Logic/Validation",
+          "lines_of_code": 175,
+          "internal_structure": "Singleton Validator. JSON Schema Validation für LayerItems. ID Generation (layer-node-xxx, layer-group-xxx).",
+          "dependencies_out": [
+            { "target_module": "LayerLibrary.types", "dependency_type": "Import", "criticality_level": "MEDIUM", "reasoning": "Nutzt Type Definitions für Validation." }
+          ],
+          "dependencies_in": ["LayerLibraryService.ts"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        },
+        {
+          "component_name": "CanvasSessionService.ts",
+          "type": "Business Logic/Service",
+          "lines_of_code": 380,
+          "internal_structure": "Singleton Service. Verwaltet Runtime Canvas State (Non-Persistent). Bidirectional Mapping Layer IDs ↔ Canvas IDs. Integration mit Graph, GroupService, LayerLibraryService.",
+          "dependencies_out": [
+            { "target_module": "Graph", "dependency_type": "Call", "criticality_level": "HIGH", "reasoning": "Erstellt/Entfernt Nodes in Graph." },
+            { "target_module": "LogicGraphGroupService", "dependency_type": "Call", "criticality_level": "HIGH", "reasoning": "Erstellt/Entfernt Groups via GroupService." },
+            { "target_module": "LayerLibraryService", "dependency_type": "Call", "criticality_level": "HIGH", "reasoning": "Synchronisiert Canvas Status (loaded/unloaded)." },
+            { "target_module": "EventBus", "dependency_type": "Publish", "criticality_level": "HIGH", "reasoning": "Publiziert canvas:item-loaded, canvas:item-unloaded, canvas:cleared Events." }
+          ],
+          "dependencies_in": ["LogicGraphPanel.tsx (geplant)", "LayersPanel.tsx (geplant)"],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "LOGIC_GRAPH_2_LAYER_ARCHITECTURE.md", "description": "Architektur-Übersicht für 2-Ebenen System (Layer Library + Canvas Session)." },
+        { "doc_name": "ToDo.md", "description": "Detaillierte Planung der 7 Phasen (LG-ARCH-1 bis LG-ARCH-7)." }
+      ],
+      "associated_scripts": []
+    },
+    {
+      "module_name": "UI-Core",
+      "path": "src/core/ui",
+      "purpose": "Wiederverwendbare Basis-Komponenten.",
+      "responsibility_scope": [
+        "Tabs",
+        "Modals",
+        "Layouts"
+      ],
+      "components": [
+        {
+          "component_name": "TabSystem.tsx",
+          "type": "Presentation Layer",
+          "lines_of_code": 112,
+          "internal_structure": "Generisches Tab-System.",
+          "dependencies_out": [],
+          "dependencies_in": ["WindowEditorPanel.tsx", "index.tsx"],
+          "ui_elements": [
+            { "element_type": "Button", "content_text": "Tab Label", "dynamic": true, "design_class": "styles.tabButton", "action_triggered": "handleTabClick" }
+          ],
+          "style_analysis": {
+            "all_found_texts": [],
+            "main_containers": [{ "tag_or_component": "div", "dynamic_creation": false, "purpose": "Tab Container", "inherited_from": "Inline", "critical_css": "flex: 1" }]
+          }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "UI-DESIGN-GUIDE.md", "description": "Design-Vorgaben für Core-UI-Elemente." }
+      ],
+      "associated_scripts": [
+        { "script_name": "check-widget-rendering.ts", "description": "Validiert das Rendering von UI-Komponenten." }
+      ]
+    },
+    {
+      "module_name": "UI-Widget-Library",
+      "path": "src/core/ui/widgets",
+      "purpose": "Konkrete Implementierung von Widgets (Runtime & Editor).",
+      "responsibility_scope": [
+        "Widget Rendering",
+        "Props-Handling"
+      ],
+      "components": [
+        {
+          "component_name": "LabelWidget.tsx, ProgressBarWidget.tsx, etc.",
+          "type": "Presentation Layer/Widget",
+          "lines_of_code": 0,
+          "internal_structure": "Einzelne Widget-Dateien.",
+          "dependencies_out": [],
+          "dependencies_in": [],
+          "ui_elements": [],
+          "style_analysis": { "all_found_texts": [], "main_containers": [] }
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "widgets/LABEL_WIDGET.md", "description": "Dokumentation Label Widget." },
+        { "doc_name": "widgets/PROGRESS_BAR_WIDGET.md", "description": "Dokumentation Progress Bar." },
+        { "doc_name": "development-guidline-widgets.json", "description": "Entwickler-Richtlinien für Widgets." }
+      ],
+      "associated_scripts": [
+        { "script_name": "seed-widgets.ts", "description": "Registriert Widgets in der DB." },
+        { "script_name": "check-widget-registry.js", "description": "Prüft Konsistenz der Widget-Registry." },
+        { "script_name": "create-progress-bar-widget.ts", "description": "Helper zum Erstellen eines Widgets." }
+      ]
+    },
+    {
+      "module_name": "Authentication-Module",
+      "path": "src/core/auth",
+      "purpose": "Verwaltung von Usern und Rollen.",
+      "responsibility_scope": [
+        "Login/Logout",
+        "RBAC (Role Based Access Control)"
+      ],
+      "components": [],
+      "documentation_references": [
+        { "doc_name": "System-Architecture/ARCHITEKTUR_USER_SYSTEM.md", "description": "Architektur des User-Systems." },
+        { "doc_name": "System-Architecture/BACKEND_USER_MANAGEMENT.md", "description": "Backend-Details." }
+      ],
+      "associated_scripts": [
+        { "script_name": "seed-users.ts", "description": "Erstellt Test-User." },
+        { "script_name": "seed-roles.ts", "description": "Definiert System-Rollen." },
+        { "script_name": "setup-user-assignments.ts", "description": "Weist Usern Rollen zu." }
+      ]
+    },
+    {
+      "module_name": "Debugging-Tools",
+      "path": "src/core/dev",
+      "purpose": "Entwickler-Werkzeuge und Hot-Reload.",
+      "responsibility_scope": [
+        "HMR Integration",
+        "Logging"
+      ],
+      "components": [],
+      "documentation_references": [
+        { "doc_name": "DEBUG_MANAGER.md", "description": "Beschreibung des Debug-Systems." },
+        { "doc_name": "debug/WIDGET_HOT_RELOAD.md", "description": "Funktionsweise des Widget Hot-Reloads." }
+      ],
+      "associated_scripts": [
+        { "script_name": "update-hotreload-logs.ts", "description": "Wartung der Hot-Reload Logs." }
+      ]
+    },
+    {
+      "module_name": "Logic-Graph-Services",
+      "path": "src/core/services/logicgraph",
+      "purpose": "Zentralisierte Service-Layer für Logic Graph Editor (Phase 6.3.0.X Refactoring).",
+      "responsibility_scope": [
+        "Node/Group Selection Management",
+        "Group CRUD & Hierarchy",
+        "Drag & Drop Orchestration",
+        "Connection Validation & Drawing",
+        "Zoom & Pan Transformations",
+        "Undo/Redo Persistence"
+      ],
+      "components": [
+        {
+          "component_name": "LogicGraphSelectionService.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 350,
+          "internal_structure": "Singleton pattern. Manages selected nodes/connections via Set. EventBus integration for 'selection:changed' events.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "Uses EventBus for cross-component communication." }
+          ],
+          "dependencies_in": [
+            { "source_module": "UI-Core (LogicGraphPanel)", "dependency_type": "Service Consumer", "criticality_level": "HIGH", "reasoning": "LogicGraphPanel subscribes to selection events and uses selection APIs." }
+          ],
+          "key_methods": ["selectNode()", "clearSelection()", "getSelectedNodes()", "selectInRectangle()"],
+          "test_coverage": "33/33 tests passing (100%)"
+        },
+        {
+          "component_name": "LogicGraphGroupService.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 1339,
+          "internal_structure": "Singleton pattern. Manages group lifecycle (create/update/delete), hierarchy, node membership, collapse/expand state with absolute positioning (FIX 48). localStorage persistence per project.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "Uses EventBus for 'logicgraph:groups-updated' events." },
+            { "target_module": "window.GameForge.getNodeBounds", "dependency_type": "Global Function Access", "criticality_level": "HIGH", "reasoning": "FIX 48: Uses getNodeBounds() for accurate dimension calculation during collapse/expand." }
+          ],
+          "dependencies_in": [
+            { "source_module": "UI-Core (LogicGraphPanel)", "dependency_type": "Service Consumer", "criticality_level": "HIGH", "reasoning": "Panel renders groups and fires CRUD operations via service." },
+            { "source_module": "UI-Core (LeftSidebar/LayersPanel)", "dependency_type": "Service Consumer", "criticality_level": "MEDIUM", "reasoning": "LayersPanel displays groups and triggers hide/show/delete actions." },
+            { "source_module": "ServiceLifecycleManager", "dependency_type": "Initialization", "criticality_level": "HIGH", "reasoning": "Registered during Phase 3 (Dependencies) for global access." }
+          ],
+          "key_methods": ["createGroup()", "updateGroup()", "deleteGroup()", "toggleCollapse()", "checkOverlap()", "setProjectId()", "setStorage()"],
+          "test_coverage": "56/56 tests passing (100%)",
+          "storage_pattern": "Storage injection for testability (setStorage() method)",
+          "collapse_expand_logic": {
+            "description": "FIX 48 v3: Stores absolute node positions (absX/absY) + actual dimensions (width/height from getNodeBounds) during collapse. On expand, restores nodes to absolute positions. Collapsed drag updates absX/absY in nodeOffsets to maintain sync.",
+            "data_structure": "nodeOffsets: Record<string, {dx, dy, absX, absY, width, height}>",
+            "frame_calculation": "Uses stored dimensions + 30px padding. Bottom padding: 30px below lowest node."
+          }
+                {
+                  "component_name": "ServiceLifecycleManager.ts",
+                  "type": "Business Logic/Orchestration Service",
+                  "lines_of_code": 240,
+                  "internal_structure": "Manages sequential initialization of Logic Graph services (Phase 1-6). Registers global window.GameForge dependencies (getNodeBounds, groupService, graph, eventBus).",
+                  "dependencies_out": [
+                    { "target_module": "LogicGraphGroupService", "dependency_type": "Instantiation", "criticality_level": "HIGH", "reasoning": "Phase 2: Creates and registers groupService instance." },
+                    { "target_module": "nodeGeometry.ts", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "Imports getNodeBounds for window.GameForge registration." }
+                  ],
+                  "dependencies_in": [
+                    { "source_module": "LogicGraphPanel", "dependency_type": "Initialization Call", "criticality_level": "HIGH", "reasoning": "Panel calls initializeServices() during mount." }
+                  ],
+                  "key_methods": ["initializeServices()", "registerDependencies()", "cleanup()"],
+                  "initialization_phases": [
+                    "Phase 1: Core (NodeCreationService)",
+                    "Phase 2: Groups (LogicGraphGroupService)",
+                    "Phase 3: Dependencies (window.GameForge registration)",
+                    "Phase 4: Canvas Restore (loadCanvasState)",
+                    "Phase 5: UI (LogicGraphUIOrchestrationService)",
+                    "Phase 6: Connections (restoreStoredConnections)"
+                  ],
+                  "window_gameforge_registration": {
+                    "getNodeBounds": "From nodeGeometry.ts - calculates node dimensions",
+                    "groupService": "LogicGraphGroupService instance",
+                    "graph": "Graph instance passed during init",
+                    "eventBus": "EventBus instance passed during init"
+                  }
+                },
+        },
+        {
+          "component_name": "GroupBoundsService.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 120,
+          "internal_structure": "Singleton pattern. Calculates precise bounding boxes around nodes for group frames. Handles padding, titlebar offset, and multi-node layouts.",
+          "dependencies_out": [],
+          "dependencies_in": [
+            { "source_module": "LogicGraphGroupService", "dependency_type": "Bounds Calculation", "criticality_level": "HIGH", "reasoning": "GroupService delegates frame size calculation to this service during group creation and expand operations." }
+          ],
+          "key_methods": ["calculateBoundsFromNodes(nodeIds, allNodes, padding)"],
+          "test_coverage": "Covered via LogicGraphGroupService integration tests",
+          "algorithms": [
+            "Iterates over node positions to find min/max X/Y coordinates",
+            "Applies padding (default 30px) around node cluster",
+            "Adjusts Y-position for titlebar (minY - 10px for pixel-perfect alignment)"
+          ]
+        },
+        {
+          "component_name": "LogicGraphDragService.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 450,
+          "internal_structure": "Singleton pattern. Orchestrates drag operations for nodes, groups, and connection drawing. Tracks drag state and emits EventBus events.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "Uses EventBus for drag events." },
+            { "target_module": "Core-Services (Graph)", "dependency_type": "Graph Validation", "criticality_level": "HIGH", "reasoning": "Calls Graph.canConnect() for connection validation." }
+          ],
+          "dependencies_in": [
+            { "source_module": "UI-Core (LogicGraphPanel)", "dependency_type": "Service Consumer", "criticality_level": "HIGH", "reasoning": "Panel delegates all drag logic to DragService." }
+          ],
+          "key_methods": ["startNodeDrag()", "startGroupDrag()", "startConnectionDrag()", "endConnectionDrag()", "setGraph()"],
+          "test_coverage": "23/23 tests passing (100%)"
+        },
+        {
+          "component_name": "LogicGraphConnectionService.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 250,
+          "internal_structure": "Singleton pattern. Manages connection lifecycle and integrates with Graph for connection creation/deletion.",
+          "dependencies_out": [
+            { "target_module": "Core-Services (Graph)", "dependency_type": "Graph Manipulation", "criticality_level": "HIGH", "reasoning": "Adds/removes connections from Graph instance." }
+          ],
+          "dependencies_in": [
+            { "source_module": "UI-Core (LogicGraphPanel)", "dependency_type": "Service Consumer", "criticality_level": "HIGH", "reasoning": "Panel uses service for connection operations." }
+          ],
+          "key_methods": ["setGraph()", "createConnection()", "deleteConnection()"],
+          "test_coverage": "Tested via DragService integration (23/23 tests passing)"
+        },
+        {
+          "component_name": "LogicGraphZoomService.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 449,
+          "internal_structure": "Singleton pattern. Manages SVG viewBox transformations for zoom and pan. EventBus integration for 'viewbox:changed' events.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "Uses EventBus for viewbox change notifications." }
+          ],
+          "dependencies_in": [
+            { "source_module": "UI-Core (LogicGraphPanel)", "dependency_type": "Service Consumer", "criticality_level": "HIGH", "reasoning": "Panel uses getViewBoxString() for SVG viewBox attribute." }
+          ],
+          "key_methods": ["initialize()", "zoomIn()", "zoomOut()", "zoomToPoint()", "startPan()", "updatePan()", "endPan()", "fitToScreen()", "getViewBoxString()"],
+          "test_coverage": "32/32 tests passing (100%)"
+        },
+        {
+          "component_name": "LogicGraphConnectionValidator.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 496,
+          "internal_structure": "Singleton pattern. Comprehensive connection validation: type compatibility, cycle detection, duplicate prevention, port direction checks.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "Uses EventBus for validation events." },
+            { "target_module": "Core-Services (ConnectionValidator)", "dependency_type": "Type Validation", "criticality_level": "HIGH", "reasoning": "Delegates type compatibility checks to base ConnectionValidator." }
+          ],
+          "dependencies_in": [
+            { "source_module": "Core-Services (Graph)", "dependency_type": "Validation Consumer", "criticality_level": "HIGH", "reasoning": "Graph.canConnect() uses ConnectionValidator for comprehensive checks." }
+          ],
+          "key_methods": ["validateConnection()", "checkCycle()", "hasDuplicateConnection()", "findValidTargets()"],
+          "test_coverage": "23/23 tests passing (100%)"
+        },
+        {
+          "component_name": "LogicGraphPersistenceService.ts",
+          "type": "Business Logic/Singleton Service",
+          "lines_of_code": 539,
+          "internal_structure": "Singleton pattern. Manages undo/redo history stack, auto-save with debouncing, localStorage persistence per project. Schema versioning for migrations.",
+          "dependencies_out": [
+            { "target_module": "ECS-Core", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "Uses EventBus for persistence events (saved/loaded/undo/redo)." }
+          ],
+          "dependencies_in": [
+            { "source_module": "UI-Core (LogicGraphPanel)", "dependency_type": "Service Consumer (Future)", "criticality_level": "MEDIUM", "reasoning": "UI integration (undo/redo buttons) deferred to Phase 2." }
+          ],
+          "key_methods": ["initialize()", "saveState()", "undo()", "redo()", "loadFromStorage()", "persistToStorage()", "clearHistory()"],
+          "test_coverage": "38/38 tests passing (100%)",
+          "production_status": "Production-ready, UI integration pending"
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "TASK_6_3_0_7_REFACTORING_PLAN.md", "description": "Refactoring plan for LogicGraphPanel service extraction." },
+        { "doc_name": "Tasks/6.3.1-GROUP-RESIZE-OVERLAP.md", "description": "Group resize handle and overlap detection feature." }
+      ],
+      "associated_scripts": [],
+      "architecture_notes": [
+        "Phase 1-6 Refactoring completed 2025-11-22",
+        "Phase 7 (Handler Hook + Dialog Extraction) IN PROGRESS",
+        "All services use Singleton pattern for global state management",
+        "EventBus integration for cross-component reactivity",
+        "Storage injection pattern for testability (GroupService, PersistenceService)",
+        "Context API Migration complete: useLogicGraph() hook provides centralized state",
+        "LogicGraphPanel.tsx reduced from 2760 to 1241 lines (55% reduction, target ~300 after Phase 7)"
+      ],
+      "test_summary": {
+        "total_tests": "205/205",
+        "passing": "205/205 (100%)",
+        "services_tested": [
+          "SelectionService (33/33)",
+          "GroupService (56/56)",
+          "DragService (23/23)",
+          "ZoomService (32/32)",
+          "ConnectionValidator (23/23)",
+          "PersistenceService (38/38)"
+        ]
+      }
+    },
+    {
+      "module_name": "Logic-Graph-Dialogs",
+      "path": "src/core/ui/logic-graph/dialogs",
+      "purpose": "Extracted dialog components for Logic Graph Editor (Phase 1 Refactoring completed 2025-11-20).",
+      "responsibility_scope": [
+        "Group CRUD dialogs (Create, Rename)",
+        "Function persistence dialogs (Save, Load)",
+        "Confirmation dialogs (Delete)",
+        "Shared dialog styling and keyboard handlers"
+      ],
+      "components": [
+        {
+          "component_name": "DialogStyles.ts",
+          "type": "Utility/Styles",
+          "lines_of_code": 186,
+          "internal_structure": "Exports DialogStyles object (overlay, modal, input, button styles) and keyboard event handlers (handleDialogInputKeyDown, handleDialogInputEnter).",
+          "dependencies_out": [],
+          "dependencies_in": [
+            "CreateGroupDialog.tsx",
+            "RenameGroupDialog.tsx",
+            "SaveDialog.tsx",
+            "LoadDialog.tsx",
+            "DeleteConfirmDialog.tsx"
+          ],
+          "key_exports": ["DialogStyles", "handleDialogInputKeyDown", "handleDialogInputEnter"]
+        },
+        {
+          "component_name": "CreateGroupDialog.tsx",
+          "type": "Presentation Layer/Dialog",
+          "lines_of_code": 73,
+          "internal_structure": "Dialog for creating new group from selected nodes. Props: newGroupName, createGroupNodeIds, onCreate, onClose.",
+          "dependencies_out": [
+            { "target_module": "Logic-Graph-Dialogs", "dependency_type": "Import", "criticality_level": "LOW", "reasoning": "Imports DialogStyles" }
+          ],
+          "dependencies_in": [
+            { "source_module": "LogicGraphPanel.tsx", "dependency_type": "Component Consumer", "criticality_level": "HIGH", "reasoning": "Rendered from context menu '📦 Create Group' action" }
+          ],
+          "ui_elements": [
+            { "element_type": "Input", "content_text": "Group name input", "dynamic": true, "action_triggered": "onCreate" },
+            { "element_type": "Button", "content_text": "Create Group / Cancel", "dynamic": false, "action_triggered": "onCreate/onClose" }
+          ]
+        },
+        {
+          "component_name": "RenameGroupDialog.tsx",
+          "type": "Presentation Layer/Dialog",
+          "lines_of_code": 70,
+          "internal_structure": "Dialog for renaming existing group. Props: renameGroupName, renameGroupId, onRename, onClose.",
+          "dependencies_out": [
+            { "target_module": "Logic-Graph-Dialogs", "dependency_type": "Import", "criticality_level": "LOW", "reasoning": "Imports DialogStyles" }
+          ],
+          "dependencies_in": [
+            { "source_module": "LogicGraphPanel.tsx", "dependency_type": "Component Consumer", "criticality_level": "HIGH", "reasoning": "Rendered from context menu '✏️ Rename Group' action (group-select OR node-select)" }
+          ],
+          "ui_elements": [
+            { "element_type": "Input", "content_text": "Group name input", "dynamic": true, "action_triggered": "onRename" },
+            { "element_type": "Button", "content_text": "Rename / Cancel", "dynamic": false, "action_triggered": "onRename/onClose" }
+          ]
+        },
+        {
+          "component_name": "SaveDialog.tsx",
+          "type": "Presentation Layer/Dialog",
+          "lines_of_code": 129,
+          "internal_structure": "Dialog for saving group as reusable function to localStorage. Props: groups, selectedGroupId, saveName, saveDescription, onSave, onClose.",
+          "dependencies_out": [
+            { "target_module": "Logic-Graph-Dialogs", "dependency_type": "Import", "criticality_level": "LOW", "reasoning": "Imports DialogStyles" }
+          ],
+          "dependencies_in": [
+            { "source_module": "LogicGraphPanel.tsx", "dependency_type": "Component Consumer", "criticality_level": "HIGH", "reasoning": "Rendered from toolbar '💾 Save' button" }
+          ],
+          "ui_elements": [
+            { "element_type": "Select", "content_text": "Group selector", "dynamic": true, "action_triggered": "onSave" },
+            { "element_type": "Input", "content_text": "Function name/description inputs", "dynamic": true, "action_triggered": "onSave" },
+            { "element_type": "Button", "content_text": "Save Function / Cancel", "dynamic": false, "action_triggered": "onSave/onClose" }
+          ]
+        },
+        {
+          "component_name": "LoadDialog.tsx",
+          "type": "Presentation Layer/Dialog",
+          "lines_of_code": 142,
+          "internal_structure": "Dialog for loading saved functions from localStorage with metadata display. Props: savedFunctions, onLoad, onDelete, onClose.",
+          "dependencies_out": [
+            { "target_module": "Logic-Graph-Dialogs", "dependency_type": "Import", "criticality_level": "LOW", "reasoning": "Imports DialogStyles" }
+          ],
+          "dependencies_in": [
+            { "source_module": "LogicGraphPanel.tsx", "dependency_type": "Component Consumer", "criticality_level": "HIGH", "reasoning": "Rendered from toolbar '📂 Load' button" }
+          ],
+          "ui_elements": [
+            { "element_type": "List", "content_text": "Function list with metadata", "dynamic": true, "action_triggered": "onLoad" },
+            { "element_type": "Button", "content_text": "Load / Delete / Cancel", "dynamic": true, "action_triggered": "onLoad/onDelete/onClose" }
+          ]
+        },
+        {
+          "component_name": "DeleteConfirmDialog.tsx",
+          "type": "Presentation Layer/Dialog",
+          "lines_of_code": 40,
+          "internal_structure": "Generic reusable confirmation dialog. Props: title, message, onConfirm, onCancel.",
+          "dependencies_out": [
+            { "target_module": "Logic-Graph-Dialogs", "dependency_type": "Import", "criticality_level": "LOW", "reasoning": "Imports DialogStyles" }
+          ],
+          "dependencies_in": [
+            { "source_module": "LoadDialog.tsx", "dependency_type": "Component Consumer", "criticality_level": "MEDIUM", "reasoning": "Used when deleting saved functions" }
+          ],
+          "ui_elements": [
+            { "element_type": "Button", "content_text": "Confirm / Cancel", "dynamic": false, "action_triggered": "onConfirm/onCancel" }
+          ]
+        },
+        {
+          "component_name": "index.ts",
+          "type": "Module/Barrel Export",
+          "lines_of_code": 22,
+          "internal_structure": "Barrel export file for all dialogs and types (CreateGroupDialog, RenameGroupDialog, SaveDialog, LoadDialog, DeleteConfirmDialog, DialogStyles, SavedFunction interface, Group interface).",
+          "dependencies_out": [],
+          "dependencies_in": [
+            { "source_module": "LogicGraphPanel.tsx", "dependency_type": "Import", "criticality_level": "HIGH", "reasoning": "LogicGraphPanel imports all dialogs from this barrel export" }
+          ],
+          "key_exports": ["All dialog components", "DialogStyles", "TypeScript interfaces"]
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "LOGIC_GRAPH_PANEL_REFACTORING_PLAN.md", "description": "Complete refactoring plan, Phase 1 details (this module is result of Phase 1)." }
+      ],
+      "associated_scripts": [],
+      "architecture_notes": [
+        "Phase 1 Refactoring completed 2025-11-20",
+        "Extracted from LogicGraphPanel.tsx (formerly lines 1987-2500, ~485 lines)",
+        "All business logic remains in LogicGraphPanel (dialogs are pure UI)",
+        "Keyboard shortcuts: Enter submit, CTRL+A/Delete stopPropagation",
+        "UX improvement: RenameGroupDialog accessible via group-select OR node-select context menu",
+        "Replaces window.confirm with custom DeleteConfirmDialog (consistent UI)",
+        "Unit tests pending (35+ test cases planned)"
+      ],
+      "test_summary": {
+        "total_tests": "0/35 (planned)",
+        "passing": "0/35",
+        "manual_testing": "5/5 dialogs validated by user (CreateGroup, Rename, Save, Load, Delete)",
+        "unit_tests_pending": [
+          "CreateGroupDialog.test.tsx (8 cases)",
+          "RenameGroupDialog.test.tsx (6 cases)",
+          "SaveDialog.test.tsx (9 cases)",
+          "LoadDialog.test.tsx (8 cases)",
+          "DeleteConfirmDialog.test.tsx (4 cases)"
+        ]
+      }
+    },
+    {
+      "module_name": "Logic-Graph-Positioning",
+      "path": "src/core/services/logicgraph/LogicGraphPositioningService.ts",
+      "purpose": "Zentrale Berechnung kollisionsfreier Positionen für Gruppen (Expand, Duplikat, Auto-Layout).",
+      "responsibility_scope": [
+        "Radial & Raster Suchmuster",
+        "Ausschluss versteckter Gruppen",
+        "Delegation von GroupService (computeCollisionFreePosition)"
+      ],
+      "components": [
+        {
+          "component_name": "LogicGraphPositioningService.ts",
+          "type": "Service/Algorithm",
+          "lines_of_code": 84,
+          "internal_structure": "Singleton mit computeCollisionFreePosition + hasOverlap (ignoriert hidden + excludeGroupId).",
+          "dependencies_out": [],
+          "dependencies_in": ["LogicGraphGroupService.ts"],
+          "ui_elements": []
+        }
+      ],
+      "documentation_references": [
+        { "doc_name": "LOGIC_GRAPH_PANEL_REFACTORING_PLAN.md", "description": "Erweiterung Phase 7: Zentralisierung Positionierungslogik." }
+      ],
+      "architecture_notes": [
+        "Extrahiert aus LogicGraphGroupService.computeCollisionFreePosition (2025-11-22)",
+        "Verhindert Code-Duplikation bei weiteren Anwendungsfällen (Auto-Pack, Multi-Duplicate)",
+        "Hidden Gruppen werden bewusst ignoriert (Feature-Wunsch: frei werdender Raum)"
+      ]
+    }
+  ]
+}

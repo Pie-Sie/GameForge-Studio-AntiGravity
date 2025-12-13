@@ -1,0 +1,112 @@
+/* ButtonWidget - Generic Button with Image/CSS Styling */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--button-gap, 0.5rem);
+    padding: var(--button-padding, 0.5rem 1rem);
+    border: var(--button-border-width, 1px) solid var(--button-border-color, transparent);
+    border-radius: var(--button-border-radius, 4px);
+    background-color: var(--button-bg-color, #007acc);
+    color: var(--button-text-color, #ffffff);
+    font-size: var(--button-font-size, 14px);
+    font-weight: var(--button-font-weight, 500);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    outline: none;
+}
+
+.button:hover:not(.button--disabled) {
+    background-color: var(--button-bg-color-hover, #005a9e);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.button:active:not(.button--disabled) {
+    background-color: var(--button-bg-color-active, #004578);
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.button--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Style Variants */
+.button--primary {
+    --button-bg-color: #007acc;
+    --button-bg-color-hover: #005a9e;
+    --button-bg-color-active: #004578;
+    --button-text-color: #ffffff;
+}
+
+.button--secondary {
+    --button-bg-color: #555555;
+    --button-bg-color-hover: #666666;
+    --button-bg-color-active: #444444;
+    --button-text-color: #ffffff;
+    --button-border-color: #777777;
+}
+
+.button--success {
+    --button-bg-color: #28a745;
+    --button-bg-color-hover: #218838;
+    --button-bg-color-active: #1e7e34;
+    --button-text-color: #ffffff;
+}
+
+.button--danger {
+    --button-bg-color: #d32f2f;
+    --button-bg-color-hover: #b71c1c;
+    --button-bg-color-active: #9a0000;
+    --button-text-color: #ffffff;
+}
+
+.button--warning {
+    --button-bg-color: #ffc107;
+    --button-bg-color-hover: #e0a800;
+    --button-bg-color-active: #c69500;
+    --button-text-color: #212529;
+}
+
+/* Size Variants */
+.button--small {
+    --button-padding: 0.25rem 0.75rem;
+    --button-font-size: 12px;
+    --button-gap: 0.35rem;
+}
+
+.button--medium {
+    --button-padding: 0.5rem 1rem;
+    --button-font-size: 14px;
+    --button-gap: 0.5rem;
+}
+
+.button--large {
+    --button-padding: 0.75rem 1.5rem;
+    --button-font-size: 16px;
+    --button-gap: 0.65rem;
+}
+
+/* Image */
+.image {
+    max-width: var(--button-image-size, 1.2em);
+    max-height: var(--button-image-size, 1.2em);
+    object-fit: contain;
+}
+
+/* Label */
+.label {
+    line-height: 1;
+}
+
+/* Vertical Layout (image top/bottom) */
+.vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--button-gap, 0.35rem);
+}

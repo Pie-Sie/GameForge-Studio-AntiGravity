@@ -1,0 +1,3 @@
+"step","prompt"
+"implementierung","Dieses Task ist grÃ¶ÃŸtenteils durch die Implementierung von Task 017 (DB-Schema) und Task 018 (CRUD-API) bereits abgedeckt. Generiere eine kurze Zusammenfassung, die bestÃ¤tigt, dass der 'TasksService' beim Erstellen/Aktualisieren einer Aufgabe die 'assigneeIds' aus dem DTO entgegennimmt und die 'assignees'-Relation der 'Task'-EntitÃ¤t entsprechend setzt, bevor sie gespeichert wird."
+"test","Beschreibe einen Test via API-Client: 1. Erstelle einen Task mit einer 'POST'-Anfrage, die 'assigneeIds: [1, 2]' enthÃ¤lt. 2. Frage die Aufgabe mit 'GET /tasks/:id?relations=assignees' ab. 3. ÃœberprÃ¼fe, ob die Antwort ein 'assignees'-Array mit den Benutzerobjekten fÃ¼r die IDs 1 und 2 enthÃ¤lt."

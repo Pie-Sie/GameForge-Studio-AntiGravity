@@ -1,0 +1,1 @@
+class s{constructor(){this.maxSize=500,this.cache=new Map}get(e){return this.cache.get(e)||null}set(e,c){if(this.cache.size>=this.maxSize){const t=this.cache.keys().next().value;t&&this.cache.delete(t)}this.cache.set(e,c)}delete(e){this.cache.delete(e)}clear(){this.cache.clear()}size(){return this.cache.size}has(e){return this.cache.has(e)}}export{s as TemplateCache};

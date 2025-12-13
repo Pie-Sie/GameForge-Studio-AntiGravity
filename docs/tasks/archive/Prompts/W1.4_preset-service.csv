@@ -1,0 +1,420 @@
+Task,Step,Instruction,Context,Expected_Output,Validation_Method
+W1.4,Schritt1,"Erstelle PresetService Singleton mit hardcoded Presets","**Ziel:** Core Service für Widget-Preset-Management
+
+**Dateien erstellen:**
+1. `src/core/services/PresetService.ts` (Singleton Service)
+2. `src/core/types/Preset.types.ts` (Interface Definition)
+3. `src/core/data/default-presets.ts` (Hardcoded Presets)
+
+**PresetService API:**
+```typescript
+class PresetService {
+  private static instance: PresetService;
+  private presets: Map<string, WidgetPreset[]> = new Map();
+  
+  public static getInstance(): PresetService
+  public getPresetsForWidget(widgetId: string): WidgetPreset[]
+  public getPreset(widgetId: string, presetId: string): WidgetPreset | null
+  public applyPreset(widgetData: any, preset: WidgetPreset): any
+  private deepMerge(target: any, source: any): any
+  public loadDefaultPresets(): void
+}
+```
+
+**Preset Interface:**
+```typescript
+export interface WidgetPreset {
+  id: string;
+  name: string;
+  description: string;
+  widgetType: string; // 'progress-bar', 'stat-display', 'percentage-display'
+  thumbnail?: string;
+  properties: Record<string, any>;
+  styles: Record<string, any>;
+  tags: string[];
+  author?: string;
+  assetId?: string;
+}
+```
+
+**Initial Presets (default-presets.ts):**
+- 1 Preset für ProgressBar: ""HP Bar Classic""
+- 1 Preset für StatDisplay: ""Health Display""
+- 1 Preset für PercentageDisplay: ""Score Display""
+
+**Wichtig:**
+- Singleton Pattern (wie WidgetManifestService)
+- Constructor lädt automatisch default-presets
+- deepMerge für Styles (partial overrides erlaubt)
+- Immutable Operations (kein State-Mutation)","**Outputs:**
+1. `PresetService.getInstance()` funktioniert ✅
+2. `getPresetsForWidget('progress-bar')` gibt Array mit 1 Preset zurück ✅
+3. `applyPreset()` merged Properties + Styles korrekt ✅
+4. 3 Default-Presets geladen (je 1 pro Widget-Typ) ✅
+
+**File Structure:**
+```
+src/core/
+├── services/
+│   └── PresetService.ts (NEU)
+├── types/
+│   └── Preset.types.ts (NEU)
+└── data/
+    └── default-presets.ts (NEU)
+```
+
+**Test Output (Console):**
+```typescript
+const service = PresetService.getInstance();
+console.log(service.getPresetsForWidget('progress-bar'));
+// [{ id: 'hp-bar-classic', name: 'HP Bar (Classic)', ... }]
+```","**Unit Test (Browser Console oder SystemTestPanel):**
+
+```typescript
+// Test 1: Singleton funktioniert
+const s1 = PresetService.getInstance();
+const s2 = PresetService.getInstance();
+console.assert(s1 === s2, 'FAIL: Not a singleton');
+
+// Test 2: Get Presets für Widget-Typ
+const pbPresets = s1.getPresetsForWidget('progress-bar');
+console.assert(pbPresets.length === 1, 'FAIL: Should have 1 preset');
+console.assert(pbPresets[0].id === 'hp-bar-classic', 'FAIL: Wrong preset ID');
+
+// Test 3: Get spezifisches Preset
+const hpPreset = s1.getPreset('progress-bar', 'hp-bar-classic');
+console.assert(hpPreset !== null, 'FAIL: Preset not found');
+console.assert(hpPreset.properties.label === 'HP', 'FAIL: Wrong label');
+
+// Test 4: Apply Preset
+const widgetData = {
+  props: { currentValue: 50, maxValue: 100 },
+  styles: { colors: [{ name: 'barColor', value: '#cccccc' }] }
+};
+const applied = s1.applyPreset(widgetData, hpPreset);
+console.assert(applied.props.label === 'HP', 'FAIL: Label not applied');
+console.assert(applied.styles.colors.some(c => c.name === 'barColor' && c.value === '#ff0000'), 'FAIL: barColor not applied');
+
+// PASS-Kriterium: Alle 4 Tests ohne assert error
+console.log('✅ Schritt 1 Tests: PASS');
+```
+
+**File Check:**
+- [ ] `src/core/services/PresetService.ts` existiert
+- [ ] `src/core/types/Preset.types.ts` existiert
+- [ ] `src/core/data/default-presets.ts` existiert
+- [ ] TypeScript kompiliert ohne Fehler
+- [ ] Console Tests PASS"
+W1.4,Schritt2,"Integriere Preset Dropdown in WidgetInspector","**Ziel:** UI für Preset-Auswahl im Inspector
+
+**Datei bearbeiten:**
+- `src/core/ui/WidgetInspector.tsx`
+
+**UI-Anforderungen:**
+1. Neuer Section ""Apply Preset"" (VOR Properties Section)
+2. Dropdown mit verfügbaren Presets für aktuellen Widget-Typ
+3. onChange Handler: applyPreset() + Inspector re-render
+4. Option ""-- No Preset --"" als Default
+
+**UI-Mockup:**
+```tsx
+<div className=""inspector-section"">
+  <label className=""inspector-label"">
+    🎨 Apply Preset
+    <InfoTooltip text=""Load a pre-configured widget design"" />
+  </label>
+  <select 
+    value={selectedPresetId || ''}
+    onChange={handlePresetChange}
+    className=""inspector-dropdown""
+  >
+    <option value="""">-- No Preset --</option>
+    {availablePresets.map(preset => (
+      <option key={preset.id} value={preset.id}>
+        {preset.name}
+      </option>
+    ))}
+  </select>
+</div>
+```
+
+**Handler-Logik:**
+```typescript
+const handlePresetChange = (e: ChangeEvent<HTMLSelectElement>) => {
+  const presetId = e.target.value;
+  if (!presetId) return;
+  
+  const preset = PresetService.getInstance().getPreset(widgetData.componentType, presetId);
+  if (!preset) return;
+  
+  const updated = PresetService.getInstance().applyPreset(widgetData, preset);
+  onWidgetUpdate(updated); // Triggers re-render
+  setSelectedPresetId(presetId);
+};
+```
+
+**Edge Cases:**
+- Kein Preset verfügbar → Section nicht anzeigen
+- Widget ohne componentType → Section nicht anzeigen
+- Preset apply failed → Toast/Warning anzeigen","**Outputs:**
+1. Dropdown erscheint im Inspector oberhalb von Properties ✅
+2. Dropdown zeigt nur Presets für aktuellen Widget-Typ ✅
+3. Preset-Auswahl aktualisiert Widget Properties + Styles ✅
+4. Inspector re-rendert mit neuen Werten ✅
+5. Canvas zeigt visuell aktualisiertes Widget ✅
+
+**Visual Check:**
+```
+┌─────────────────────────────────┐
+│ Widget Inspector                │
+├─────────────────────────────────┤
+│ 🎨 Apply Preset: ℹ️             │
+│ [HP Bar (Classic) ▼]            │  ← NEU
+├─────────────────────────────────┤
+│ Properties                       │
+│ nodeMode: [manual ▼]            │
+│ label: [HP                 ]    │  ← Von Preset
+│ ...                             │
+└─────────────────────────────────┘
+```","**E2E Test (Manuell im Browser):**
+
+**Setup:**
+1. Open UI Editor (mainView = 'ui-editor')
+2. Create ProgressBar Widget (Drag & Drop from Library)
+3. Select Widget → Inspector opens
+
+**Test Steps:**
+1. ✅ Verify: ""Apply Preset"" Dropdown sichtbar
+2. ✅ Verify: Dropdown zeigt ""HP Bar (Classic)"" Option
+3. ✅ Select ""HP Bar (Classic)"" im Dropdown
+4. ✅ Verify: Inspector zeigt neuen Label-Wert ""HP""
+5. ✅ Verify: Canvas zeigt roten Balken (barColor #ff0000)
+6. ✅ Verify: showPercentage ist true
+7. ✅ Change Label manually to ""Health""
+8. ✅ Verify: Manual change überschreibt Preset-Wert
+9. ✅ Select ""-- No Preset --""
+10. ✅ Verify: Widget behält aktuelle Werte (kein Reset)
+
+**PASS-Kriterium:**
+- Alle 10 Verification Steps erfolgreich
+- Keine Console Errors
+- Widget visuell korrekt aktualisiert
+
+**Fail-Szenarien testen:**
+- Widget ohne Presets → Dropdown nicht angezeigt
+- Ungültige Preset ID → Warning in Console"
+W1.4,Schritt3,"Erstelle vollständige Default-Presets Collection","**Ziel:** 7 professionelle Presets für alle Basis-Widgets
+
+**Datei erweitern:**
+- `src/core/data/default-presets.ts`
+
+**Presets-Spezifikation:**
+
+**ProgressBar (3 Presets):**
+1. **hp-bar-classic** (Classic RPG)
+   - barColor: #ff0000, backgroundColor: #2a2a2a
+   - label: ""HP"", showPercentage: true, barHeight: ""20px""
+   - tags: ['rpg', 'health', 'classic']
+
+2. **xp-bar-modern** (Modern UI)
+   - barColor: #00ff88, backgroundColor: #1a1a1a
+   - label: ""XP"", showPercentage: true, barHeight: ""12px""
+   - tags: ['rpg', 'experience', 'modern']
+
+3. **loading-bar-minimal** (Minimal)
+   - barColor: #007acc, backgroundColor: ""transparent""
+   - label: """", showPercentage: false, barHeight: ""4px""
+   - tags: ['loading', 'minimal']
+
+**StatDisplay (2 Presets):**
+1. **health-display-rpg** (RPG Health)
+   - textColor: #ff4444, labelColor: #aaaaaa
+   - fontSize: 24, label: ""Health""
+   - tags: ['rpg', 'health']
+
+2. **attack-power-combat** (Combat)
+   - textColor: #ffaa00, labelColor: #aaaaaa
+   - fontSize: 20, label: ""Attack""
+   - tags: ['rpg', 'combat']
+
+**PercentageDisplay (2 Presets):**
+1. **score-display-arcade** (Arcade)
+   - fontSize: 32, fontWeight: ""bold"", color: #ffff00
+   - prefix: ""Score: "", suffix: """"
+   - tags: ['arcade', 'score']
+
+2. **completion-progress** (Progress)
+   - fontSize: 18, fontWeight: ""normal"", color: #00ff88
+   - prefix: """", suffix: ""% Complete""
+   - tags: ['progress', 'completion']
+
+**Wichtig:**
+- Jedes Preset hat vollständige properties + styles
+- descriptions sind Template-Admin-friendly
+- Tags für spätere Filter-Funktion
+- Konsistent mit Widget-Schemas (WidgetManifestService)","**Outputs:**
+1. 7 Presets in `default-presets.ts` ✅
+2. Alle Presets haben: id, name, description, widgetType, properties, styles, tags ✅
+3. PresetService lädt alle 7 automatisch ✅
+
+**Console Test:**
+```typescript
+const service = PresetService.getInstance();
+
+// Test: Anzahl Presets
+const pbPresets = service.getPresetsForWidget('progress-bar');
+console.assert(pbPresets.length === 3, 'FAIL: ProgressBar should have 3 presets');
+
+const sdPresets = service.getPresetsForWidget('stat-display');
+console.assert(sdPresets.length === 2, 'FAIL: StatDisplay should have 2 presets');
+
+const pdPresets = service.getPresetsForWidget('percentage-display');
+console.assert(pdPresets.length === 2, 'FAIL: PercentageDisplay should have 2 presets');
+
+// Test: Preset-Details
+const hpPreset = service.getPreset('progress-bar', 'hp-bar-classic');
+console.assert(hpPreset.properties.label === 'HP', 'FAIL: HP label wrong');
+console.assert(hpPreset.styles.colors.barColor === '#ff0000', 'FAIL: HP barColor wrong');
+
+console.log('✅ Alle 7 Presets korrekt geladen');
+```","**Validation Checklist:**
+
+**Automated Tests:**
+```typescript
+// Test 1: Preset Count
+const totalPresets = [
+  ...PresetService.getInstance().getPresetsForWidget('progress-bar'),
+  ...PresetService.getInstance().getPresetsForWidget('stat-display'),
+  ...PresetService.getInstance().getPresetsForWidget('percentage-display')
+];
+console.assert(totalPresets.length === 7, 'FAIL: Should have 7 presets total');
+
+// Test 2: Alle Presets vollständig
+totalPresets.forEach(preset => {
+  console.assert(preset.id, 'FAIL: Missing id');
+  console.assert(preset.name, 'FAIL: Missing name');
+  console.assert(preset.widgetType, 'FAIL: Missing widgetType');
+  console.assert(preset.properties, 'FAIL: Missing properties');
+  console.assert(preset.styles, 'FAIL: Missing styles');
+  console.assert(preset.tags && preset.tags.length > 0, 'FAIL: Missing tags');
+});
+
+// Test 3: Apply Presets (Sample)
+const testWidget = { componentType: 'progress-bar', props: {}, styles: {} };
+const applied = PresetService.getInstance().applyPreset(testWidget, totalPresets[0]);
+console.assert(applied.props.label, 'FAIL: Preset not applied');
+
+console.log('✅ Schritt 3 Validation: PASS');
+```
+
+**Manual Verification:**
+1. Apply each preset in UI Editor
+2. Verify visual matches description
+3. Check all properties reflected in Inspector
+4. No console errors during apply
+
+**PASS:** 7/7 Presets functional + visually correct"
+W1.4,Schritt4,"Erstelle Tests + Dokumentation","**Ziel:** Unit Tests + Template Admin Dokumentation
+
+**Dateien erstellen:**
+1. `tests/preset-service.test.ts` (Unit Tests)
+2. `docs/features/PRESET_SYSTEM.md` (Architektur-Dokumentation)
+3. `docs/TEMPLATE_ADMIN_PRESET_GUIDE.md` (User Guide)
+
+**Unit Tests (preset-service.test.ts):**
+```typescript
+describe('PresetService', () => {
+  test('Singleton pattern works', () => {
+    const s1 = PresetService.getInstance();
+    const s2 = PresetService.getInstance();
+    expect(s1).toBe(s2);
+  });
+
+  test('getPresetsForWidget returns correct presets', () => {
+    const presets = PresetService.getInstance().getPresetsForWidget('progress-bar');
+    expect(presets.length).toBe(3);
+    expect(presets[0].widgetType).toBe('progress-bar');
+  });
+
+  test('applyPreset merges properties correctly', () => {
+    const widget = { props: { currentValue: 50 }, styles: {} };
+    const preset = PresetService.getInstance().getPreset('progress-bar', 'hp-bar-classic');
+    const result = PresetService.getInstance().applyPreset(widget, preset);
+    expect(result.props.label).toBe('HP');
+  });
+
+  test('applyPreset handles invalid preset gracefully', () => {
+    const widget = { props: {}, styles: {} };
+    const result = PresetService.getInstance().applyPreset(widget, null);
+    expect(result).toEqual(widget); // No changes
+  });
+});
+```
+
+**PRESET_SYSTEM.md Struktur:**
+- Architektur-Übersicht
+- API-Referenz
+- Erweiterbarkeit (Phase 2+)
+- Code-Beispiele
+
+**TEMPLATE_ADMIN_PRESET_GUIDE.md Struktur:**
+- Was sind Presets?
+- Wie wende ich Presets an?
+- Screenshots mit Schritt-für-Schritt
+- Verfügbare Presets-Liste
+- FAQs","**Outputs:**
+1. 4 Unit Tests in `tests/preset-service.test.ts` ✅
+2. Architektur-Dokumentation in `docs/features/PRESET_SYSTEM.md` ✅
+3. User Guide in `docs/TEMPLATE_ADMIN_PRESET_GUIDE.md` ✅
+4. Alle Tests PASS ✅
+
+**Test Output:**
+```bash
+npm test -- preset-service.test.ts
+
+PASS tests/preset-service.test.ts
+  PresetService
+    ✓ Singleton pattern works (5ms)
+    ✓ getPresetsForWidget returns correct presets (3ms)
+    ✓ applyPreset merges properties correctly (4ms)
+    ✓ applyPreset handles invalid preset gracefully (2ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+```
+
+**Documentation Check:**
+- [ ] PRESET_SYSTEM.md hat mindestens 500 Wörter
+- [ ] TEMPLATE_ADMIN_PRESET_GUIDE.md hat Screenshots
+- [ ] Code-Beispiele funktionieren (copy-paste testbar)","**Automated Test Run:**
+```bash
+# Unit Tests
+npm test -- preset-service.test.ts
+# Expected: 4/4 PASS
+
+# TypeScript Check
+npx tsc --noEmit
+# Expected: 0 errors
+```
+
+**Manual Documentation Review:**
+1. ✅ Open `docs/features/PRESET_SYSTEM.md`
+   - Verify: Architektur-Diagramm vorhanden
+   - Verify: API-Beispiele funktionieren
+   
+2. ✅ Open `docs/TEMPLATE_ADMIN_PRESET_GUIDE.md`
+   - Verify: Screenshots zeigen Preset-Dropdown
+   - Verify: Schritt-für-Schritt nachvollziehbar
+   - Verify: FAQ beantwortet häufige Fragen
+
+**E2E Validation:**
+1. Apply all 7 presets in UI Editor
+2. Verify each preset looks correct visually
+3. Check Inspector shows expected values
+4. No console errors
+
+**PASS-Kriterium:**
+- 4/4 Unit Tests PASS
+- TypeScript 0 errors
+- Dokumentation vollständig & korrekt
+- 7/7 Presets visuell verifiziert"

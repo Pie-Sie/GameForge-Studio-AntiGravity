@@ -1,0 +1,1223 @@
+{
+  "$schema": "DEBUG_TRIGGER_REGISTRY",
+  "version": "2.0.0",
+  "last_updated": "2025-12-02",
+  "description": "Vollständige Liste aller Debug-Commands für GameForge Studio. Diese Commands können in der Browser-Console ausgeführt werden, um bestimmte Logiken zu triggern und zu testen.",
+  "triggers": [
+    {
+      "id": "test-collapsed-group-duplicate",
+      "name": "Test Collapsed Group Duplicate",
+      "command": "window.GameForge.testCollapsedGroupDuplicate()",
+      "description": "Testet ob Nodes beim Collapse/Expand dupliziert werden",
+      "expected_log": "[TEST] Collapsed Group Duplicate Check: PASS/FAIL",
+      "safe": true,
+      "revertible": true,
+      "category": "logic-graph-test"
+    },
+    {
+      "id": "test-expand-bounds",
+      "name": "Test Expand Bounds",
+      "command": "window.GameForge.testExpandBounds()",
+      "description": "Testet ob Group Bounds nach Expand korrekt wiederhergestellt werden",
+      "expected_log": "[TEST] Expand Bounds Check: PASS/FAIL",
+      "safe": true,
+      "revertible": true,
+      "category": "logic-graph-test"
+    },
+    {
+      "id": "inspect-groups",
+      "name": "Inspect All Groups",
+      "command": "window.GameForge.groupService.getAllGroups()",
+      "description": "Gibt alle aktuellen Groups mit ihren Properties zurück",
+      "expected_log": "[Array of Group objects with id, x, y, width, height, name, nodeIds, collapsed]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "inspect-graph-nodes",
+      "name": "Inspect Graph Nodes",
+      "command": "Array.from(window.GameForge.graph.nodes.values())",
+      "description": "Gibt alle Nodes im Graph zurück",
+      "expected_log": "[Array of NodeBase objects with id, x, y, inputs, outputs]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "inspect-graph-connections",
+      "name": "Inspect Graph Connections",
+      "command": "Array.from(window.GameForge.graph.connections.values())",
+      "description": "Gibt alle Connections im Graph zurück",
+      "expected_log": "[Array of Connection objects with fromNodeId, toNodeId, ports]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "inspect-eventbus-events",
+      "name": "Inspect EventBus Events",
+      "command": "window.__GAMEFORGE_EVENTBUS__.getEvents()",
+      "description": "Listet alle registrierten EventBus Events der History",
+      "expected_log": "[Array of {event, timestamp, payload} objects]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "eventbus-stats",
+      "name": "Get EventBus Stats",
+      "command": "window.__GAMEFORGE_EVENTBUS__.getStats()",
+      "description": "Holt EventBus Statistiken (Events, Timing)",
+      "expected_log": "{ totalEvents, eventsByType, avgDelay }",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "eventbus-enable-logging",
+      "name": "Enable EventBus Logging",
+      "command": "window.__GAMEFORGE_EVENTBUS__.enableLogging()",
+      "description": "Aktiviert EventBus Logging für alle Events",
+      "expected_log": "🔧 EventBus Logging enabled",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "eventbus-disable-logging",
+      "name": "Disable EventBus Logging",
+      "command": "window.__GAMEFORGE_EVENTBUS__.disableLogging()",
+      "description": "Deaktiviert EventBus Logging",
+      "expected_log": "🔧 EventBus Logging disabled",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "eventbus-clear-history",
+      "name": "Clear EventBus History",
+      "command": "window.__GAMEFORGE_EVENTBUS__.clearHistory()",
+      "description": "Löscht die Event-History",
+      "expected_log": "🔧 EventBus history cleared",
+      "safe": true,
+      "revertible": false,
+      "category": "debug"
+    },
+    {
+      "id": "eventbus-export-history",
+      "name": "Export EventBus History",
+      "command": "window.__GAMEFORGE_EVENTBUS__.exportHistory()",
+      "description": "Exportiert die Event-History als JSON String",
+      "expected_log": "🔧 EventBus history exported: {...}",
+      "safe": true,
+      "revertible": false,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-enable-all-debug",
+      "name": "Enable All LayersPanel Debug",
+      "command": "window.LayersPanelDebug.enableAll()",
+      "description": "Aktiviert alle Debug-Module für LayersPanel",
+      "expected_log": "[LayersPanelDebug] All modules enabled",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-disable-all-debug",
+      "name": "Disable All LayersPanel Debug",
+      "command": "window.LayersPanelDebug.disableAll()",
+      "description": "Deaktiviert alle Debug-Module für LayersPanel",
+      "expected_log": "[LayersPanelDebug] All modules disabled",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-snapshot",
+      "name": "Export LayersPanel Snapshot",
+      "command": "window.LayersPanelDebug.snapshot()",
+      "description": "Exportiert den aktuellen LayersPanel State als JSON für Bug-Reports",
+      "expected_log": "[LayersPanelDebug] State Snapshot: {timestamp, modules, registeredSnapshots, context, recentLogs}",
+      "safe": true,
+      "revertible": false,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-enable-styles",
+      "name": "Enable Styles Debug",
+      "command": "window.LayersPanelDebug.enable('STYLES')",
+      "description": "Aktiviert Debug-Logging für LayersPanel Styles",
+      "expected_log": "[LayersPanelDebug] Module enabled: STYLES",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-enable-events",
+      "name": "Enable Events Debug",
+      "command": "window.LayersPanelDebug.enable('EVENTS')",
+      "description": "Aktiviert Debug-Logging für LayersPanel Events",
+      "expected_log": "[LayersPanelDebug] Module enabled: EVENTS",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-enable-selection",
+      "name": "Enable Selection Debug",
+      "command": "window.LayersPanelDebug.enable('SELECTION')",
+      "description": "Aktiviert Debug-Logging für Selection-Operationen",
+      "expected_log": "[LayersPanelDebug] Module enabled: SELECTION",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-enable-groups",
+      "name": "Enable Groups Debug",
+      "command": "window.LayersPanelDebug.enable('GROUPS')",
+      "description": "Aktiviert Debug-Logging für Group-Operationen",
+      "expected_log": "[LayersPanelDebug] Module enabled: GROUPS",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-enable-context-menu",
+      "name": "Enable Context Menu Debug",
+      "command": "window.LayersPanelDebug.enable('CONTEXT_MENU')",
+      "description": "Aktiviert Debug-Logging für Context Menu",
+      "expected_log": "[LayersPanelDebug] Module enabled: CONTEXT_MENU",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-enable-handlers",
+      "name": "Enable Handlers Debug",
+      "command": "window.LayersPanelDebug.enable('HANDLERS')",
+      "description": "Aktiviert Debug-Logging für Handler-Funktionen",
+      "expected_log": "[LayersPanelDebug] Module enabled: HANDLERS",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-find-symptom",
+      "name": "Find Module by Symptom",
+      "command": "window.LayersPanelDebug.searchBySymptom('selection not working')",
+      "description": "Findet das Debug-Modul basierend auf Symptom-Beschreibung",
+      "expected_log": "[LayersPanelDebug] Symptom search: [{ module: 'SELECTION', files: [...], symptoms: [...] }]",
+      "safe": true,
+      "revertible": false,
+      "category": "debug"
+    },
+    {
+      "id": "layers-panel-list-modules",
+      "name": "List All Debug Modules",
+      "command": "window.LayersPanelDebug.listModules()",
+      "description": "Listet alle verfügbaren Debug-Module mit ihren Symptomen",
+      "expected_log": "[Array of DebugModuleInfo with module, files, symptoms]",
+      "safe": true,
+      "revertible": false,
+      "category": "debug"
+    },
+    {
+      "id": "debug-manager-enable-all",
+      "name": "Enable All Debug Categories",
+      "command": "window.__DEBUG__.enableAll()",
+      "description": "Aktiviert alle Debug-Kategorien (EventBus, Nodes, HMR, etc.)",
+      "expected_log": "✅ All debug logs enabled",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "debug-manager-disable-all",
+      "name": "Disable All Debug Categories",
+      "command": "window.__DEBUG__.disableAll()",
+      "description": "Deaktiviert alle Debug-Kategorien",
+      "expected_log": "❌ All debug logs disabled",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "debug-manager-get-config",
+      "name": "Get Debug Config",
+      "command": "window.__DEBUG__.getConfig()",
+      "description": "Zeigt aktuelle Debug-Konfiguration",
+      "expected_log": "{ eventBus, nodes, executionFlow, hmr, renderer, entityManager, devTools, canvasContainer }",
+      "safe": true,
+      "revertible": false,
+      "category": "debug"
+    },
+    {
+      "id": "debug-manager-help",
+      "name": "Debug Manager Help",
+      "command": "window.__DEBUG__.help()",
+      "description": "Zeigt Hilfe für Debug Manager Commands",
+      "expected_log": "🛠️ GameForge Debug Manager [Help output]",
+      "safe": true,
+      "revertible": false,
+      "category": "debug"
+    },
+    {
+      "id": "debug-manager-enable-eventbus",
+      "name": "Enable EventBus Debug",
+      "command": "window.__DEBUG__.enable('eventBus')",
+      "description": "Aktiviert nur EventBus Debug-Logging",
+      "expected_log": "✅ Debug enabled: eventBus",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "debug-manager-enable-nodes",
+      "name": "Enable Nodes Debug",
+      "command": "window.__DEBUG__.enable('nodes')",
+      "description": "Aktiviert Node Execution Monitoring",
+      "expected_log": "✅ Debug enabled: nodes",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "debug-manager-enable-execution-flow",
+      "name": "Enable Execution Flow Debug",
+      "command": "window.__DEBUG__.enable('executionFlow')",
+      "description": "Aktiviert Execution Flow Tracking",
+      "expected_log": "✅ Debug enabled: executionFlow",
+      "safe": true,
+      "revertible": true,
+      "category": "debug"
+    },
+    {
+      "id": "force-layer-refresh",
+      "name": "Force Layer Refresh",
+      "command": "window.GameForge.eventBus.publish('layer:force-refresh')",
+      "description": "Erzwingt ein komplettes Re-Render des LayersPanel",
+      "expected_log": "[EventBus] Published: layer:force-refresh",
+      "safe": true,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "clear-selection",
+      "name": "Clear All Selection",
+      "command": "window.GameForge.eventBus.publish('layer:clear-selection')",
+      "description": "Löscht die aktuelle Auswahl in Canvas und LayersPanel",
+      "expected_log": "[EventBus] Published: layer:clear-selection",
+      "safe": true,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "force-groups-updated",
+      "name": "Force Groups Updated Event",
+      "command": "window.GameForge.eventBus.publish('logicgraph:groups-updated', {})",
+      "description": "Erzwingt ein logicgraph:groups-updated Event",
+      "expected_log": "[EventBus] Published: logicgraph:groups-updated",
+      "safe": true,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "force-nodes-updated",
+      "name": "Force Nodes Updated Event",
+      "command": "window.GameForge.eventBus.publish('logicgraph:nodes-updated', { action: 'refresh' })",
+      "description": "Erzwingt ein logicgraph:nodes-updated Event",
+      "expected_log": "[EventBus] Published: logicgraph:nodes-updated",
+      "safe": true,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "get-collapsed-nodes",
+      "name": "Get Collapsed Node IDs",
+      "command": "Array.from(window.GameForge.groupService.getCollapsedNodeIds())",
+      "description": "Gibt alle Node-IDs zurück die in collapsed Groups versteckt sind",
+      "expected_log": "[Array of nodeId strings]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "check-layer-library",
+      "name": "Check Layer Library Items",
+      "command": "LayerLibraryService.getInstance().getAllItems()",
+      "description": "Gibt alle Items aus der LayerLibrary zurück",
+      "expected_log": "[Array of LayerItem objects with id, type, name, canvasStatus, metadata]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "check-layer-library-nodes",
+      "name": "Check Layer Library Nodes Only",
+      "command": "LayerLibraryService.getInstance().getAllItems().filter(i => i.type === 'node')",
+      "description": "Gibt nur Node-Items aus der LayerLibrary zurück",
+      "expected_log": "[Array of LayerItem objects where type='node']",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "check-layer-library-groups",
+      "name": "Check Layer Library Groups Only",
+      "command": "LayerLibraryService.getInstance().getAllItems().filter(i => i.type === 'group')",
+      "description": "Gibt nur Group-Items aus der LayerLibrary zurück",
+      "expected_log": "[Array of LayerItem objects where type='group']",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "log-canvas-mappings",
+      "name": "Log Canvas Mappings",
+      "command": "console.log('Layer→Canvas:', CanvasSessionService.getInstance()['layerToCanvasMap'], 'Canvas→Layer:', CanvasSessionService.getInstance()['canvasToLayerMap'])",
+      "description": "Zeigt das Mapping zwischen Layer-IDs und Canvas-IDs",
+      "expected_log": "Layer→Canvas: Map {...} Canvas→Layer: Map {...}",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "get-selection-service-state",
+      "name": "Get Selection Service State",
+      "command": "console.log('Selected Nodes:', Array.from(LogicGraphSelectionService.getInstance().getSelectedNodes()), 'Selected Groups:', Array.from(LogicGraphSelectionService.getInstance().getSelectedGroups()))",
+      "description": "Zeigt den aktuellen Selection-State",
+      "expected_log": "Selected Nodes: [...] Selected Groups: [...]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "get-service-lifecycle-state",
+      "name": "Get ServiceLifecycle State",
+      "command": "ServiceLifecycleManager.getInstance()['initializationState']",
+      "description": "Prüft den Initialization State der Services",
+      "expected_log": "'idle' | 'loading' | 'ready' | 'error'",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "widget-registry-get-all",
+      "name": "Get All Registered Widgets",
+      "command": "WidgetRegistry.getAll().map(e => ({ id: e.manifest.id, name: e.manifest.name, category: e.manifest.category }))",
+      "description": "Listet alle registrierten Widgets mit ID, Name und Kategorie",
+      "expected_log": "[Array of {id, name, category} objects]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "node-registry-get-all",
+      "name": "Get All Registered Nodes",
+      "command": "NodeRegistry.getAll().map(e => ({ type: e.manifest.type, name: e.manifest.name, category: e.manifest.category }))",
+      "description": "Listet alle registrierten Nodes mit Type, Name und Kategorie",
+      "expected_log": "[Array of {type, name, category} objects]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "stat-manager-get-definitions",
+      "name": "Get Stat Definitions",
+      "command": "StatManager.getInstance()['statDefinitions']",
+      "description": "Gibt alle registrierten Stat-Definitionen zurück",
+      "expected_log": "Map of StatDefinition objects",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "entity-manager-get-active",
+      "name": "Get Active Entities",
+      "command": "EntityManager.getInstance()['activeEntities']",
+      "description": "Gibt alle aktiven Runtime-Entities zurück",
+      "expected_log": "Set of numeric Entity IDs",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "logicgraph-debug-run-tests",
+      "name": "Run LogicGraph Automated Tests",
+      "command": "LogicGraphDebugService.getInstance().runAutomatedTests()",
+      "description": "Führt alle automatisierten LogicGraph Debug-Tests aus",
+      "expected_log": "🔍 [LogicGraphDebugService] Running automated tests... ✅ Automated tests completed",
+      "safe": true,
+      "revertible": false,
+      "category": "logic-graph-test"
+    },
+    {
+      "id": "logicgraph-debug-get-logs",
+      "name": "Get LogicGraph Debug Logs",
+      "command": "LogicGraphDebugService.getInstance().getLogs()",
+      "description": "Holt alle Debug-Logs vom LogicGraphDebugService",
+      "expected_log": "[Array of DebugLogEntry with timestamp, category, severity, message, data]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "logicgraph-debug-get-errors",
+      "name": "Get LogicGraph Errors Only",
+      "command": "LogicGraphDebugService.getInstance().getLogs({ severity: 'error' })",
+      "description": "Holt nur Fehler-Logs vom LogicGraphDebugService",
+      "expected_log": "[Array of error DebugLogEntry objects]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "logicgraph-debug-clear-logs",
+      "name": "Clear LogicGraph Debug Logs",
+      "command": "LogicGraphDebugService.getInstance().clearLogs()",
+      "description": "Löscht alle Debug-Logs",
+      "expected_log": "🧹 [LogicGraphDebugService] Logs cleared",
+      "safe": true,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "publish-custom-event",
+      "name": "Publish Custom EventBus Event",
+      "command": "window.__GAMEFORGE_EVENTBUS__.publish('custom:test-event', { test: true, timestamp: Date.now() })",
+      "description": "Publiziert ein Custom Event für Tests",
+      "expected_log": "📡 Published \"custom:test-event\"",
+      "safe": true,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "subscribe-to-event",
+      "name": "Subscribe to Event (Demo)",
+      "command": "window.__GAMEFORGE_EVENTBUS__.subscribe('custom:test-event', (data) => console.log('Received:', data))",
+      "description": "Subscribed zu einem Event für Tests",
+      "expected_log": "🔗 Subscribed to \"custom:test-event\"",
+      "safe": true,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "simulate-entity-created",
+      "name": "Simulate Entity Created Event",
+      "command": "window.GameForge.eventBus.publish('ecs:entity-created', { entityId: 'test-entity-' + Date.now() })",
+      "description": "Simuliert ein Entity Created Event",
+      "expected_log": "[EventBus] Published: ecs:entity-created",
+      "safe": true,
+      "revertible": false,
+      "category": "simulation"
+    },
+    {
+      "id": "simulate-component-updated",
+      "name": "Simulate Component Updated Event",
+      "command": "window.GameForge.eventBus.publish('ecs:component-updated', { entityId: 'test-entity', componentId: 'test-comp', prop: 'value', value: 100 })",
+      "description": "Simuliert ein Component Updated Event",
+      "expected_log": "[EventBus] Published: ecs:component-updated",
+      "safe": true,
+      "revertible": false,
+      "category": "simulation"
+    },
+    {
+      "id": "simulate-stat-calculated",
+      "name": "Simulate Stat Calculated Event",
+      "command": "window.GameForge.eventBus.publish('ecs:stat-calculated', { entityId: 'test-entity', statId: 'health', value: 150 })",
+      "description": "Simuliert ein Stat Calculated Event",
+      "expected_log": "[EventBus] Published: ecs:stat-calculated",
+      "safe": true,
+      "revertible": false,
+      "category": "simulation"
+    },
+    {
+      "id": "simulate-widget-selected",
+      "name": "Simulate Widget Selected Event",
+      "command": "window.GameForge.eventBus.publish('ui:widget-selected', { widgetId: 'test-widget-1' })",
+      "description": "Simuliert ein Widget Selected Event (UI Editor)",
+      "expected_log": "[EventBus] Published: ui:widget-selected",
+      "safe": true,
+      "revertible": false,
+      "category": "simulation"
+    },
+    {
+      "id": "simulate-project-loaded",
+      "name": "Simulate Project Loaded Event",
+      "command": "window.GameForge.eventBus.publish('project:loaded', { projectId: 'test-project' })",
+      "description": "Simuliert ein Project Loaded Event",
+      "expected_log": "[EventBus] Published: project:loaded",
+      "safe": true,
+      "revertible": false,
+      "category": "simulation"
+    },
+    {
+      "id": "simulate-canvas-viewbox-changed",
+      "name": "Simulate ViewBox Changed Event",
+      "command": "window.GameForge.eventBus.publish('canvas:viewbox-changed', { viewBox: { x: 0, y: 0, width: 1000, height: 800, scale: 1 } })",
+      "description": "Simuliert ein Zoom/Pan ViewBox Changed Event",
+      "expected_log": "[EventBus] Published: canvas:viewbox-changed",
+      "safe": true,
+      "revertible": false,
+      "category": "simulation"
+    },
+    {
+      "id": "get-group-by-id",
+      "name": "Get Group by ID",
+      "command": "window.GameForge.groupService.getGroup('GROUP_ID_HERE')",
+      "description": "Holt eine spezifische Group nach ID (ersetze GROUP_ID_HERE)",
+      "expected_log": "Group object or undefined",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "get-node-by-id",
+      "name": "Get Node by ID",
+      "command": "window.GameForge.graph.nodes.get('NODE_ID_HERE')",
+      "description": "Holt einen spezifischen Node nach ID (ersetze NODE_ID_HERE)",
+      "expected_log": "NodeBase object or undefined",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "check-infinite-loops",
+      "name": "Check for Infinite Loops",
+      "command": "LogicGraphDebugService.getInstance()['eventFrequencies']",
+      "description": "Zeigt Event-Frequenzen für Infinite Loop Detection",
+      "expected_log": "Map of EventFrequency objects with count, firstTimestamp, lastTimestamp",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "window-def-list",
+      "name": "List Window Definitions",
+      "command": "WindowDefinitionService.getInstance().list('PROJECT_ID_HERE')",
+      "description": "Listet alle Window Definitions für ein Projekt",
+      "expected_log": "Promise<WindowDesignSummary[]>",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "localstorage-cleanup",
+      "name": "Cleanup LocalStorage Debug",
+      "command": "LocalStorageCleanupService.getInstance().cleanup()",
+      "description": "Bereinigt obsolete LocalStorage Einträge",
+      "expected_log": "[LocalStorageCleanupService] Cleanup complete",
+      "safe": false,
+      "revertible": false,
+      "category": "action"
+    },
+    {
+      "id": "demo-eventbus-pattern",
+      "name": "Demo EventBus Pattern",
+      "command": "demoEventBusPattern()",
+      "description": "Führt eine Demo des EventBus Counter-Patterns aus",
+      "expected_log": "🎯 EventBus Pattern Demo [mit Counter-Beispiel]",
+      "safe": true,
+      "revertible": false,
+      "category": "demo"
+    }
+  ],
+  "categories": {
+    "logic-graph-test": "Automatisierte Tests für Logic Graph (Collapse, Expand, Duplicates)",
+    "inspection": "State-Inspection ohne Seiteneffekte (Nodes, Groups, Mappings, Stats)",
+    "debug": "Debug-Modul Management (Enable/Disable Logging, Config)",
+    "action": "Aktionen die State ändern (Events publishen, Clear, Refresh)",
+    "simulation": "Simulierte Events für Test-Szenarien (Entity, Component, UI Events)",
+    "demo": "Demo-Funktionen zum Lernen der Patterns"
+  },
+  "usage": {
+    "browser_console": "Alle Commands können in der Browser DevTools Console (F12) ausgeführt werden",
+    "automated_testing": "Commands mit safe=true können in automatisierten Tests verwendet werden",
+    "revertible": "Commands mit revertible=true können rückgängig gemacht werden (z.B. enable/disable)",
+    "required_globals": [
+      "window.GameForge (Graph, GroupService, EventBus)",
+      "window.__GAMEFORGE_EVENTBUS__ (DevTools Interface)",
+      "window.__DEBUG__ (DebugManager)",
+      "window.LayersPanelDebug (LayersPanel Debug Registry)"
+    ]
+  },
+  "eventbus_events_catalog": {
+    "logic-graph": [
+      "layer:item-added",
+      "layer:item-removed",
+      "layer:item-updated",
+      "layer:force-refresh",
+      "layer:node-selected",
+      "layer:group-selected",
+      "layer:clear-selection",
+      "layer:group-items",
+      "layer:group-groups",
+      "layer:delete-group",
+      "layer:rename-group",
+      "canvas:item-loaded",
+      "canvas:selection-changed",
+      "canvas:viewbox-changed",
+      "canvas:nodes-moved",
+      "canvas:drag-ended",
+      "canvas:group-selected",
+      "logicgraph:group-created",
+      "logicgraph:group:created",
+      "logicgraph:group:deleted",
+      "logicgraph:group:collapsed",
+      "logicgraph:group:expanded",
+      "logicgraph:groups-updated",
+      "logicgraph:nodes-updated",
+      "logicgraph:connection:created",
+      "logicgraph:connection:removed"
+    ],
+    "ui-editor": [
+      "ui:widget-added",
+      "ui:widget-selected",
+      "ui:widget-style-changed",
+      "window:created",
+      "window:updated",
+      "window:deleted"
+    ],
+    "ecs": [
+      "ecs:entity-created",
+      "ecs:entity-destroyed",
+      "ecs:component-added",
+      "ecs:component-removed",
+      "ecs:component-updated",
+      "ecs:stats-updated",
+      "ecs:stat-calculated",
+      "ecs:template-instantiated",
+      "entity:created",
+      "entity:destroyed"
+    ],
+    "project-auth": [
+      "project:loaded",
+      "project:saved",
+      "project:closed",
+      "auth:login-success",
+      "auth:logout",
+      "auth:session-expired",
+      "asset:registered",
+      "asset:deleted"
+    ],
+    "graph-execution": [
+      "graph:execution-started",
+      "graph:execution-completed",
+      "graph:node-executed",
+      "graph:execution-error"
+    ],
+    "node-value": [
+      "node:value:{nodeId}",
+      "node:increment:{nodeId}",
+      "node:decrement:{nodeId}",
+      "node:reset:{nodeId}"
+    ]
+  },
+  "debug_modules": {
+    "LayersPanelDebug": {
+      "modules": ["STYLES", "CONTEXT_MENU", "BADGES", "SECTIONS", "EVENTS", "SELECTION", "HANDLERS", "CONTEXT", "GROUPS"],
+      "files": [
+        "LayersPanelStyles.ts",
+        "LayerContextMenu.tsx",
+        "LayerStatusBadge.tsx",
+        "GroupStatusBadge.tsx",
+        "UnloadedGroupsSection.tsx",
+        "UngroupedNodesSection.tsx",
+        "SectionErrorBoundary.tsx",
+        "useLayersPanelEvents.ts",
+        "useLayersPanelSelection.ts",
+        "useLayersPanelHandlers.ts",
+        "LayersPanelContext.tsx",
+        "LayerGroupSection.tsx"
+      ]
+    },
+    "DebugManager": {
+      "categories": ["eventBus", "nodes", "executionFlow", "hmr", "renderer", "entityManager", "devTools", "canvasContainer"],
+      "storage_key": "gameforge_debug_config"
+    },
+    "DataflowDebugging": {
+      "description": "Zentrales Dataflow Debugging System im Admin-Bereich",
+      "location": "Admin → System Tests → Dataflow Debug",
+      "registry": "src/core/ui/admin/dataflow-debugging/DataflowServiceRegistry.ts",
+      "storage_key": "gameforge_debug_flags",
+      "categories": ["ecs", "graph", "services", "ui", "debug", "library", "utils", "server", "data", "rendering"],
+      "commands": {
+        "enable_all": "window.DataflowRegistry.enableAll()",
+        "disable_all": "window.DataflowRegistry.disableAll()",
+        "toggle_service": "window.DataflowRegistry.toggleService('service-id')",
+        "get_state": "window.DataflowRegistry.getState()",
+        "get_statistics": "window.DataflowRegistry.getStatistics()",
+        "get_steps": "window.DataflowRegistry.getSteps('service-id')",
+        "trigger_step": "window.DataflowRegistry.triggerStep('service-id','step-id')",
+        "trigger_all_steps": "window.DataflowRegistry.triggerAllSteps('service-id')"
+      },
+      "flags": [
+        "__DEBUG_ENTITY_MANAGER__",
+        "__DEBUG_COMPONENT_MANAGER__",
+        "__DEBUG_STAT_MANAGER__",
+        "__DEBUG_RELATION_MANAGER__",
+        "__DEBUG_TEMPLATE_MANAGER__",
+        "__DEBUG_EVENT_BUS__",
+        "__DEBUG_WORLD__",
+        "__DEBUG_SYSTEM_MANAGER__",
+        "__DEBUG_GAME_LOOP__",
+        "__DEBUG_LG_GROUP_SERVICE__",
+        "__DEBUG_LG_DRAG_SERVICE__",
+        "__DEBUG_LG_LIFECYCLE__",
+        "__DEBUG_CANVAS_SESSION__",
+        "__DEBUG_LG_PERSISTENCE__",
+        "__DEBUG_LAYER_LIBRARY__",
+        "__DEBUG_ASSET_REGISTRY__",
+        "__DEBUG_DATA_SERVICE__",
+        "__DEBUG_RENDERER__",
+        "__DEBUG_GRAPH__",
+        "__DEBUG_GRAPH_INTERPRETER__",
+        "__DEBUG_EXECUTION_CONTEXT__",
+        "__DEBUG_GRAPH_VALIDATOR__",
+        "__DEBUG_CONNECTION__",
+        "__DEBUG_NODE_BASE__",
+        "__DEBUG_NODES__",
+        "__DEBUG_NODE_FACTORY__",
+        "__DEBUG_NODE_REGISTRY__",
+        "__DEBUG_WIDGET_REGISTRY__",
+        "__DEBUG_WINDOW_DEFINITION__",
+        "__DEBUG_HOOK_TASK_LIST_STYLES__",
+        "__DEBUG_HOOK_DYNAMIC_SPACER__",
+        "__DEBUG_HOOK_LAYERS_PANEL_EVENTS__",
+        "__DEBUG_HOOK_LAYERS_PANEL_HANDLERS__",
+        "__DEBUG_HOOK_LAYERS_PANEL_SELECTION__",
+        "__DEBUG_HOOK_LOGIC_GRAPH_STATE__",
+        "__DEBUG_HOOK_LOGIC_GRAPH_HANDLERS__",
+        "__DEBUG_HOOK_LOGIC_GRAPH_EVENTS__",
+        "__DEBUG_MOVEMENT_SYSTEM__",
+        "__DEBUG_PHYSICS_SYSTEM__",
+        "__DEBUG_PLAYER_INPUT_SYSTEM__",
+        "__DEBUG_HEALTH_SYSTEM__",
+        "__DEBUG_AI_PATROL_SYSTEM__",
+        "__DEBUG_LOGIC_SYSTEM__",
+        "__DEBUG_SCORING_SYSTEM__",
+        "__DEBUG_COMPONENT_BASE__",
+        "__DEBUG_SYSTEM_BASE__",
+        "__DEBUG_COMPONENT_VALIDATOR__",
+        "__DEBUG_POSITION_COMPONENT__",
+        "__DEBUG_VELOCITY_COMPONENT__",
+        "__DEBUG_SPRITE_COMPONENT__",
+        "__DEBUG_HEALTH_COMPONENT__",
+        "__DEBUG_PLAYER_INPUT_COMPONENT__",
+        "__DEBUG_PHYSICS_BODY_COMPONENT__",
+        "__DEBUG_COLLIDER_COMPONENT__",
+        "__DEBUG_SCORE_COMPONENT__",
+        "__DEBUG_AI_PATROL_COMPONENT__"
+      ],
+      "ecs_core_services": {
+        "ecs-world": {
+          "file": "src/core/ecs/World.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-world')",
+          "expected_log": "[World] 🎯 TRIGGERED",
+          "description": "ECS World facade - selected entity & component tracking"
+        },
+        "ecs-entity-manager": {
+          "file": "src/core/ecs/EntityManager.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-entity-manager')",
+          "expected_log": "[EntityManager] 🎯 TRIGGERED",
+          "description": "Entity CRUD & lifecycle - cache stats, active entities"
+        },
+        "ecs-component-manager": {
+          "file": "src/core/ecs/ComponentManager.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-component-manager')",
+          "expected_log": "[ComponentManager] 🎯 TRIGGERED",
+          "description": "Component storage & queries - componentStore keys"
+        },
+        "ecs-event-bus": {
+          "file": "src/core/ecs/EventBus.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-event-bus')",
+          "expected_log": "[EventBus] 🎯 TRIGGERED",
+          "description": "Global pub/sub - total events, listeners by event"
+        },
+        "ecs-system-manager": {
+          "file": "src/core/ecs/SystemManager.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-system-manager')",
+          "expected_log": "[SystemManager] 🎯 TRIGGERED",
+          "description": "System registration & update loop - active systems, error counts"
+        },
+        "ecs-template-manager": {
+          "file": "src/core/ecs/TemplateManager.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-template-manager')",
+          "expected_log": "[TemplateManager] 🎯 TRIGGERED",
+          "description": "Template CRUD & inheritance - cache stats, template count"
+        },
+        "ecs-relation-manager": {
+          "file": "src/core/ecs/RelationManager.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-relation-manager')",
+          "expected_log": "[RelationManager] 🎯 TRIGGERED",
+          "description": "Entity relations - parent-child, references, cascade delete"
+        },
+        "ecs-stat-manager": {
+          "file": "src/core/ecs/StatManager.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-stat-manager')",
+          "expected_log": "[StatManager] 🎯 TRIGGERED",
+          "description": "Stat management - definitions, modifiers, derived stats"
+        },
+        "ecs-game-loop": {
+          "file": "src/core/ecs/GameLoop.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-game-loop')",
+          "expected_log": "[GameLoop] 🎯 TRIGGERED",
+          "description": "Main game loop - isRunning state, deltaTime, animationFrameId"
+        }
+      },
+      "graph_engine_services": {
+        "graph": {
+          "file": "src/core/graph/Graph.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('graph')",
+          "expected_log": "[Graph] 🎯 TRIGGERED",
+          "description": "Graph container - nodes & connections management, LayerLibrary integration"
+        },
+        "graph-interpreter": {
+          "file": "src/core/graph/GraphInterpreter.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('graph-interpreter')",
+          "expected_log": "[GraphInterpreter] 🎯 TRIGGERED",
+          "description": "Graph execution engine - event handling, traversal, context creation"
+        },
+        "execution-context": {
+          "file": "src/core/graph/ExecutionContext.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('execution-context')",
+          "expected_log": "[ExecutionContext] 🎯 TRIGGERED",
+          "description": "Execution context - entity scope, data storage during graph execution"
+        },
+        "graph-validator": {
+          "file": "src/core/graph/GraphValidator.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('graph-validator')",
+          "expected_log": "[GraphValidator] 🎯 TRIGGERED",
+          "description": "Graph validation - connection type checking, port validation"
+        },
+        "connection": {
+          "file": "src/core/graph/Connection.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('connection')",
+          "expected_log": "[Connection] 🎯 TRIGGERED",
+          "description": "Connection tracking - all connections between nodes, from/to ports"
+        },
+        "node-base": {
+          "file": "src/core/graph/NodeBase.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('node-base')",
+          "expected_log": "[NodeBase] 🎯 TRIGGERED",
+          "description": "Node base class - all node instances, execute() flow, port management"
+        },
+        "node-factory": {
+          "file": "src/core/graph/nodeFactory.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('node-factory')",
+          "expected_log": "[nodeFactory] 🎯 TRIGGERED",
+          "description": "Node creation factory - registered node types, createNode() flow"
+        }
+      },
+      "core_services": {
+        "node-registry": {
+          "file": "src/core/services/NodeRegistry.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('node-registry')",
+          "expected_log": "[NodeRegistry] 🎯 TRIGGERED",
+          "description": "Node registry - all registered node manifests, node types, categories"
+        },
+        "widget-registry": {
+          "file": "src/core/services/WidgetRegistry.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('widget-registry')",
+          "expected_log": "[WidgetRegistry] 🎯 TRIGGERED",
+          "description": "Widget registry - all registered widget manifests, widget IDs, categories"
+        },
+        "window-definition": {
+          "file": "src/core/services/WindowDefinitionService.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('window-definition')",
+          "expected_log": "[WindowDefinitionService] 🎯 TRIGGERED",
+          "description": "Window definition service - localStorage-based window designs per project"
+        }
+      },
+      "library_services": {
+        "movement-system": {
+          "file": "src/core/library/MovementSystem.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('movement-system')",
+          "expected_log": "[MovementSystem] 🎯 TRIGGERED",
+          "description": "Updates Position from Velocity"
+        },
+        "physics-system": {
+          "file": "src/core/library/PhysicsSystem.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('physics-system')",
+          "expected_log": "[PhysicsSystem] 🎯 TRIGGERED",
+          "description": "Applies basic physics integration"
+        },
+        "player-input-system": {
+          "file": "src/core/library/PlayerInputSystem.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('player-input-system')",
+          "expected_log": "[PlayerInputSystem] 🎯 TRIGGERED",
+          "description": "Maps input to movement/actions"
+        },
+        "health-system": {
+          "file": "src/core/library/HealthSystem.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('health-system')",
+          "expected_log": "[HealthSystem] 🎯 TRIGGERED",
+          "description": "Manages health updates and clamping"
+        },
+        "ai-patrol-system": {
+          "file": "src/core/library/AIPatrolSystem.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ai-patrol-system')",
+          "expected_log": "[AIPatrolSystem] 🎯 TRIGGERED",
+          "description": "Simple AI patrol behavior"
+        },
+        "logic-system": {
+          "file": "src/core/library/LogicSystem.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('logic-system')",
+          "expected_log": "[LogicSystem] 🎯 TRIGGERED",
+          "description": "Game logic orchestration system"
+        },
+        "scoring-system": {
+          "file": "src/core/library/ScoringSystem.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('scoring-system')",
+          "expected_log": "[ScoringSystem] 🎯 TRIGGERED",
+          "description": "Score accumulation system"
+        },
+        "component-base": {
+          "file": "src/core/library/ComponentBase.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('component-base')",
+          "expected_log": "[ComponentBase] 🎯 TRIGGERED",
+          "description": "Base for ECS Components"
+        },
+        "system-base": {
+          "file": "src/core/library/SystemBase.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('system-base')",
+          "expected_log": "[SystemBase] 🎯 TRIGGERED",
+          "description": "Base for ECS Systems"
+        },
+        "component-validator": {
+          "file": "src/core/library/ComponentValidator.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('component-validator')",
+          "expected_log": "[ComponentValidator] 🎯 TRIGGERED",
+          "description": "Component schema validation"
+        },
+        "position-component": {
+          "file": "src/core/library/PositionComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('position-component')",
+          "expected_log": "[PositionComponent] 🎯 TRIGGERED",
+          "description": "Position data component"
+        },
+        "velocity-component": {
+          "file": "src/core/library/VelocityComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('velocity-component')",
+          "expected_log": "[VelocityComponent] 🎯 TRIGGERED",
+          "description": "Velocity data component"
+        },
+        "sprite-component": {
+          "file": "src/core/library/SpriteComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('sprite-component')",
+          "expected_log": "[SpriteComponent] 🎯 TRIGGERED",
+          "description": "Sprite rendering data"
+        },
+        "health-component": {
+          "file": "src/core/library/HealthComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('health-component')",
+          "expected_log": "[HealthComponent] 🎯 TRIGGERED",
+          "description": "Health values"
+        },
+        "player-input-component": {
+          "file": "src/core/library/PlayerInputComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('player-input-component')",
+          "expected_log": "[PlayerInputComponent] 🎯 TRIGGERED",
+          "description": "Player input mappings"
+        },
+        "physics-body-component": {
+          "file": "src/core/library/PhysicsBodyComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('physics-body-component')",
+          "expected_log": "[PhysicsBodyComponent] 🎯 TRIGGERED",
+          "description": "Physics body data"
+        },
+        "collider-component": {
+          "file": "src/core/library/ColliderComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('collider-component')",
+          "expected_log": "[ColliderComponent] 🎯 TRIGGERED",
+          "description": "Collision shape data"
+        },
+        "score-component": {
+          "file": "src/core/library/ScoreComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('score-component')",
+          "expected_log": "[ScoreComponent] 🎯 TRIGGERED",
+          "description": "Score value data"
+        },
+        "ai-patrol-component": {
+          "file": "src/core/library/AIPatrolComponent.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('ai-patrol-component')",
+          "expected_log": "[AIPatrolComponent] 🎯 TRIGGERED",
+          "description": "Patrol points and speed"
+        }
+      },
+      "react_hooks": {
+        "hook-task-list-styles": {
+          "file": "src/core/ui/hooks/useTaskListStyles.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-task-list-styles')",
+          "expected_log": "[useTaskListStyles] 🎯 TRIGGERED",
+          "description": "React Hook - TaskList CSS property mapping"
+        },
+        "hook-dynamic-spacer": {
+          "file": "src/core/ui/hooks/useDynamicSpacer.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-dynamic-spacer')",
+          "expected_log": "[useDynamicSpacer] 🎯 TRIGGERED",
+          "description": "React Hook - Dynamic spacer height calculation for scrolling"
+        },
+        "hook-layers-panel-events": {
+          "file": "src/core/ui/layers-panel/hooks/useLayersPanelEvents.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-layers-panel-events')",
+          "expected_log": "[useLayersPanelEvents] 🎯 TRIGGERED",
+          "description": "React Hook - LayersPanel event subscriptions"
+        },
+        "hook-layers-panel-handlers": {
+          "file": "src/core/ui/layers-panel/hooks/useLayersPanelHandlers.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-layers-panel-handlers')",
+          "expected_log": "[useLayersPanelHandlers] 🎯 TRIGGERED",
+          "description": "React Hook - LayersPanel action handlers"
+        },
+        "hook-layers-panel-selection": {
+          "file": "src/core/ui/layers-panel/hooks/useLayersPanelSelection.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-layers-panel-selection')",
+          "expected_log": "[useLayersPanelSelection] 🎯 TRIGGERED",
+          "description": "React Hook - LayersPanel selection logic"
+        },
+        "hook-logic-graph-state": {
+          "file": "src/core/ui/logic-graph/hooks/useLogicGraphState.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-logic-graph-state')",
+          "expected_log": "[useLogicGraphState] 🎯 TRIGGERED",
+          "description": "React Hook - LogicGraphPanel state management"
+        },
+        "hook-logic-graph-handlers": {
+          "file": "src/core/ui/logic-graph/hooks/useLogicGraphHandlers.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-logic-graph-handlers')",
+          "expected_log": "[useLogicGraphHandlers] 🎯 TRIGGERED",
+          "description": "React Hook - LogicGraphPanel event handlers"
+        },
+        "hook-logic-graph-events": {
+          "file": "src/core/ui/logic-graph/hooks/useLogicGraphEvents.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-logic-graph-events')",
+          "expected_log": "[useLogicGraphEvents] 🎯 TRIGGERED",
+          "description": "React Hook - LogicGraphPanel canvas events"
+        }
+      },
+      "utility_services": {
+        "style-manager": {
+          "file": "src/core/utils/styleManager.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('style-manager')",
+          "expected_log": "[styleManager] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "Utility functions for container styling - applyContainerStyle, applyAllContainerStyles"
+        },
+        "google-fonts": {
+          "file": "src/core/utils/googleFonts.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('google-fonts')",
+          "expected_log": "[googleFonts] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "Google Fonts registry - 15 popular fonts, loadGoogleFont utility"
+        },
+        "runtime-context": {
+          "file": "src/core/runtime/RuntimeContext.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('runtime-context')",
+          "expected_log": "[RuntimeContext] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "Singleton context - provides World instance access without circular deps"
+        },
+        "derived-stat-calculator": {
+          "file": "src/core/stats/DerivedStatCalculator.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('derived-stat-calculator')",
+          "expected_log": "[DerivedStatCalculator] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "Stat formula calculation - dependency graphs, circular detection, topological sort"
+        },
+        "renderer-fix": {
+          "file": "src/core/rendering/Renderer_fix.ts",
+          "trigger_command": "window.DataflowRegistry.triggerService('renderer-fix')",
+          "expected_log": "[Renderer_fix] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "Alternative Renderer implementation - PixiJS app, grid, device frame"
+        }
+      }
+      ,
+      "server_services": {
+        "user-service": {
+          "file": "src/server/userService.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[UserService] 🎯 SERVER-TRIGGERED",
+          "description": "User management (Node.js/Appwrite) — server-only"
+        },
+        "project-service": {
+          "file": "src/server/projectService.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[ProjectService] 🎯 SERVER-TRIGGERED",
+          "description": "Project CRUD + metadata — server-only"
+        },
+        "server-api": {
+          "file": "src/server/api.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[ServerAPI] 🎯 SERVER-TRIGGERED",
+          "description": "HTTP API endpoints — server-only"
+        },
+        "server-types": {
+          "file": "src/server/types.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[ServerTypes] 🎯 SERVER-TRIGGERED",
+          "description": "Shared server-side types — server-only"
+        },
+        "users-service": {
+          "file": "src/server/services/UsersService.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[UsersService] 🎯 SERVER-TRIGGERED",
+          "description": "Users service (Appwrite SDK) — server-only"
+        },
+        "tasks-service": {
+          "file": "src/server/services/TasksService.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[TasksService] 🎯 SERVER-TRIGGERED",
+          "description": "Tasks service — server-only"
+        },
+        "roles-service": {
+          "file": "src/server/services/RolesService.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[RolesService] 🎯 SERVER-TRIGGERED",
+          "description": "Roles service — server-only"
+        },
+        "modules-service": {
+          "file": "src/server/services/ModulesService.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[ModulesService] 🎯 SERVER-TRIGGERED",
+          "description": "Modules service — server-only"
+        },
+        "auth-service-server": {
+          "file": "src/server/services/AuthService.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[AuthService(Server)] 🎯 SERVER-TRIGGERED",
+          "description": "Auth service (server) — server-only"
+        },
+        "db-service": {
+          "file": "src/server/services/db.ts",
+          "trigger_command": "N/A (server-only)",
+          "expected_log": "[DB] 🎯 SERVER-TRIGGERED",
+          "description": "Database connector/service — server-only"
+        },
+        "appwrite-user-service": {
+          "file": "src/core/auth/appwriteUserService.ts",
+          "trigger_command": "N/A (server-only in browser context)",
+          "expected_log": "[AppwriteUserService] 🎯 SERVER-TRIGGERED",
+          "description": "Appwrite user client — server/auth integration"
+        },
+        "auth-service-client": {
+          "file": "src/core/auth/AuthService.ts",
+          "trigger_command": "N/A (server-only in browser context)",
+          "expected_log": "[AuthService(Client)] 🎯 SERVER-TRIGGERED",
+          "description": "Client auth facade — communicates with server"
+        }
+      }
+    }
+  },
+  "statistics": {
+    "totalTriggers": 107,
+    "byCategory": {
+      "logic-graph-test": 3,
+      "inspection": 23,
+      "debug": 25,
+      "action": 8,
+      "simulation": 7,
+      "demo": 1
+    },
+    "safeCommands": 80,
+    "revertibleCommands": 22
+  }
+}

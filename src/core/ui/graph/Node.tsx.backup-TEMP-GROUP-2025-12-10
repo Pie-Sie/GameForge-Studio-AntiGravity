@@ -1,0 +1,451 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { NodeBase } from '../../graph/NodeBase';
+import { INodeInput, INodeOutput } from '../../graph/types';
+
+interface NodeProps {
+    node: NodeBase;
+    graph?: any; // Optional graph reference for disconnect feature
+    selected?: boolean;
+    onSelect?: (nodeId: string, e?: React.MouseEvent) => void;
+    onDelete?: (nodeId: string) => void;
+}
+
+const PORT_RADIUS = 8;
+const PORT_MARGIN_Y = 20;
+const HEADER_HEIGHT = 30;
+
+const Node: React.FC<NodeProps> = ({ node, graph, selected = false, onSelect, onDelete }) => {
+    // FIX: Explicitly cast array from map iterator to resolve potential 'unknown[]' type inference issue.
+    const inputsArray: INodeInput[] = Array.from(node.inputs.values());
+    const outputsArray: INodeOutput[] = Array.from(node.outputs.values());
+    
+    const [contextMenuVisible, setContextMenuVisible] = useState(false);
+    const [contextMenuPos, setContextMenuPos] = useState({ x: 0, y: 0 });
+    const [showCopiedToast, setShowCopiedToast] = useState(false);
+    
+    // Node dragging state
+    const [isDragging, setIsDragging] = useState(false);
+    const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+    
+    // BUG FIX (Bug #2): Refs for port circles (native event listeners required on SVG)
+    const inputPortRefs = useRef<(SVGCircleElement | null)[]>([]);
+    const outputPortRefs = useRef<(SVGCircleElement | null)[]>([]);
+
+    const nodeHeight = HEADER_HEIGHT + Math.max(inputsArray.length, outputsArray.length) * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+    const nodeWidth = 200;
+
+    const handleContextMenu = (e: React.MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        // Forward to canvas context menu so RMB works uniformly on nodes and empty canvas
+        const svg = (e.target as SVGElement).ownerSVGElement;
+        if (svg) {
+            const p = svg.createSVGPoint();
+            p.x = e.clientX; p.y = e.clientY;
+            const tp = p.matrixTransform(svg.getScreenCTM()?.inverse());
+            window.dispatchEvent(new CustomEvent('logicgraph:open-canvas-menu', { detail: { x: tp.x, y: tp.y }}));
+            return;
+        }
+        // Fallback: open node-specific menu if SVG not available
+        setContextMenuPos({ x: e.clientX, y: e.clientY });
+        setContextMenuVisible(true);
+    };
+
+    const handleCopyId = () => {
+        navigator.clipboard.writeText(node.id);
+        setContextMenuVisible(false);
+        setShowCopiedToast(true);
+        setTimeout(() => setShowCopiedToast(false), 2000);
+    };
+
+    const handleCloseContextMenu = () => {
+        setContextMenuVisible(false);
+    };
+    
+    // Close context menu when clicking outside
+    React.useEffect(() => {
+        if (contextMenuVisible) {
+            document.addEventListener('click', handleCloseContextMenu);
+            return () => document.removeEventListener('click', handleCloseContextMenu);
+        }
+    }, [contextMenuVisible]);
+
+    /**
+     * Start dragging node
+     * 
+     * **BUGFIX (2025-11-22):** Check if node is in locked group BEFORE allowing drag
+     */
+    const handleNodeMouseDown = (e: React.MouseEvent) => {
+        // Only drag on header, not on ports
+        if ((e.target as SVGElement).tagName === 'circle') return;
+        
+        e.stopPropagation();
+        
+        // Always trigger selection logic (LogicGraphPanel handles multi-select properly)
+        if (onSelect) {
+            onSelect(node.id, e);
+        }
+        
+        // BUGFIX (2025-11-22): Check if node is in a locked group
+        const groupService = (window as any).GameForge?.groupService;
+        if (groupService) {
+            const allGroups = groupService.getAllGroups();
+            const lockedGroup = allGroups.find((g: any) => 
+                g.locked && g.nodeIds && g.nodeIds.includes(node.id)
+            );
+            if (lockedGroup) {
+                console.log(`[Node] Drag prevented: Node ${node.id} is in locked group ${lockedGroup.id}`);
+                return; // Abort drag start if node is in locked group
+            }
+        }
+        
+        setIsDragging(true);
+        
+        // Calculate offset from node position to mouse position
+        const svg = (e.target as SVGElement).ownerSVGElement;
+        if (!svg) return;
+        
+        const svgPoint = svg.createSVGPoint();
+        svgPoint.x = e.clientX;
+        svgPoint.y = e.clientY;
+        const transformedPoint = svgPoint.matrixTransform(svg.getScreenCTM()?.inverse());
+        
+        const offset = {
+            x: transformedPoint.x - node.x,
+            y: transformedPoint.y - node.y
+        };
+        setDragOffset(offset);
+
+        // BUG FIX (2025-11-26): Register mouse event listeners IMMEDIATELY during mousedown
+        // Previous implementation used useEffect with [isDragging] dependency, causing first mousemove event to be lost
+        let lastX = node.x;
+        let lastY = node.y;
+
+        const handleMouseMove = (moveEvent: MouseEvent) => {
+            moveEvent.preventDefault();
+            
+            const svgElement = document.querySelector('svg');
+            if (!svgElement) return;
+
+            const point = svgElement.createSVGPoint();
+            point.x = moveEvent.clientX;
+            point.y = moveEvent.clientY;
+            const transformed = point.matrixTransform(svgElement.getScreenCTM()?.inverse());
+
+            const newX = transformed.x - offset.x;
+            const newY = transformed.y - offset.y;
+            
+            const deltaX = newX - lastX;
+            const deltaY = newY - lastY;
+
+            node.x = newX;
+            node.y = newY;
+            
+            lastX = newX;
+            lastY = newY;
+
+            console.log('[Node.tsx] Dispatching logicgraph:nodedragged event:', { nodeId: node.id, deltaX, deltaY });
+            window.dispatchEvent(new CustomEvent('logicgraph:nodedragged', { 
+                detail: { nodeId: node.id, deltaX, deltaY },
+                bubbles: true,
+                cancelable: true
+            }));
+            console.log('[Node.tsx] Event dispatched');
+        };
+
+        const handleMouseUp = () => {
+            setIsDragging(false);
+            window.dispatchEvent(new CustomEvent('logicgraph:nodedragend', { 
+                detail: { nodeId: node.id } 
+            }));
+
+            document.removeEventListener('mousemove', handleMouseMove);
+            document.removeEventListener('mouseup', handleMouseUp);
+        };
+
+        document.addEventListener('mousemove', handleMouseMove);
+        document.addEventListener('mouseup', handleMouseUp);
+    };
+
+    /**
+     * BUG FIX (Bug #2): Native event listeners for port circles
+     * React synthetic events (onMouseDown) DON'T WORK on SVG elements!
+     * Same issue as Bug #1 (Node Drag & Drop from NodeLibrary)
+     */
+    useEffect(() => {
+        const cleanupFunctions: (() => void)[] = [];
+        
+        // Input ports
+        inputsArray.forEach((input, index) => {
+            const circle = inputPortRefs.current[index];
+            if (!circle) return;
+            
+            const portY = HEADER_HEIGHT + PORT_MARGIN_Y + index * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+            
+            const handleMouseDown = (e: MouseEvent) => {
+                e.stopPropagation();
+                e.preventDefault();
+                
+                // Check if this input port already has a connection
+                let existingConnection: any = null;
+                if (graph) {
+                    for (const [connId, conn] of graph.connections) {
+                        if (conn.toNodeId === node.id && conn.toPortId === input.id) {
+                            existingConnection = conn;
+                            break;
+                        }
+                    }
+                }
+                
+                // Dispatch custom event for connection drag
+                const event = new CustomEvent('logicgraph:startconnectiondrag', {
+                    detail: {
+                        nodeId: node.id,
+                        portName: input.id,
+                        portType: input.dataType,
+                        isOutput: false,
+                        x: node.x + 0,
+                        y: node.y + portY,
+                        existingConnectionId: existingConnection ? existingConnection.id : null,
+                    }
+                });
+                window.dispatchEvent(event);
+            };
+            
+            circle.addEventListener('mousedown', handleMouseDown);
+            cleanupFunctions.push(() => circle.removeEventListener('mousedown', handleMouseDown));
+        });
+        
+        // Output ports
+        outputsArray.forEach((output, index) => {
+            const circle = outputPortRefs.current[index];
+            if (!circle) return;
+            
+            const portY = HEADER_HEIGHT + PORT_MARGIN_Y + index * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+            
+            const handleMouseDown = (e: MouseEvent) => {
+                e.stopPropagation();
+                e.preventDefault();
+                
+                // Dispatch custom event for connection drag
+                const event = new CustomEvent('logicgraph:startconnectiondrag', {
+                    detail: {
+                        nodeId: node.id,
+                        portName: output.id,
+                        portType: output.dataType,
+                        isOutput: true,
+                        x: node.x + nodeWidth,
+                        y: node.y + portY,
+                    }
+                });
+                window.dispatchEvent(event);
+            };
+            
+            circle.addEventListener('mousedown', handleMouseDown);
+            cleanupFunctions.push(() => circle.removeEventListener('mousedown', handleMouseDown));
+        });
+        
+        // Cleanup all listeners on unmount
+        return () => {
+            cleanupFunctions.forEach(cleanup => cleanup());
+        };
+    }, [inputsArray, outputsArray, node, graph, nodeWidth]);
+
+    // Note: Node dragging now handled directly in handleNodeMouseDown (lines 103-151)
+    // Previous useEffect with [isDragging] dependency removed to prevent race condition
+
+    return (
+        <>
+            <g 
+                transform={`translate(${node.x}, ${node.y})`} 
+                onContextMenu={handleContextMenu}
+                onMouseDown={handleNodeMouseDown}
+                onClick={(e) => {
+                    // CRITICAL: Prevent click event from bubbling to SVG canvas (which would clear selection)
+                    e.stopPropagation();
+                }}
+            >
+                {/* Node Body */}
+                <rect
+                    width={nodeWidth}
+                    height={nodeHeight}
+                    rx={8}
+                    ry={8}
+                    fill="#3a3a3a"
+                    stroke={selected ? '#4da3ff' : '#555'}
+                    strokeWidth={selected ? 3 : 2}
+                    style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
+                />
+                {/* Header */}
+                <rect
+                    width={nodeWidth}
+                    height={HEADER_HEIGHT}
+                    rx={8}
+                    ry={8}
+                    fill="#4a4a4a"
+                    style={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}
+                />
+                <text
+                    x={nodeWidth / 2}
+                    y={HEADER_HEIGHT / 2}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill="#eee"
+                    style={{ fontSize: '0.9rem', fontWeight: 'bold', pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none', MozUserSelect: 'none', msUserSelect: 'none' }}
+                >
+                    {node.constructor.name.replace('Node', '')}
+                </text>
+                {/* Delete X icon in header - BUGFIX: Only show if node is NOT in a group */}
+                {(() => {
+                    const groupService = (window as any).GameForge?.groupService;
+                    const isInGroup = groupService?.getAllGroups()?.some((g: any) => g.nodeIds?.includes(node.id)) ?? false;
+                    if (isInGroup) return null; // Hide X-Button for grouped nodes
+                    return (
+                        <g transform={`translate(${nodeWidth - 16}, 8)`} onClick={(e)=>{ e.stopPropagation(); onDelete && onDelete(node.id); }} style={{cursor:'pointer'}}>
+                            <rect x={0} y={0} width={14} height={14} rx={3} ry={3} fill="#7a0000" stroke="#400" strokeWidth={1} />
+                            <text x={7} y={10} textAnchor="middle" fontSize={10} fill="#fff" style={{pointerEvents:'none', userSelect:'none', WebkitUserSelect:'none'}}>✖</text>
+                        </g>
+                    );
+                })()}
+
+                {/* Input Ports */}
+                {inputsArray.map((input, index) => {
+                    const portY = HEADER_HEIGHT + PORT_MARGIN_Y + index * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+                    return (
+                        <g key={input.id} transform={`translate(0, ${portY})`}>
+                            <circle
+                                ref={(el) => (inputPortRefs.current[index] = el)}
+                                cx={0}
+                                cy={0}
+                                r={PORT_RADIUS}
+                                fill="#007acc"
+                                stroke="#eee"
+                                strokeWidth="2"
+                                style={{ cursor: 'crosshair', userSelect: 'none' }}
+                            />
+                            <text x={PORT_RADIUS + 10} y={0} dominantBaseline='middle' fill='#ccc' style={{ pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}>{input.name}</text>
+                        </g>
+                    );
+                })}
+
+                {/* Output Ports */}
+                {outputsArray.map((output, index) => {
+                    const portY = HEADER_HEIGHT + PORT_MARGIN_Y + index * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+                    return (
+                        <g key={output.id} transform={`translate(${nodeWidth}, ${portY})`}>
+                            <circle
+                                ref={(el) => (outputPortRefs.current[index] = el)}
+                                cx={0}
+                                cy={0}
+                                r={PORT_RADIUS}
+                                fill="#4CAF50"
+                                stroke="#eee"
+                                strokeWidth="2"
+                                style={{ cursor: 'crosshair', userSelect: 'none' }}
+                            />
+                            <text x={-(PORT_RADIUS + 10)} y={0} textAnchor='end' dominantBaseline='middle' fill='#ccc' style={{ pointerEvents: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}>{output.name}</text>
+                        </g>
+                    );
+                })}
+            </g>
+
+            {/* Context Menu (rendered outside SVG as HTML) */}
+            {contextMenuVisible && (
+                <div
+                    style={{
+                        position: 'fixed',
+                        top: contextMenuPos.y,
+                        left: contextMenuPos.x,
+                        backgroundColor: '#2a2a2a',
+                        border: '1px solid #444',
+                        borderRadius: '4px',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                        zIndex: 10000,
+                        minWidth: '180px',
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    <button
+                        onClick={handleCopyId}
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            width: '100%',
+                            padding: '0.75rem 1rem',
+                            backgroundColor: 'transparent',
+                            border: 'none',
+                            color: '#e0e0e0',
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            fontSize: '0.9rem',
+                        }}
+                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#3a3a3a'}
+                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                        <span style={{ fontSize: '1.2rem' }}>📋</span>
+                        <span>Copy Node ID</span>
+                    </button>
+                    <button
+                        onClick={() => {
+                            setContextMenuVisible(false);
+                            onDelete && onDelete(node.id);
+                        }}
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            width: '100%',
+                            padding: '0.75rem 1rem',
+                            backgroundColor: 'transparent',
+                            border: 'none',
+                            color: '#ff6b6b',
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            fontSize: '0.9rem',
+                            borderTop: '1px solid #333',
+                        }}
+                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#3a3a3a'}
+                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                        <span style={{ fontSize: '1.2rem' }}>🗑️</span>
+                        <span>Delete Node</span>
+                    </button>
+                    <div style={{ 
+                        padding: '0.5rem 1rem', 
+                        fontSize: '0.7rem', 
+                        color: '#888', 
+                        borderTop: '1px solid #333',
+                        fontFamily: 'monospace',
+                        wordBreak: 'break-all'
+                    }}>
+                        ID: {node.id.substring(0, 16)}...
+                    </div>
+                </div>
+            )}
+
+            {/* Copied Toast */}
+            {showCopiedToast && (
+                <div
+                    style={{
+                        position: 'fixed',
+                        bottom: '20px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        backgroundColor: '#4caf50',
+                        color: 'white',
+                        padding: '0.75rem 1.5rem',
+                        borderRadius: '4px',
+                        boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
+                        zIndex: 10001,
+                        fontSize: '0.9rem',
+                    }}
+                >
+                    ✓ Node ID copied to clipboard
+                </div>
+            )}
+        </>
+    );
+};
+
+export default Node;

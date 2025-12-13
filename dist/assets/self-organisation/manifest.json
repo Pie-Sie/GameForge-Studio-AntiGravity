@@ -1,0 +1,171 @@
+{
+  "$schema": "../../docs/schemas/asset-manifest.schema.json",
+  "id": "self-organisation-v1",
+  "name": "Self Organisation",
+  "version": "1.0.0",
+  "description": "Complete productivity suite with task management, kanban board, and status tracking widgets. Includes workflow nodes for task automation.",
+  "author": "GameForge Studio",
+  "category": "productivity",
+  "tags": ["productivity", "tasks", "kanban", "workflow", "organization"],
+  "price": 0,
+  "purchasersCount": 127,
+  "lastUpdated": "2025-12-03T00:00:00.000Z",
+  
+  "nodes": [
+    {
+      "id": "task-create-node",
+      "type": "TaskCreateNode",
+      "name": "Create Task",
+      "category": "Productivity",
+      "description": "Creates a new task with title, description, priority and status",
+      "filePath": "src/core/logic-graph/nodes/productivity/TaskCreateNode.ts",
+      "ports": {
+        "inputs": [
+          { "id": "title", "name": "Title", "dataType": "string" },
+          { "id": "description", "name": "Description", "dataType": "string" },
+          { "id": "priority", "name": "Priority", "dataType": "string" },
+          { "id": "trigger", "name": "Trigger", "dataType": "event" }
+        ],
+        "outputs": [
+          { "id": "taskId", "name": "Task ID", "dataType": "string" },
+          { "id": "created", "name": "Created", "dataType": "event" }
+        ]
+      }
+    },
+    {
+      "id": "task-query-node",
+      "type": "TaskQueryNode",
+      "name": "Query Tasks",
+      "category": "Productivity",
+      "description": "Queries tasks by status, priority, or date range",
+      "filePath": "src/core/logic-graph/nodes/productivity/TaskQueryNode.ts",
+      "ports": {
+        "inputs": [
+          { "id": "status", "name": "Status Filter", "dataType": "string" },
+          { "id": "priority", "name": "Priority Filter", "dataType": "string" },
+          { "id": "trigger", "name": "Trigger", "dataType": "event" }
+        ],
+        "outputs": [
+          { "id": "tasks", "name": "Tasks", "dataType": "array" },
+          { "id": "count", "name": "Count", "dataType": "number" }
+        ]
+      }
+    },
+    {
+      "id": "task-update-node",
+      "type": "TaskUpdateNode",
+      "name": "Update Task",
+      "category": "Productivity",
+      "description": "Updates task status, priority, or completion state",
+      "filePath": "src/core/logic-graph/nodes/productivity/TaskUpdateNode.ts",
+      "ports": {
+        "inputs": [
+          { "id": "taskId", "name": "Task ID", "dataType": "string" },
+          { "id": "status", "name": "New Status", "dataType": "string" },
+          { "id": "completed", "name": "Completed", "dataType": "boolean" },
+          { "id": "trigger", "name": "Trigger", "dataType": "event" }
+        ],
+        "outputs": [
+          { "id": "updated", "name": "Updated", "dataType": "event" },
+          { "id": "task", "name": "Task", "dataType": "object" }
+        ]
+      }
+    }
+  ],
+  
+  "widgets": [
+    {
+      "id": "task-list-widget",
+      "name": "Task List",
+      "category": "Productivity",
+      "description": "Displays filterable task list with status indicators",
+      "filePath": "src/core/widgets/productivity/TaskListWidget.tsx",
+      "properties": [
+        { "name": "filterStatus", "type": "string", "label": "Filter Status", "defaultValue": "all" },
+        { "name": "sortBy", "type": "string", "label": "Sort By", "defaultValue": "priority" },
+        { "name": "showCompleted", "type": "boolean", "label": "Show Completed", "defaultValue": true }
+      ]
+    },
+    {
+      "id": "kanban-board-widget",
+      "name": "Kanban Board",
+      "category": "Productivity",
+      "description": "Drag-and-drop kanban board for task workflow management",
+      "filePath": "src/core/widgets/productivity/KanbanBoardWidget.tsx",
+      "properties": [
+        { "name": "columns", "type": "array", "label": "Columns", "defaultValue": ["To Do", "In Progress", "Done"] },
+        { "name": "cardColor", "type": "string", "label": "Card Color", "defaultValue": "#3b82f6" }
+      ]
+    },
+    {
+      "id": "task-status-widget",
+      "name": "Task Status Display",
+      "category": "Productivity",
+      "description": "Shows task completion metrics and statistics",
+      "filePath": "src/core/widgets/productivity/TaskStatusWidget.tsx",
+      "properties": [
+        { "name": "displayMode", "type": "string", "label": "Display Mode", "defaultValue": "compact" },
+        { "name": "showPercentage", "type": "boolean", "label": "Show Percentage", "defaultValue": true }
+      ]
+    }
+  ],
+  
+  "functions": [
+    {
+      "id": "calculate-task-progress",
+      "name": "calculateTaskProgress",
+      "category": "Productivity",
+      "description": "Calculates completion percentage from task list",
+      "signature": "(tasks: Task[]) => { completed: number, total: number, percentage: number }",
+      "filePath": "src/core/functions/productivity/calculateTaskProgress.ts"
+    },
+    {
+      "id": "sort-tasks-by-priority",
+      "name": "sortTasksByPriority",
+      "category": "Productivity",
+      "description": "Sorts tasks by priority (high > medium > low)",
+      "signature": "(tasks: Task[]) => Task[]",
+      "filePath": "src/core/functions/productivity/sortTasksByPriority.ts"
+    }
+  ],
+  
+  "database": {
+    "collections": [
+      {
+        "id": "tasks",
+        "name": "Tasks",
+        "attributes": [
+          { "key": "title", "type": "string", "required": true, "size": 255 },
+          { "key": "description", "type": "string", "required": false, "size": 5000 },
+          { "key": "status", "type": "string", "required": true, "size": 50, "default": "todo" },
+          { "key": "priority", "type": "string", "required": true, "size": 20, "default": "medium" },
+          { "key": "completed", "type": "boolean", "required": true, "default": false },
+          { "key": "dueDate", "type": "datetime", "required": false },
+          { "key": "ownerId", "type": "string", "required": true, "size": 50 }
+        ],
+        "indexes": [
+          { "key": "idx_status", "type": "key", "attributes": ["status"] },
+          { "key": "idx_owner", "type": "key", "attributes": ["ownerId"] },
+          { "key": "idx_priority", "type": "key", "attributes": ["priority"] }
+        ]
+      },
+      {
+        "id": "task_categories",
+        "name": "Task Categories",
+        "attributes": [
+          { "key": "name", "type": "string", "required": true, "size": 100 },
+          { "key": "color", "type": "string", "required": true, "size": 7, "default": "#3b82f6" },
+          { "key": "ownerId", "type": "string", "required": true, "size": 50 }
+        ],
+        "indexes": [
+          { "key": "idx_owner", "type": "key", "attributes": ["ownerId"] }
+        ]
+      }
+    ]
+  },
+  
+  "dependencies": [],
+  "compatibleWith": ["1.0.x"],
+  "license": "MIT",
+  "documentation": "./README.md"
+}

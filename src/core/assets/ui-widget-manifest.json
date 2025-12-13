@@ -1,0 +1,213 @@
+{
+    "widgets": [
+        {
+            "id": "layout-section",
+            "name": "Section",
+            "description": "A layout container for columns.",
+            "category": "Layout"
+        },
+        {
+            "id": "spacer",
+            "name": "Spacer",
+            "description": "Adds vertical space.",
+            "category": "Layout",
+            "properties": [
+                { "name": "height", "type": "number", "label": "Height (px)", "defaultValue": 20, "description": "The vertical height of the spacer in pixels." }
+            ]
+        },
+        {
+            "id": "info-popup",
+            "name": "Info Popup",
+            "description": "A non-interactive tooltip that appears on hover.",
+            "category": "Windows"
+        },
+        {
+            "id": "modal-window",
+            "name": "Modal Window",
+            "description": "A draggable dialog window with a title and content area.",
+            "category": "Windows"
+        },
+        {
+            "id": "context-popup",
+            "name": "Context Popup",
+            "description": "An interactive popover that appears at the click position.",
+            "category": "Windows"
+        },
+        {
+            "id": "heading",
+            "name": "Heading",
+            "description": "A text heading (h1, h2, etc.).",
+            "category": "Content",
+            "properties": [
+                { "name": "text", "type": "string", "label": "Text", "defaultValue": "Hello World", "description": "The content of the heading." },
+                { "name": "level", "type": "number", "label": "Level (1-6)", "defaultValue": 1, "description": "The HTML heading level (e.g., 1 for <h1>, 2 for <h2>)." }
+            ],
+            "styles": {
+                "sizing": [
+                    { "name": "width", "type": "string", "label": "Width", "defaultValue": "auto", "description": "The width of the widget container. Use CSS units (e.g., '100%', '150px', 'auto')." },
+                    { "name": "height", "type": "string", "label": "Height", "defaultValue": "auto", "description": "The explicit height of the widget container. Use CSS units like '150px', '50%', or 'auto'." }
+                ],
+                "alignment": [
+                    { "name": "textAlign", "type": "select", "label": "Horizontal", "defaultValue": "left", "options": ["left", "center", "right", "justify"], "description": "The horizontal alignment of the text." },
+                    { "name": "justifyContent", "type": "select", "label": "Vertical", "defaultValue": "center", "options": ["flex-start", "center", "flex-end"], "optionLabels": ["Top", "Center", "Bottom"], "description": "Aligns content vertically. Requires the widget to have a height taller than the text." }
+                ],
+                "typography": [
+                    { "name": "color", "type": "color", "label": "Color", "defaultValue": "#eeeeee", "description": "The text color of the heading." },
+                    { "name": "fontSize", "type": "number", "label": "Font Size (px)", "defaultValue": 24, "description": "The size of the font in pixels." },
+                    { "name": "fontWeight", "type": "select", "label": "Font Weight", "defaultValue": "bold", "options": ["normal", "bold", "lighter", "100", "200", "300", "400", "500", "600", "700", "800", "900"], "description": "The thickness of the font characters." }
+                ],
+                "spacing": [
+                    { "name": "padding", "type": "string", "label": "Padding", "defaultValue": "0px", "description": "Space inside the element's border. Units are required (e.g., '10px' or '10px 20px')." },
+                    { "name": "margin", "type": "string", "label": "Margin", "defaultValue": "0px", "description": "Space outside the element's border. Units are required (e.g., '10px' or '0 auto')." }
+                ],
+                "background": [
+                    { "name": "backgroundColor", "type": "color", "label": "Background Color", "defaultValue": "transparent", "description": "The background color of the heading's container." }
+                ],
+                "border": [
+                    { "name": "borderWidth", "type": "number", "label": "Border Width (px)", "defaultValue": 0, "description": "The width of the border in pixels." },
+                    { "name": "borderStyle", "type": "select", "label": "Border Style", "defaultValue": "solid", "options": ["none", "solid", "dashed", "dotted"], "description": "The style of the border line." },
+                    { "name": "borderColor", "type": "color", "label": "Border Color", "defaultValue": "#ffffff", "description": "The color of the border." },
+                    { "name": "borderRadius", "type": "number", "label": "Border Radius (px)", "defaultValue": 0, "description": "Rounds the corners of the border in pixels." }
+                ]
+            }
+        },
+        {
+            "id": "image",
+            "name": "Image",
+            "description": "Displays an image from a URL.",
+            "category": "Content",
+            "properties": [
+                { "name": "src", "type": "string", "label": "Image URL (src)", "defaultValue": "https://picsum.photos/200/300", "description": "The web address (URL) of the image to display." },
+                { "name": "alt", "type": "string", "label": "Alt Text", "defaultValue": "Placeholder image", "description": "Descriptive text for screen readers if the image cannot be loaded." },
+                { "name": "objectFit", "type": "select", "label": "Fit", "defaultValue": "cover", "options": ["fill", "contain", "cover", "none", "scale-down"], "description": "How the image should be resized to fit its container." }
+            ],
+             "styles": {
+                "sizing": [
+                    { "name": "width", "type": "string", "label": "Width", "defaultValue": "100%", "description": "The width of the image container. Use CSS units (e.g., '100%', '150px', 'auto')." },
+                    { "name": "height", "type": "string", "label": "Height", "defaultValue": "150px", "description": "The explicit height of the image container. Use CSS units like '150px' or 'auto'." }
+                ],
+                "spacing": [
+                    { "name": "padding", "type": "string", "label": "Padding", "defaultValue": "0px", "description": "Space inside the element's border. Units are required (e.g., '10px' or '10px 20px')." },
+                    { "name": "margin", "type": "string", "label": "Margin", "defaultValue": "0px", "description": "Space outside the element's border. Units are required (e.g., '10px' or '0 auto')." }
+                ],
+                "border": [
+                    { "name": "borderWidth", "type": "number", "label": "Border Width (px)", "defaultValue": 0, "description": "The width of the border in pixels." },
+                    { "name": "borderStyle", "type": "select", "label": "Border Style", "defaultValue": "solid", "options": ["none", "solid", "dashed", "dotted"], "description": "The style of the border line." },
+                    { "name": "borderColor", "type": "color", "label": "Border Color", "defaultValue": "#ffffff", "description": "The color of the border." },
+                    { "name": "borderRadius", "type": "number", "label": "Border Radius (px)", "defaultValue": 0, "description": "Rounds the corners of the border and clips the image in pixels." }
+                ]
+            }
+        },
+        {
+            "id": "task-list",
+            "name": "Task List",
+            "description": "Displays a table of all tasks.",
+            "category": "Forms",
+            "asset": "Selforganisation",
+            "properties": [
+                { "name": "title", "type": "string", "label": "Title", "defaultValue": "Task List" }
+            ],
+            "styles": {
+                 "sizing": [
+                    { "name": "width", "type": "string", "label": "Width", "defaultValue": "auto", "description": "The width of the widget container. Use CSS units (e.g., '100%', '150px', 'auto')." },
+                    { "name": "height", "type": "string", "label": "Height", "defaultValue": "auto", "description": "The explicit height of the widget container. Use CSS units like '150px', '50%', or 'auto'." }
+                ],
+                 "typography": [
+                    { "name": "color", "type": "color", "label": "Title Color", "defaultValue": "#eeeeee" },
+                    { "name": "fontSize", "type": "number", "label": "Title Size (px)", "defaultValue": 18 },
+                    { "name": "fontWeight", "type": "select", "label": "Title Weight", "defaultValue": "bold", "options": ["normal", "bold"] }
+                ]
+            }
+        },
+        {
+            "id": "create-task-form",
+            "name": "Create Task Form",
+            "description": "A form to add new tasks.",
+            "category": "Forms",
+            "asset": "Selforganisation",
+            "properties": [
+                { "name": "buttonText", "type": "string", "label": "Button Label", "defaultValue": "Create Task" }
+            ],
+             "styles": {
+                 "sizing": [
+                    { "name": "width", "type": "string", "label": "Width", "defaultValue": "auto", "description": "The width of the widget container. Use CSS units (e.g., '100%', '150px', 'auto')." },
+                    { "name": "height", "type": "string", "label": "Height", "defaultValue": "auto", "description": "The explicit height of the widget container. Use CSS units like '150px', '50%', or 'auto'." }
+                ]
+            }
+        },
+        {
+            "id": "progress-bar",
+            "name": "Progress Bar",
+            "description": "A visual progress bar with flexible node integration (combined, separate, or manual).",
+            "category": "Layout",
+            "properties": [
+                { "name": "nodeMode", "type": "select", "label": "Node Mode", "defaultValue": "manual", "options": ["manual", "combined", "separate"], "optionLabels": ["Manual (Static)", "Combined Node", "Separate Nodes"], "description": "How the progress bar connects to Logic Graph nodes." },
+                { "name": "combinedNodeId", "type": "string", "label": "Combined Node ID", "defaultValue": "", "description": "ID of a CalculateStatNode that provides both current and max values." },
+                { "name": "currentValueNodeId", "type": "string", "label": "Current Value Node ID", "defaultValue": "", "description": "ID of a node that provides the current value (for separate mode)." },
+                { "name": "maxValueNodeId", "type": "string", "label": "Max Value Node ID", "defaultValue": "", "description": "ID of a node that provides the max value (for separate mode)." },
+                { "name": "calculationMethod", "type": "select", "label": "Calculation Method", "defaultValue": "percentage", "options": ["percentage", "division", "ratio"], "optionLabels": ["Percentage (0-100)", "Division (*100)", "Ratio (0-1)"], "description": "How to calculate the progress from current and max values (separate mode only)." },
+                { "name": "currentValue", "type": "number", "label": "Current Value", "defaultValue": 50, "description": "Static current value (manual mode only)." },
+                { "name": "minValue", "type": "number", "label": "Min Value", "defaultValue": 0, "description": "Minimum value for the progress range." },
+                { "name": "maxValue", "type": "number", "label": "Max Value", "defaultValue": 100, "description": "Maximum value for the progress range (manual mode only)." },
+                { "name": "label", "type": "string", "label": "Label", "defaultValue": "", "description": "Optional text label displayed on the progress bar." },
+                { "name": "showPercentage", "type": "boolean", "label": "Show Percentage", "defaultValue": true, "description": "Display the percentage value on the bar." },
+                { "name": "barHeight", "type": "string", "label": "Bar Height", "defaultValue": "20px", "description": "Height of the progress bar (container is auto-sized)." }
+            ],
+            "styles": {
+                "sizing": [
+                    { "name": "width", "type": "string", "label": "Width", "defaultValue": "100%", "description": "The width of the progress bar." }
+                ],
+                "colors": [
+                    { "name": "barColor", "type": "color", "label": "Bar Color", "defaultValue": "#4caf50", "description": "The color of the filled portion." },
+                    { "name": "backgroundColor", "type": "color", "label": "Background Color", "defaultValue": "#2a2a2a", "description": "The color of the empty portion." },
+                    { "name": "textColor", "type": "color", "label": "Text Color", "defaultValue": "#ffffff", "description": "The color of the label and percentage text." }
+                ],
+                "spacing": [
+                    { "name": "padding", "type": "string", "label": "Padding", "defaultValue": "0px", "description": "Space inside the progress bar border." },
+                    { "name": "margin", "type": "string", "label": "Margin", "defaultValue": "0px", "description": "Space outside the progress bar border." }
+                ],
+                "borders": [
+                    { "name": "borderRadius", "type": "string", "label": "Border Radius", "defaultValue": "4px", "description": "Rounding of the corners." },
+                    { "name": "border", "type": "string", "label": "Border", "defaultValue": "1px solid #444", "description": "Border style." }
+                ]
+            }
+        },
+        {
+            "id": "stat-display",
+            "name": "Stat Display",
+            "description": "Displays a stat value with optional label and modifier (HP, Attack, Defense, etc.).",
+            "category": "widgets",
+            "properties": [
+                { "name": "nodeId", "type": "string", "label": "Connected Node ID", "defaultValue": "", "description": "ID of the CalculateStatNode that provides stat data." },
+                { "name": "label", "type": "string", "label": "Stat Label", "defaultValue": "Stat", "description": "Label text displayed for this stat (e.g., 'Health', 'Attack')." },
+                { "name": "showModifier", "type": "boolean", "label": "Show Modifier", "defaultValue": false, "description": "Display the modifier value separately (e.g., +15)." }
+            ],
+            "styles": {
+                "sizing": [
+                    { "name": "width", "type": "string", "label": "Width", "defaultValue": "auto", "description": "The width of the stat display container." },
+                    { "name": "minWidth", "type": "string", "label": "Min Width", "defaultValue": "120px", "description": "Minimum width of the container." }
+                ],
+                "colors": [
+                    { "name": "backgroundColor", "type": "color", "label": "Background Color", "defaultValue": "#252526", "description": "Background color of the stat container." },
+                    { "name": "textColor", "type": "color", "label": "Text Color", "defaultValue": "#eeeeee", "description": "Color of the stat value text." },
+                    { "name": "labelColor", "type": "color", "label": "Label Color", "defaultValue": "#aaaaaa", "description": "Color of the stat label text." },
+                    { "name": "modifierColor", "type": "color", "label": "Modifier Color", "defaultValue": "#51cf66", "description": "Color of the modifier value (positive is green, negative will be red automatically)." }
+                ],
+                "typography": [
+                    { "name": "fontSize", "type": "number", "label": "Value Font Size (px)", "defaultValue": 24, "description": "Font size of the stat value." },
+                    { "name": "fontWeight", "type": "select", "label": "Value Font Weight", "defaultValue": "bold", "options": ["normal", "bold", "600", "700", "800"], "description": "Font weight of the stat value." },
+                    { "name": "labelFontSize", "type": "number", "label": "Label Font Size (px)", "defaultValue": 14, "description": "Font size of the stat label." }
+                ],
+                "spacing": [
+                    { "name": "padding", "type": "string", "label": "Padding", "defaultValue": "0.75rem", "description": "Inner spacing of the container." },
+                    { "name": "margin", "type": "string", "label": "Margin", "defaultValue": "0px", "description": "Outer spacing of the container." },
+                    { "name": "gap", "type": "string", "label": "Gap", "defaultValue": "0.5rem", "description": "Space between label and value." }
+                ],
+                "borders": [
+                    { "name": "borderRadius", "type": "string", "label": "Border Radius", "defaultValue": "4px", "description": "Rounding of the corners." },
+                    { "name": "border", "type": "string", "label": "Border", "defaultValue": "1px solid #444", "description": "Border style of the container." }
+                ]
+            }
+        }
+    ]
+}

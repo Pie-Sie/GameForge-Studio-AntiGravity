@@ -1,0 +1,40 @@
+{
+  "guideline_id": "GFS-LOGIC-001",
+  "version": "1.2",
+  "type": "architecture_rule",
+  "subject": "Node Development",
+  "workflow_enforcement": {
+    "atomic_steps": true,
+    "validation_required": true
+  },
+  "rules": {
+    "implementation": {
+      "base_class": "NodeBase",
+      "import_path": "src/core/graph/NodeBase.ts",
+      "target_directory": "src/core/graph/nodes/",
+      "constructor_requirements": [
+        "Must accept (x: number, y: number)",
+        "Must call super(x, y)",
+        "Must define inputs via this.addInput()",
+        "Must define outputs via this.addOutput()"
+      ]
+    },
+    "registration_requirements": {
+      "factory": {
+        "file": "src/core/graph/nodeFactory.ts",
+        "action": "Import class and add to 'nodeRegistry' map"
+      },
+      "manifest": {
+        "file": "src/core/graph/node-manifest.json",
+        "action": "Add entry with 'type', 'name', 'category', 'description'"
+      }
+    },
+    "data_types": {
+      "allowed_port_types": ["flow", "string", "number", "boolean", "any", "entity"],
+      "flow_convention": "Action nodes MUST have 'flow' input and at least one 'flow' output"
+    },
+    "rendering_requirements": {
+      "unique_ids": "If rendered as UI component (graph editor cards), all div elements must have unique id attributes: format 'node-type-element-purpose'"
+    }
+  }
+}

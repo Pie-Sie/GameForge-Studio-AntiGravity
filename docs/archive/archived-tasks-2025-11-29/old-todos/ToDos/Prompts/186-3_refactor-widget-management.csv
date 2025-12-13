@@ -1,0 +1,2 @@
+"step","prompt"
+"refactor-widgets","Refaktoriere die Handler für das Hinzufügen, Verschieben und Löschen von Widgets (`handleWidgetDrop`, `handleWidgetMove`, `handleDeleteWidget`) in `index.tsx` und `UIEditorPanel.tsx`. Stelle sicher, dass jede dieser Aktionen zu einem `dataService.update`-Aufruf führt, um das Layout im LocalStorage zu persistieren."

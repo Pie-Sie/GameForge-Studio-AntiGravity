@@ -1,0 +1,2 @@
+"step","prompt"
+"implementierung","Erweitere/Erstelle Interface ITemplateDisplayProperties in src/core/data/types.ts: selectedTemplateId?: string|null; randomMode?: boolean; rotationInterval?: number; Dokumentiere mit JSDoc gemäß Trennung (FunctionalWidget steuert Logik, StandardWidget Darstellung). Kein Netzwerkzugriff im Inspector. Default-Werte: randomMode=false, rotationInterval=10. Hinweis hinzufügen, dass Auto-Rotation Timer im FunctionalWidget (Task 231) implementiert wird."

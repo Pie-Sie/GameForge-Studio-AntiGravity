@@ -1,0 +1,97 @@
+/* TaskListWidget - Designable Task List Display */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--tasklist-container-padding, 1rem);
+    background-color: var(--tasklist-container-bg, #252526);
+    border-radius: var(--tasklist-border-radius, 0px);
+    border: var(--tasklist-border-width, 0px) solid var(--tasklist-border-color, transparent);
+}
+
+.title {
+    margin: 0 0 var(--tasklist-title-margin-bottom, 1rem) 0;
+    color: var(--tasklist-title-color, #eeeeee);
+    font-size: var(--tasklist-title-font-size, 18px);
+    font-weight: var(--tasklist-title-font-weight, bold);
+    line-height: 1.2;
+}
+
+.tableContainer {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--tasklist-table-bg, transparent);
+}
+
+.th {
+    border-bottom: var(--tasklist-header-border-width, 1px) solid var(--tasklist-header-border-color, #444);
+    padding: var(--tasklist-cell-padding, 0.75rem);
+    text-align: left;
+    background-color: var(--tasklist-header-bg, #3a3a3a);
+    color: var(--tasklist-header-text-color, #eeeeee);
+    font-size: var(--tasklist-header-font-size, 14px);
+    font-weight: var(--tasklist-header-font-weight, 600);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.td {
+    border-bottom: var(--tasklist-row-border-width, 1px) solid var(--tasklist-row-border-color, #444);
+    padding: var(--tasklist-cell-padding, 0.75rem);
+    vertical-align: middle;
+    color: var(--tasklist-cell-text-color, #cccccc);
+    font-size: var(--tasklist-cell-font-size, 13px);
+}
+
+.tr:hover {
+    background-color: var(--tasklist-row-hover-bg, #2a2a2a);
+}
+
+.actionButton {
+    background-color: var(--tasklist-action-button-bg, #555);
+    color: var(--tasklist-action-button-text, #eee);
+    border: 1px solid var(--tasklist-action-button-border, #666);
+    padding: var(--tasklist-action-button-padding, 0.25rem 0.75rem);
+    border-radius: var(--tasklist-action-button-radius, 4px);
+    cursor: pointer;
+    margin-right: 0.5rem;
+    font-size: var(--tasklist-action-button-font-size, 12px);
+    transition: all 0.2s ease;
+}
+
+.actionButton:hover {
+    background-color: var(--tasklist-action-button-hover-bg, #666);
+    transform: translateY(-1px);
+}
+
+.deleteButton {
+    background-color: var(--tasklist-delete-button-bg, #9e2b25);
+    border-color: var(--tasklist-delete-button-border, #7a1f1a);
+}
+
+.deleteButton:hover {
+    background-color: var(--tasklist-delete-button-hover-bg, #b8322b);
+}
+
+.loadingText,
+.errorText {
+    padding: var(--tasklist-cell-padding, 0.75rem);
+    text-align: center;
+    font-size: var(--tasklist-cell-font-size, 13px);
+}
+
+.errorText {
+    color: var(--tasklist-error-color, #ff8080);
+}
+
+.loadingText {
+    color: var(--tasklist-loading-color, #999);
+}

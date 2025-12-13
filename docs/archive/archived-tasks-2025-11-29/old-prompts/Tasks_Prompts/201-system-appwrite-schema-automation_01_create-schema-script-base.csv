@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Erstelle die Basisstruktur für das Appwrite Schema-Automatisierungsskript in einer neuen Datei `scripts/setup-appwrite-schema.ts`. Das Skript soll die `node-appwrite` und `dotenv` Bibliotheken importieren. Initialisiere den Appwrite Admin-Client mit den Umgebungsvariablen `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID` und `APPWRITE_API_KEY`. Erstelle eine `main`-Funktion und rufe sie auf. Fange alle Fehler in einem globalen `try...catch`-Block ab."

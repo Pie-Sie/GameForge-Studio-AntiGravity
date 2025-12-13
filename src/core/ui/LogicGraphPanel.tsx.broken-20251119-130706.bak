@@ -1,0 +1,1692 @@
+import React, { useState, useRef, useCallback, useEffect, useReducer } from 'react';
+import { Graph } from '../graph/Graph';
+import { NodeBase } from '../graph/NodeBase';
+import { Connection } from '../graph/Connection';
+import Node from './graph/Node';
+import ConnectionMenu from './graph/ConnectionMenu';
+import ConnectionLine from './graph/ConnectionLine';
+import { createNode } from '../graph/nodeFactory';
+import DebugIdTooltip from './dev/DebugIdTooltip';
+import { GraphLayoutService } from '../services/GraphLayoutService';
+import { PortType } from '../services/ConnectionValidator';
+import { EventBus } from '../ecs/EventBus';
+import { LogicGraphSelectionService } from '../services/logicgraph/LogicGraphSelectionService';
+import { LogicGraphGroupService } from '../services/logicgraph/LogicGraphGroupService';
+import { LogicGraphDragService } from '../services/logicgraph/LogicGraphDragService';
+import { LogicGraphZoomService } from '../services/logicgraph/LogicGraphZoomService';
+import { LogicGraphConnectionValidator } from '../services/logicgraph/LogicGraphConnectionValidator';
+import { LogicGraphPersistenceService } from '../services/logicgraph/LogicGraphPersistenceService';
+
+/**
+ * Drag state for manual connection creation
+ */
+interface DragState {
+    isDragging: boolean;
+    sourceNodeId: string | null;
+    sourcePortName: string | null;
+    sourcePortType: PortType | null;
+    isOutputPort: boolean; // true = output port, false = input port
+    currentMouseX: number;
+    currentMouseY: number;
+    targetNodeId: string | null; // Node currently hovered over
+    targetPortName: string | null; // Port currently hovered over
+    isValidConnection: boolean; // Real-time validation result
+}
+
+/**
+ * Temporary connection line component during drag
+ * Renders a Bezier curve from source port to mouse position
+ * Color: Green (valid) / Red (invalid)
+ */
+interface TempConnectionLineProps {
+    graph: Graph;
+    dragState: DragState;
+}
+
+const TempConnectionLine: React.FC<TempConnectionLineProps> = ({ graph, dragState }) => {
+    const sourceNode = graph.nodes.get(dragState.sourceNodeId!);
+    if (!sourceNode) return null;
+
+    // Constants for port position calculation (must match Node.tsx)
+    const PORT_RADIUS = 8;
+    const PORT_MARGIN_Y = 20;
+    const HEADER_HEIGHT = 30;
+    const nodeWidth = 200;
+
+    // Calculate EXACT source port position
+    let sourceX: number;
+    let sourceY: number;
+
+    if (dragState.isOutputPort) {
+        // Output port - find port index in outputs array
+        const outputsArray = Array.from(sourceNode.outputs.values()) as Array<{ id: string; name: string; dataType: string }>;
+        const portIndex = outputsArray.findIndex(p => p.id === dragState.sourcePortName);
+        sourceX = sourceNode.x + nodeWidth;
+        sourceY = sourceNode.y + HEADER_HEIGHT + PORT_MARGIN_Y + portIndex * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+    } else {
+        // Input port - find port index in inputs array
+        const inputsArray = Array.from(sourceNode.inputs.values()) as Array<{ id: string; name: string; dataType: string }>;
+        const portIndex = inputsArray.findIndex(p => p.id === dragState.sourcePortName);
+        sourceX = sourceNode.x;
+        sourceY = sourceNode.y + HEADER_HEIGHT + PORT_MARGIN_Y + portIndex * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+    }
+
+    // Target position (either mouse or target port)
+    let targetX = dragState.currentMouseX;
+    let targetY = dragState.currentMouseY;
+
+    if (dragState.targetNodeId && dragState.targetPortName) {
+        const targetNode = graph.nodes.get(dragState.targetNodeId);
+        if (targetNode) {
+            if (dragState.isOutputPort) {
+                // Dragging from output → target is input port
+                const inputsArray = Array.from(targetNode.inputs.values()) as Array<{ id: string; name: string; dataType: string }>;
+                const portIndex = inputsArray.findIndex(p => p.id === dragState.targetPortName);
+                targetX = targetNode.x;
+                targetY = targetNode.y + HEADER_HEIGHT + PORT_MARGIN_Y + portIndex * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+            } else {
+                // Dragging from input → target is output port
+                const outputsArray = Array.from(targetNode.outputs.values()) as Array<{ id: string; name: string; dataType: string }>;
+                const portIndex = outputsArray.findIndex(p => p.id === dragState.targetPortName);
+                targetX = targetNode.x + nodeWidth;
+                targetY = targetNode.y + HEADER_HEIGHT + PORT_MARGIN_Y + portIndex * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+            }
+        }
+    }
+
+    // Bezier curve control points (horizontal S-curve)
+    const controlOffset = Math.abs(targetX - sourceX) * 0.5;
+    const controlX1 = sourceX + (dragState.isOutputPort ? controlOffset : -controlOffset);
+    const controlY1 = sourceY;
+    const controlX2 = targetX + (dragState.isOutputPort ? -controlOffset : controlOffset);
+    const controlY2 = targetY;
+
+    const path = `M ${sourceX} ${sourceY} C ${controlX1} ${controlY1}, ${controlX2} ${controlY2}, ${targetX} ${targetY}`;
+
+    // Color based on validation
+    const strokeColor = dragState.isValidConnection ? '#4ade80' : '#ef4444'; // Green / Red
+    const strokeWidth = dragState.isValidConnection ? 3 : 2;
+
+    return (
+        <>
+            {/* Connection line */}
+            <path
+                d={path}
+                fill="none"
+                stroke={strokeColor}
+                strokeWidth={strokeWidth}
+                opacity={0.8}
+                strokeDasharray={dragState.isValidConnection ? '0' : '5,5'}
+            />
+            {/* Target circle (mouse position) */}
+            <circle
+                cx={targetX}
+                cy={targetY}
+                r={6}
+                fill={strokeColor}
+                opacity={0.6}
+            />
+        </>
+    );
+};
+
+const LogicGraphPanel: React.FC = () => {
+    // Force update hook (for service event subscriptions)
+    const [, forceUpdate] = useReducer(x => x + 1, 0);
+    
+    // The graph instance is stable, we just need to trigger re-renders when it's mutated.
+    const [graph] = useState(() => {
+        const g = new Graph();
+        
+        // 🚧 TEMPORARY TEST CODE (Task 4 Validation)
+        // Create 2 AddNodes with a connection to demonstrate + Symbol system
+        // Note: Vertical offset prevents node stacking during insertion tests
+        const node1 = createNode('AddNode', 200, 150);
+        const node2 = createNode('AddNode', 500, 300);
+        
+        if (node1 && node2) {
+            g.addNode(node1);
+            g.addNode(node2);
+
+            // Create connection from node1 output to node2 input
+            const connection = new Connection(
+                node1.id,
+                'result_out',
+                node2.id,
+                'a_in'
+            );
+            g.addConnection(connection);
+        }
+        
+        return g;
+    });
+    
+    // Initialize counts from graph to trigger initial render
+    const [nodeCount, setNodeCount] = useState(graph.nodes.size);
+    const [connectionCount, setConnectionCount] = useState(graph.connections.size);
+    const [layoutRevision, setLayoutRevision] = useState(0); // Force re-render after layout
+    const [showConfirmClear, setShowConfirmClear] = useState(false);
+    const [selectedLayout, setSelectedLayout] = useState<'hierarchical' | 'grid' | 'force' | 'circular' | 'ltr'>('hierarchical');
+    // Selection state now managed by LogicGraphSelectionService (except connections - not yet supported)
+    const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null); // TODO: Move to SelectionService when connection selection supported
+    const [isGroupDrawMode, setIsGroupDrawMode] = useState(false); // TODO: Move to GroupService in Phase 3
+    const [groups, setGroups] = useState<Array<{id:string; x:number; y:number; width:number; height:number; name:string; note?:string; hidden?:boolean; parentId?:string; locked?:boolean; nodeIds?:string[]}>>([]);
+    const [editingGroupId, setEditingGroupId] = useState<string|null>(null);
+    const [editGroupDraft, setEditGroupDraft] = useState<{name:string; note:string}>({name:'', note:''});
+    const [canvasMenu, setCanvasMenu] = useState<{open:boolean; x:number; y:number}>({open:false, x:0, y:0});
+    const [groupDrag, setGroupDrag] = useState<{active:boolean; groupId:string|null; startX:number; startY:number; origX:number; origY:number; affected:string[]}>({active:false, groupId:null, startX:0, startY:0, origX:0, origY:0, affected:[]});
+    const [groupResize, setGroupResize] = useState<{active:boolean; groupId:string|null; startX:number; startY:number; origWidth:number; origHeight:number}>({active:false, groupId:null, startX:0, startY:0, origWidth:0, origHeight:0});
+    const [overlapMessage, setOverlapMessage] = useState<{show:boolean; text:string}>({show:false, text:''});
+
+    const [hotkeyHintsEnabled, setHotkeyHintsEnabled] = useState<boolean>(()=>{ try{return localStorage.getItem('settings:hotkey-hints')==='true';}catch{return true;} });
+    const [ungroupedHidden, setUngroupedHidden] = useState<boolean>(() => {
+        // Default to false (visible) - clear any old 'true' values
+        const stored = localStorage.getItem('layers:ungrouped-hidden');
+        if (stored === 'true') {
+            localStorage.setItem('layers:ungrouped-hidden', 'false');
+        }
+        return false;
+    });
+    const [showLayoutDropdown, setShowLayoutDropdown] = useState(false);
+    // TODO: Migrate to Database - User Profile Settings with Autosave
+    // Currently using localStorage, should be stored in USERS collection as user.settings.ui.showClearConfirm
+    const [showClearConfirm, setShowClearConfirm] = useState<boolean>(() => {
+        return localStorage.getItem('settings:show-clear-confirm') !== 'false';
+    });
+    const [showUIOptions, setShowUIOptions] = useState(false);
+    const svgRef = useRef<SVGSVGElement>(null);
+
+    // Helper functions to access selection service state
+    const getSelectedNodeIds = (): Set<string> => {
+        const selectionService = LogicGraphSelectionService.getInstance();
+        const selectedNodes = selectionService.getSelectedNodes();
+        return new Set(selectedNodes.map(n => n.id));
+    };
+
+    const getSelectedConnectionId = (): string | null => {
+        // Connection selection not yet supported by SelectionService
+        return selectedConnectionId;
+    };    // Connection dragging state
+    const [dragState, setDragState] = useState<DragState>({
+        isDragging: false,
+        sourceNodeId: null,
+        sourcePortName: null,
+        sourcePortType: null,
+        isOutputPort: false,
+        currentMouseX: 0,
+        currentMouseY: 0,
+        targetNodeId: null,
+        targetPortName: null,
+        isValidConnection: false,
+    });
+
+    const handleDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+    }, []);
+
+    const handleDrop = useCallback((e: React.DragEvent<HTMLDivElement>) => {
+        e.preventDefault();
+        // Try custom MIME type first, fallback to text/plain
+        const data = e.dataTransfer.getData('application/x-gameforge-nodetype') || e.dataTransfer.getData('text/plain');
+        if (!data || !svgRef.current) return;
+        
+        
+
+        // Convert mouse coordinates to SVG coordinates
+        const svgPoint = svgRef.current.createSVGPoint();
+        svgPoint.x = e.clientX;
+        svgPoint.y = e.clientY;
+        const transformedPoint = svgPoint.matrixTransform(svgRef.current.getScreenCTM()?.inverse());
+        
+        if (data.startsWith('task:')) {
+            // Handle task drops - create a task node
+            const taskId = data.substring(5);
+            // TODO: Create a task node type
+            // For now, create a generic node
+            const newNode = createNode('TaskNode', transformedPoint.x, transformedPoint.y);
+            if (newNode) {
+                graph.addNode(newNode);
+                setNodeCount(graph.nodes.size);
+            }
+        } else {
+            // Handle regular node drops
+            const newNode = createNode(data, transformedPoint.x, transformedPoint.y);
+            if (newNode) {
+                graph.addNode(newNode);
+                setNodeCount(graph.nodes.size);
+            }
+        }
+    }, [graph]);
+
+
+    const nodes: NodeBase[] = Array.from(graph.nodes.values());
+    const connections: Connection[] = Array.from(graph.connections.values());
+    
+    // DEBUG: Log connections and nodes for troubleshooting
+    
+
+    const handleNodeInserted = useCallback(() => {
+        setNodeCount(graph.nodes.size);
+        setConnectionCount(graph.connections.size);
+    }, [graph]);
+
+    // Layout handlers
+    const handleApplyLayout = useCallback(() => {
+        switch (selectedLayout) {
+            case 'hierarchical':
+                GraphLayoutService.applyHierarchicalLayout(graph);
+                break;
+            case 'grid':
+                GraphLayoutService.applyGridLayout(graph);
+                break;
+            case 'force':
+                GraphLayoutService.applyForceDirectedLayout(graph);
+                break;
+            case 'circular':
+                GraphLayoutService.applyCircularLayout(graph);
+                break;
+            case 'ltr':
+                GraphLayoutService.applyLeftToRightLayout(graph);
+                break;
+        }
+        setLayoutRevision(prev => prev + 1);
+    }, [graph, selectedLayout]);
+
+    /**
+     * Handle mouse move during connection dragging
+     * Updates temporary connection line position and validates target
+     * ALSO checks which port is under the mouse cursor for accurate targeting
+     */
+    const handleMouseMove = useCallback((e: React.MouseEvent<SVGSVGElement>) => {
+        if (!dragState.isDragging || !svgRef.current) return;
+
+        // Convert mouse coordinates to SVG coordinates
+        const svgPoint = svgRef.current.createSVGPoint();
+        svgPoint.x = e.clientX;
+        svgPoint.y = e.clientY;
+        const transformedPoint = svgPoint.matrixTransform(svgRef.current.getScreenCTM()?.inverse());
+
+        const mouseX = transformedPoint.x;
+        const mouseY = transformedPoint.y;
+
+        // Check if mouse is over any port (accurate hit detection)
+        // CRITICAL: Find port with SMALLEST distance (not just any port within tolerance)
+        let hoveredPort: { nodeId: string; portName: string; portType: string; isOutput: boolean } | null = null;
+        let closestDistance = Infinity;
+        
+        const PORT_RADIUS = 8;
+        const PORT_MARGIN_Y = 20;
+        const HEADER_HEIGHT = 30;
+        const nodeWidth = 200;
+        const HIT_TOLERANCE = 25; // Increased tolerance for easier targeting
+
+        nodes.forEach((node: NodeBase) => {
+            // Check input ports (left side)
+            const inputsArray = Array.from(node.inputs.values());
+            inputsArray.forEach((input, index) => {
+                const portY = node.y + HEADER_HEIGHT + PORT_MARGIN_Y + index * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+                const portX = node.x;
+                const distance = Math.sqrt(Math.pow(mouseX - portX, 2) + Math.pow(mouseY - portY, 2));
+                
+                // Only update if this port is closer than previous closest
+                if (distance <= HIT_TOLERANCE && distance < closestDistance) {
+                    closestDistance = distance;
+                    hoveredPort = {
+                        nodeId: node.id,
+                        portName: input.id,
+                        portType: input.dataType,
+                        isOutput: false
+                    };
+                }
+            });
+
+            // Check output ports (right side)
+            const outputsArray = Array.from(node.outputs.values());
+            outputsArray.forEach((output, index) => {
+                const portY = node.y + HEADER_HEIGHT + PORT_MARGIN_Y + index * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+                const portX = node.x + nodeWidth;
+                const distance = Math.sqrt(Math.pow(mouseX - portX, 2) + Math.pow(mouseY - portY, 2));
+                
+                // Only update if this port is closer than previous closest
+                if (distance <= HIT_TOLERANCE && distance < closestDistance) {
+                    closestDistance = distance;
+                    hoveredPort = {
+                        nodeId: node.id,
+                        portName: output.id,
+                        portType: output.dataType,
+                        isOutput: true
+                    };
+                }
+            });
+        });
+
+        // Update drag state with hovered port (if any)
+        if (hoveredPort) {
+            // Validate connection direction (output → input or input → output)
+            const canConnect = dragState.isOutputPort !== hoveredPort.isOutput;
+            
+            if (canConnect) {
+                // Use graph.canConnect() for type validation
+                const fromNodeId = dragState.isOutputPort ? dragState.sourceNodeId! : hoveredPort.nodeId;
+                const fromPortName = dragState.isOutputPort ? dragState.sourcePortName! : hoveredPort.portName;
+                const toNodeId = dragState.isOutputPort ? hoveredPort.nodeId : dragState.sourceNodeId!;
+                const toPortName = dragState.isOutputPort ? hoveredPort.portName : dragState.sourcePortName!;
+
+                const validationResult = graph.canConnect(fromNodeId, fromPortName, toNodeId, toPortName);
+
+                setDragState(prev => ({
+                    ...prev,
+                    currentMouseX: mouseX,
+                    currentMouseY: mouseY,
+                    targetNodeId: hoveredPort!.nodeId,
+                    targetPortName: hoveredPort!.portName,
+                    isValidConnection: validationResult.valid,
+                }));
+                return;
+            }
+        }
+
+        // No valid port under mouse - clear target
+        setDragState(prev => ({
+            ...prev,
+            currentMouseX: mouseX,
+            currentMouseY: mouseY,
+            targetNodeId: null,
+            targetPortName: null,
+            isValidConnection: false,
+        }));
+    }, [dragState, graph, nodes]);
+
+    /**
+     * Handle mouse up - create connection if valid
+     */
+    const handleMouseUp = useCallback(() => {
+        if (!dragState.isDragging) return;
+
+        // Create connection if we have a valid target
+        if (dragState.isValidConnection && dragState.sourceNodeId && dragState.sourcePortName && dragState.targetNodeId && dragState.targetPortName) {
+            const fromNodeId = dragState.isOutputPort ? dragState.sourceNodeId : dragState.targetNodeId;
+            const fromPortId = dragState.isOutputPort ? dragState.sourcePortName : dragState.targetPortName;
+            const toNodeId = dragState.isOutputPort ? dragState.targetNodeId : dragState.sourceNodeId;
+            const toPortId = dragState.isOutputPort ? dragState.targetPortName : dragState.sourcePortName;
+
+            const newConnection = new Connection(fromNodeId, fromPortId, toNodeId, toPortId);
+            graph.addConnection(newConnection);
+            setConnectionCount(graph.connections.size);
+        } else if (dragState.sourceNodeId && dragState.sourcePortName && !dragState.targetNodeId) {
+            // Connection cancelled: no target
+        }
+
+        // Reset drag state
+        setDragState({
+            isDragging: false,
+            sourceNodeId: null,
+            sourcePortName: null,
+            sourcePortType: null,
+            isOutputPort: false,
+            currentMouseX: 0,
+            currentMouseY: 0,
+            targetNodeId: null,
+            targetPortName: null,
+            isValidConnection: false,
+        });
+    }, [dragState, graph]);
+
+    // ----- Selection Handlers -----
+    // Note: Selection logic now handled by LogicGraphSelectionService via canvas mouse events
+    // Services handle: rectangle selection, group drawing mode, click-to-select
+    // UI only listens to 'selection:changed' events and re-renders accordingly
+
+    // ===========================
+    // SERVICE INITIALIZATION
+    // ===========================
+    
+    // Initialize all LogicGraph services on mount
+    useEffect(() => {
+        console.log('[LogicGraphPanel] Initializing services...');
+        
+        const eventBus = EventBus.getInstance();
+        const projectId = 'default-project'; // TODO: Get from ProjectManager
+        
+        // Initialize services
+        const selectionService = LogicGraphSelectionService.getInstance();
+        const groupService = LogicGraphGroupService.getInstance();
+        const dragService = LogicGraphDragService.getInstance();
+        const zoomService = LogicGraphZoomService.getInstance();
+        const validator = LogicGraphConnectionValidator.getInstance();
+        const persistenceService = LogicGraphPersistenceService.getInstance();
+        
+        selectionService.initialize(graph, svgRef, eventBus);
+        groupService.initialize(projectId, eventBus);
+        dragService.initialize(graph, svgRef, eventBus);
+        zoomService.initialize(svgRef, 800, 600, eventBus); // TODO: Get canvas size dynamically
+        validator.initialize(graph, eventBus);
+        persistenceService.initialize(graph, eventBus, projectId);
+        
+        // Subscribe to service events to trigger re-renders
+        const unsubscribes: (() => void)[] = [];
+        
+        // Selection events
+        unsubscribes.push(eventBus.subscribe('selection:changed', () => {
+            console.log('[LogicGraphPanel] Selection changed');
+            forceUpdate();
+        }));
+        
+        // Group events
+        unsubscribes.push(eventBus.subscribe('group:created', () => forceUpdate()));
+        unsubscribes.push(eventBus.subscribe('group:updated', () => forceUpdate()));
+        unsubscribes.push(eventBus.subscribe('group:deleted', () => forceUpdate()));
+        
+        // Drag events
+        unsubscribes.push(eventBus.subscribe('drag:connection:completed', () => {
+            setConnectionCount(graph.connections.size);
+            forceUpdate();
+        }));
+        unsubscribes.push(eventBus.subscribe('drag:node:moved', () => {
+            setLayoutRevision(prev => prev + 1);
+            forceUpdate();
+        }));
+        
+        // Zoom events
+        unsubscribes.push(eventBus.subscribe('zoom:changed', () => forceUpdate()));
+        
+        // Validation events
+        unsubscribes.push(eventBus.subscribe('validation:error', (data: any) => {
+            console.warn('[LogicGraphPanel] Validation error:', data.message);
+        }));
+        
+        // Persistence events
+        unsubscribes.push(eventBus.subscribe('persistence:undo', () => {
+            console.log('[LogicGraphPanel] Undo');
+            forceUpdate();
+        }));
+        unsubscribes.push(eventBus.subscribe('persistence:redo', () => {
+            console.log('[LogicGraphPanel] Redo');
+            forceUpdate();
+        }));
+        
+        console.log('[LogicGraphPanel] All services initialized');
+        
+        // Cleanup on unmount
+        return () => {
+            console.log('[LogicGraphPanel] Cleaning up services...');
+            unsubscribes.forEach(unsub => unsub());
+            selectionService.cleanup();
+            groupService.cleanup();
+            dragService.cleanup();
+            zoomService.cleanup();
+            validator.cleanup();
+            persistenceService.cleanup();
+        };
+    }, [graph]); // Only run once on mount (graph is stable)
+
+    /**
+     * Start connection drag from a port
+     * Called by Node component via custom event
+     * 
+     * DRAG-TO-DISCONNECT FEATURE:
+     * If dragging from an input port that already has a connection,
+     * disconnect it first, then allow creating a new connection.
+     */
+    const handleStartConnectionDrag = useCallback((e: CustomEvent) => {
+        const { nodeId, portName, portType, isOutput, x, y, existingConnectionId } = e.detail;
+        
+        // DRAG-TO-DISCONNECT: Remove existing connection if present
+        if (existingConnectionId) {
+            graph.removeConnection(existingConnectionId);
+            setConnectionCount(graph.connections.size);
+        }
+
+        setDragState({
+            isDragging: true,
+            sourceNodeId: nodeId,
+            sourcePortName: portName,
+            sourcePortType: portType,
+            isOutputPort: isOutput,
+            currentMouseX: x,
+            currentMouseY: y,
+            targetNodeId: null,
+            targetPortName: null,
+            isValidConnection: false,
+        });
+    }, [graph]);
+
+
+
+    // Register custom event listeners for node interactions
+    useEffect(() => {
+        const handleStartDrag = (e: Event) => handleStartConnectionDrag(e as CustomEvent);
+        const handleNodeDragged = (e: Event) => {
+            const customEvent = e as CustomEvent;
+            const { nodeId, deltaX, deltaY } = customEvent.detail || {};
+            
+            // If multiple nodes are selected and the dragged node is one of them,
+            // move all selected nodes by the same delta
+            const selectedIds = getSelectedNodeIds();
+            if (selectedIds.size > 1 && selectedIds.has(nodeId) && deltaX !== undefined && deltaY !== undefined) {
+                selectedIds.forEach(id => {
+                    if (id !== nodeId) { // Skip the dragged node (already moved in Node.tsx)
+                        const n = graph.nodes.get(id);
+                        if (n) {
+                            n.x += deltaX;
+                            n.y += deltaY;
+                        }
+                    }
+                });
+            }
+            
+            // Force re-render when node is dragged
+            setLayoutRevision(prev => prev + 1);
+        };
+
+        window.addEventListener('logicgraph:startconnectiondrag', handleStartDrag);
+        window.addEventListener('logicgraph:nodedragged', handleNodeDragged);
+
+        return () => {
+            window.removeEventListener('logicgraph:startconnectiondrag', handleStartDrag);
+            window.removeEventListener('logicgraph:nodedragged', handleNodeDragged);
+        };
+    }, [handleStartConnectionDrag, graph]);
+
+    // Group drag move handlers (drag by handle)
+    useEffect(() => {
+        if (!groupDrag.active || !groupDrag.groupId) return;
+        const onMove = (e: MouseEvent) => {
+            if (!svgRef.current) return;
+            const p = svgRef.current.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+            const tp = p.matrixTransform(svgRef.current.getScreenCTM()?.inverse());
+            const dx = tp.x - groupDrag.startX;
+            const dy = tp.y - groupDrag.startY;
+            
+            // Find all descendant groups (children, grandchildren, etc.)
+            const findDescendants = (parentId: string): string[] => {
+                const children = groups.filter(g => g.parentId === parentId).map(g => g.id);
+                const grandchildren = children.flatMap(id => findDescendants(id));
+                return [...children, ...grandchildren];
+            };
+            const descendants = findDescendants(groupDrag.groupId);
+            
+            // Move dragged group + all descendant groups
+            setGroups(gs => gs.map(g => {
+                if (g.id === groupDrag.groupId) {
+                    return {...g, x: groupDrag.origX + dx, y: groupDrag.origY + dy};
+                } else if (descendants.includes(g.id)) {
+                    // Move descendants by same delta
+                    const origX = (g as any)._origX !== undefined ? (g as any)._origX : g.x;
+                    const origY = (g as any)._origY !== undefined ? (g as any)._origY : g.y;
+                    (g as any)._origX = origX;
+                    (g as any)._origY = origY;
+                    return {...g, x: origX + dx, y: origY + dy};
+                }
+                return g;
+            }));
+            
+            // Move affected nodes as well
+            groupDrag.affected.forEach(id => {
+                const n = graph.nodes.get(id);
+                if (n) { n.x += dx - ((n as any)._gdx || 0); n.y += dy - ((n as any)._gdy || 0); (n as any)._gdx = dx; (n as any)._gdy = dy; }
+            });
+            setLayoutRevision(prev => prev + 1);
+        };
+        const onUp = () => {
+            // Cleanup temp deltas
+            groupDrag.affected.forEach(id => { const n = graph.nodes.get(id); if (n) { delete (n as any)._gdx; delete (n as any)._gdy; } });
+            // Cleanup group original positions
+            setGroups(gs => gs.map(g => {
+                delete (g as any)._origX;
+                delete (g as any)._origY;
+                return g;
+            }));
+            setGroupDrag(s => ({...s, active:false, groupId:null}));
+        };
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+        return () => { document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp); };
+    }, [groupDrag, graph, groups]);
+
+    // Group resize handlers (resize from bottom-left handle)
+    useEffect(() => {
+        if (!groupResize.active || !groupResize.groupId) return;
+        const MIN_WIDTH = 120;
+        const MIN_HEIGHT = 80;
+        const onMove = (e: MouseEvent) => {
+            if (!svgRef.current) return;
+            const p = svgRef.current.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+            const tp = p.matrixTransform(svgRef.current.getScreenCTM()?.inverse());
+            const dx = tp.x - groupResize.startX;
+            const dy = tp.y - groupResize.startY;
+            // Calculate new width/height (dx stretches right, dy stretches down)
+            const newWidth = Math.max(MIN_WIDTH, groupResize.origWidth + dx);
+            const newHeight = Math.max(MIN_HEIGHT, groupResize.origHeight + dy);
+            
+            // Check if resize would cause nodes to be in multiple groups (respecting hierarchy)
+            const currentGroup = groups.find(g => g.id === groupResize.groupId);
+            if (currentGroup) {
+                const newRect = { x: currentGroup.x, y: currentGroup.y, width: newWidth, height: newHeight };
+                const rectsIntersect = (a: {x:number;y:number;width:number;height:number}, b: {x:number;y:number;width:number;height:number}) => {
+                    return !(a.x + a.width < b.x || b.x + b.width < a.x || a.y + a.height < b.y || b.y + b.height < a.y);
+                };
+                
+                // Get child groups of current group
+                const childGroupIds = groups.filter(g => g.parentId === groupResize.groupId).map(g => g.id);
+                
+                // Find nodes that would be directly in resized group (not in child groups)
+                const nodesInResizedGroup = nodes.filter(n => {
+                    const b = getNodeBounds(n);
+                    if (!rectsIntersect(b, newRect)) return false;
+                    // Check if in child group
+                    const inChildGroup = childGroupIds.some(childId => {
+                        const child = groups.find(g => g.id === childId);
+                        if (!child) return false;
+                        return rectsIntersect(b, {x: child.x, y: child.y, width: child.width, height: child.height});
+                    });
+                    return !inChildGroup;
+                });
+                
+                // Check if these nodes are in sibling groups (same parent or no parent)
+                const nodeInSiblingGroup = nodesInResizedGroup.some(node => {
+                    const b = getNodeBounds(node);
+                    return groups.some(g => {
+                        if (g.id === groupResize.groupId) return false; // Skip self
+                        if (g.parentId === groupResize.groupId) return false; // Skip children
+                        if (childGroupIds.includes(g.id)) return false; // Skip children
+                        // Only check sibling groups (same parent level)
+                        if (g.parentId !== currentGroup.parentId) return false;
+                        return rectsIntersect(b, {x: g.x, y: g.y, width: g.width, height: g.height});
+                    });
+                });
+                
+                if (!nodeInSiblingGroup) {
+                    setGroups(gs => gs.map(g => g.id === groupResize.groupId ? ({...g, width: newWidth, height: newHeight}) : g));
+                    setLayoutRevision(prev => prev + 1);
+                } else {
+                    if (!overlapMessage.show) {
+                        setOverlapMessage({show: true, text: 'Node kann nicht in mehreren Gruppen sein'});
+                        setTimeout(() => setOverlapMessage({show: false, text: ''}), 1500);
+                    }
+                }
+            }
+        };
+        const onUp = () => {
+            setGroupResize(s => ({...s, active:false, groupId:null}));
+        };
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+        return () => { document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp); };
+    }, [groupResize]);
+
+    // Broadcast groups updates to LeftSidebar (LayersPanel)
+    useEffect(() => {
+        window.dispatchEvent(new CustomEvent('logicgraph:groups-updated', { 
+            detail: { groups, nodes } 
+        }));
+    }, [groups, nodeCount, layoutRevision]);
+
+    // Listen for group actions from LayersPanel
+    useEffect(() => {
+        const handleDelete = (e: CustomEvent) => {
+            const groupId: string = e.detail.groupId;
+            // Only delete the group, NOT the nodes inside
+            setGroups(prev => {
+                // Also remove parentId from child groups
+                const childGroups = prev.filter(g => g.parentId === groupId);
+                return prev
+                    .filter(g => g.id !== groupId)
+                    .map(g => childGroups.some(child => child.id === g.id) ? {...g, parentId: undefined} : g);
+            });
+        };
+        const handleShow = (e: CustomEvent) => {
+            setGroups(prev => prev.map(g => g.id === e.detail.groupId ? {...g, hidden: false} : g));
+        };
+        const handleHide = (e: CustomEvent) => {
+            setGroups(prev => prev.map(g => g.id === e.detail.groupId ? {...g, hidden: true} : g));
+        };
+        window.addEventListener('logicgraph:delete-group' as any, handleDelete);
+        window.addEventListener('logicgraph:show-group' as any, handleShow);
+        window.addEventListener('logicgraph:hide-group' as any, handleHide);
+        const handleOpenCanvasMenu = (e: CustomEvent) => {
+            const { x, y } = e.detail || {};
+            if (typeof x === 'number' && typeof y === 'number') {
+                setCanvasMenu({ open: true, x, y });
+            }
+        };
+        window.addEventListener('logicgraph:open-canvas-menu' as any, handleOpenCanvasMenu);
+        const handleUngroupedToggle = (e: CustomEvent) => {
+            const hidden = e.detail?.hidden ?? false;
+            setUngroupedHidden(hidden);
+            localStorage.setItem('layers:ungrouped-hidden', hidden.toString());
+        };
+        window.addEventListener('layers:ungrouped-toggle' as any, handleUngroupedToggle);
+        
+        // Layer Panel selection handlers
+        const handleLayerNodeSelected = (e: CustomEvent) => {
+            const { nodeId, shiftKey } = e.detail;
+            const selectionService = LogicGraphSelectionService.getInstance();
+            
+            if (shiftKey) {
+                // Multi-select: toggle node
+                selectionService.toggleSelection(nodeId);
+            } else {
+                // Single select: select only this node
+                selectionService.selectNode(nodeId);
+            }
+        };
+        
+        const handleLayerGroupSelected = (e: CustomEvent) => {
+            const { groupId } = e.detail;
+            // Select all nodes in group
+            const grp = groups.find(g => g.id === groupId);
+            if (grp) {
+                const nodeIds: string[] = [];
+                nodes.forEach(n => {
+                    const b = getNodeBounds(n);
+                    const inGroup = !(b.x + b.width < grp.x || grp.x + grp.width < b.x || b.y + b.height < grp.y || grp.y + grp.height < b.y);
+                    if (inGroup) nodeIds.push(n.id);
+                });
+                const selectionService = LogicGraphSelectionService.getInstance();
+                selectionService.selectMultiple(nodeIds);
+            }
+        };
+        
+        const handleLayerGroupItems = (e: CustomEvent) => {
+            const { itemIds } = e.detail;
+            if (!itemIds || itemIds.length < 2) return;
+            
+            // Filter to only nodes (ignore group IDs)
+            const nodeIds = itemIds.filter((id: string) => nodes.some(n => n.id === id));
+            if (nodeIds.length < 2) return;
+            
+            // Calculate bounding box
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            nodeIds.forEach((id: string) => {
+                const n = nodes.find(node => node.id === id);
+                if (n) {
+                    const b = getNodeBounds(n);
+                    minX = Math.min(minX, b.x);
+                    minY = Math.min(minY, b.y);
+                    maxX = Math.max(maxX, b.x + b.width);
+                    maxY = Math.max(maxY, b.y + b.height);
+                }
+            });
+            
+            const padding = 20;
+            const groupId = 'group-' + Date.now();
+            const newGroup = {
+                id: groupId,
+                x: minX - padding,
+                y: minY - padding,
+                width: (maxX - minX) + padding * 2,
+                height: (maxY - minY) + padding * 2,
+                name: `Group ${groups.length + 1}`,
+                hidden: false,
+            };
+            
+            setGroups(prev => [...prev, newGroup]);
+        };
+        
+        const handleLayerGroupGroups = (e: CustomEvent) => {
+            const { groupIds } = e.detail;
+            if (!groupIds || groupIds.length < 2) return;
+            
+            // Calculate bounding box of all selected groups
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            groupIds.forEach((id: string) => {
+                const g = groups.find(grp => grp.id === id);
+                if (g) {
+                    minX = Math.min(minX, g.x);
+                    minY = Math.min(minY, g.y);
+                    maxX = Math.max(maxX, g.x + g.width);
+                    maxY = Math.max(maxY, g.y + g.height);
+                }
+            });
+            
+            const padding = 20;
+            const parentGroupId = 'group-' + Date.now();
+            const parentGroup = {
+                id: parentGroupId,
+                x: minX - padding,
+                y: minY - padding,
+                width: (maxX - minX) + padding * 2,
+                height: (maxY - minY) + padding * 2,
+                name: `Parent Group ${groups.length + 1}`,
+                hidden: false,
+            };
+            
+            // Set parentId for selected groups
+            setGroups(prev => [
+                ...prev.map(g => groupIds.includes(g.id) ? {...g, parentId: parentGroupId} : g),
+                parentGroup
+            ]);
+        };
+        
+        const handleLayerGroupDroppedToGroup = (e: CustomEvent) => {
+            const { childGroupId, parentGroupId } = e.detail;
+            if (!childGroupId || !parentGroupId) return;
+            
+            // Set parentId for child group
+            setGroups(prev => prev.map(g => g.id === childGroupId ? {...g, parentId: parentGroupId} : g));
+        };
+        
+        const handleLayerGroupDroppedToCanvas = (e: CustomEvent) => {
+            const { groupId } = e.detail;
+            if (!groupId) return;
+            
+            // Remove parentId (make root group)
+            setGroups(prev => prev.map(g => g.id === groupId ? {...g, parentId: undefined} : g));
+        };
+        
+        const handleLayerNodeDroppedToGroup = (e: CustomEvent) => {
+            const { nodeId, groupId } = e.detail;
+            const node = nodes.find(n => n.id === nodeId);
+            const group = groups.find(g => g.id === groupId);
+            if (!node || !group) return;
+            
+            // Move node to center of group
+            const b = getNodeBounds(node);
+            const centerX = group.x + group.width / 2 - b.width / 2;
+            const centerY = group.y + group.height / 2 - b.height / 2;
+            node.x = centerX;
+            node.y = centerY;
+            setLayoutRevision(prev => prev + 1);
+        };
+        
+        const handleLayerRenameGroup = (e: CustomEvent) => {
+            const { groupId } = e.detail;
+            const group = groups.find(g => g.id === groupId);
+            if (!group) return;
+            setEditingGroupId(groupId);
+            setEditGroupDraft({ name: group.name, note: group.note || '' });
+        };
+        
+        const handleLayerToggleLock = (e: CustomEvent) => {
+            const { groupId } = e.detail;
+            setGroups(prev => prev.map(g => g.id === groupId ? {...g, locked: !(g as any).locked} : g));
+        };
+        
+        window.addEventListener('layer:node-selected' as any, handleLayerNodeSelected);
+        window.addEventListener('layer:group-selected' as any, handleLayerGroupSelected);
+        window.addEventListener('layer:group-items' as any, handleLayerGroupItems);
+        window.addEventListener('layer:group-groups' as any, handleLayerGroupGroups);
+        window.addEventListener('layer:node-dropped-to-group' as any, handleLayerNodeDroppedToGroup);
+        window.addEventListener('layer:group-dropped-to-group' as any, handleLayerGroupDroppedToGroup);
+        window.addEventListener('layer:group-dropped-to-canvas' as any, handleLayerGroupDroppedToCanvas);
+        window.addEventListener('layer:rename-group' as any, handleLayerRenameGroup);
+        window.addEventListener('layer:toggle-lock' as any, handleLayerToggleLock);
+        
+        return () => {
+            window.removeEventListener('logicgraph:delete-group' as any, handleDelete);
+            window.removeEventListener('logicgraph:show-group' as any, handleShow);
+            window.removeEventListener('logicgraph:hide-group' as any, handleHide);
+            window.removeEventListener('logicgraph:open-canvas-menu' as any, handleOpenCanvasMenu);
+            window.removeEventListener('layers:ungrouped-toggle' as any, handleUngroupedToggle);
+            window.removeEventListener('layer:node-selected' as any, handleLayerNodeSelected);
+            window.removeEventListener('layer:group-selected' as any, handleLayerGroupSelected);
+            window.removeEventListener('layer:group-items' as any, handleLayerGroupItems);
+            window.removeEventListener('layer:group-groups' as any, handleLayerGroupGroups);
+            window.removeEventListener('layer:node-dropped-to-group' as any, handleLayerNodeDroppedToGroup);
+            window.removeEventListener('layer:group-dropped-to-group' as any, handleLayerGroupDroppedToGroup);
+            window.removeEventListener('layer:group-dropped-to-canvas' as any, handleLayerGroupDroppedToCanvas);
+            window.removeEventListener('layer:rename-group' as any, handleLayerRenameGroup);
+            window.removeEventListener('layer:toggle-lock' as any, handleLayerToggleLock);
+        };
+    }, [groups, nodes]);
+
+    // Keyboard handling for selection management and delete
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                const selectionService = LogicGraphSelectionService.getInstance();
+                selectionService.clearSelection();
+                return;
+            }
+            
+            // CTRL+G: Group selected nodes
+            if (e.ctrlKey && e.key === 'g') {
+                e.preventDefault();
+                const selectedIds = getSelectedNodeIds();
+                if (selectedIds.size >= 2) {
+                    // Calculate bounding box
+                    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                    selectedIds.forEach(id => {
+                        const n = nodes.find(node => node.id === id);
+                        if (n) {
+                            const b = getNodeBounds(n);
+                            minX = Math.min(minX, b.x);
+                            minY = Math.min(minY, b.y);
+                            maxX = Math.max(maxX, b.x + b.width);
+                            maxY = Math.max(maxY, b.y + b.height);
+                        }
+                    });
+                    
+                    const padding = 20;
+                    const groupId = 'group-' + Date.now();
+                    const selectedNodeIdArray = Array.from(selectedIds);
+                    const newGroup = {
+                        id: groupId,
+                        x: minX - padding,
+                        y: minY - padding,
+                        width: (maxX - minX) + padding * 2,
+                        height: (maxY - minY) + padding * 2,
+                        name: `Group ${groups.length + 1}`,
+                        hidden: false,
+                        nodeIds: selectedNodeIdArray // Store member node IDs
+                    };
+                    
+                    setGroups(prev => [...prev, newGroup]);
+                }
+                return;
+            }
+            
+            if (e.key === 'Delete' || e.key === 'Backspace') {
+                // Priority: Delete connection first, then node
+                const selectionService = LogicGraphSelectionService.getInstance();
+                const connId = getSelectedConnectionId();
+                const nodeIds = getSelectedNodeIds();
+                
+                if (connId) {
+                    if (graph.connections.has(connId)) {
+                        graph.removeConnection(connId);
+                        setConnectionCount(graph.connections.size);
+                    }
+                    // TODO: Connection selection not yet in SelectionService - use local state
+                } else if (nodeIds.size > 0) {
+                    const ids = Array.from(nodeIds);
+                    ids.forEach(id => graph.removeNode(id));
+                    setNodeCount(graph.nodes.size);
+                    setConnectionCount(graph.connections.size);
+                    selectionService.clearSelection();
+                }
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [graph, groups, nodes]);
+    
+    // Broadcast selection changes to Layer Panel
+    useEffect(() => {
+        const selectedIds = getSelectedNodeIds();
+        window.dispatchEvent(new CustomEvent('canvas:selection-changed', {
+            detail: { selectedNodeIds: Array.from(selectedIds) }
+        }));
+    }, []); // Service fires 'selection:changed' event, we listen in service init useEffect
+
+    // Click outside to close layout dropdown
+    useEffect(() => {
+        if (!showLayoutDropdown) return;
+        const handleClickOutside = (e: MouseEvent) => {
+            const target = e.target as HTMLElement;
+            if (!target.closest('[data-layout-dropdown]')) {
+                setShowLayoutDropdown(false);
+            }
+        };
+        document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
+    }, [showLayoutDropdown]);
+
+    // Click outside to close UI options dropdown
+    useEffect(() => {
+        if (!showUIOptions) return;
+        const handleClickOutside = (e: MouseEvent) => {
+            const target = e.target as HTMLElement;
+            if (!target.closest('[data-ui-options]')) {
+                setShowUIOptions(false);
+            }
+        };
+        document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
+    }, [showUIOptions]);
+
+    return (
+        <DebugIdTooltip debugId="logic-graph-canvas">
+            <div style={styles.graphEditor}>
+                {/* Layout Toolbar */}
+                <div style={styles.toolbar}>
+                    <div style={{position:'relative'}} data-layout-dropdown>
+                        <button style={styles.layoutApplyButton} onClick={()=> setShowLayoutDropdown(v=>!v)}>Auto-Layout ▾</button>
+                        {showLayoutDropdown && (
+                            <div style={styles.layoutDropdown as any}>
+                                {[
+                                    {key:'grid', label:'⊞ Grid'},
+                                    {key:'force', label:'⚡ Force-Directed'},
+                                    {key:'ltr', label:'→ Left-to-Right'}
+                                ].map(o => (
+                                    <div 
+                                        key={o.key} 
+                                        style={styles.layoutDropdownItem as any}
+                                        onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = '#3a3a3d'}
+                                        onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = '#2d2d30'}
+                                        onClick={()=>{
+                                            const selectedIds = Array.from(getSelectedNodeIds());
+                                            if (selectedIds.length > 0) {
+                                                GraphLayoutService.applyLayoutToNodes(graph, selectedIds, o.key as any);
+                                            } else {
+                                                setSelectedLayout(o.key as any);
+                                                switch(o.key){
+                                                    case 'grid': GraphLayoutService.applyGridLayout(graph); break;
+                                                    case 'force': GraphLayoutService.applyForceDirectedLayout(graph); break;
+                                                    case 'ltr': GraphLayoutService.applyLeftToRightLayout(graph); break;
+                                                }
+                                            }
+                                            setLayoutRevision(prev=>prev+1);
+                                            setShowLayoutDropdown(false);
+                                        }}
+                                    >{o.label}</div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                    <button style={{...styles.layoutApplyButton, backgroundColor: isGroupDrawMode ? '#805ad5':'#0e639c'}} onClick={()=> setIsGroupDrawMode(v=>!v)} title="Group selection frame">
+                        🗂 Group {isGroupDrawMode ? 'ON' : 'OFF'}
+                    </button>
+                    <button style={styles.clearButton} onClick={() => {
+                        if (showClearConfirm) {
+                            setShowConfirmClear(true);
+                        } else {
+                            // Direct clear without confirmation
+                            setGroups(prev => prev.map(g => ({...g, hidden: true})));
+                            setUngroupedHidden(true);
+                            localStorage.setItem('layers:ungrouped-hidden', 'true');
+                            window.dispatchEvent(new CustomEvent('layers:ungrouped-toggle', { detail: { hidden: true } }));
+                            const selectionService = LogicGraphSelectionService.getInstance();
+                            selectionService.clearSelection();
+                            setLayoutRevision(prev => prev + 1);
+                        }
+                    }} title="Canvas aufräumen">
+                        🧽 Clear
+                    </button>
+                    <div style={{position:'relative'}} data-ui-options>
+                        <button style={styles.layoutApplyButton} onClick={()=> setShowUIOptions(v=>!v)} title="UI Optionen">⚙️ UI Options</button>
+                        {showUIOptions && (
+                            <div style={styles.layoutDropdown as any}>
+                                <div style={{padding:'8px 12px', borderBottom:'1px solid #3e3e42', color:'#aaa', fontSize:11, fontWeight:600}}>Popups</div>
+                                <label style={{...styles.layoutDropdownItem as any, cursor:'pointer', display:'flex', alignItems:'center', gap:8}}
+                                    onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = '#3a3a3d'}
+                                    onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = '#2d2d30'}
+                                >
+                                    <input 
+                                        type="checkbox" 
+                                        checked={showClearConfirm}
+                                        onChange={(e)=>{
+                                            const newValue = e.target.checked;
+                                            setShowClearConfirm(newValue);
+                                            // TODO: Replace with Database Autosave - user.settings.ui.showClearConfirm
+                                            localStorage.setItem('settings:show-clear-confirm', newValue.toString());
+                                        }}
+                                        onClick={(e) => e.stopPropagation()}
+                                    />
+                                    Clear Popup
+                                </label>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* SVG Canvas */}
+                <div 
+                    style={styles.canvasContainer}
+                    onDragOver={handleDragOver}
+                    onDrop={handleDrop}
+                >
+                    <svg 
+                        ref={svgRef} 
+                        width="100%" 
+                        height="100%" 
+                        style={styles.svgCanvas}
+                        onMouseMove={handleMouseMove}
+                        onMouseUp={handleMouseUp}
+                        onClick={(e) => { 
+                            // Clear canvas menu and selection when clicking on canvas background
+                            const target = e.target as SVGElement;
+                            if (target.tagName === 'svg' || target.tagName === 'rect' && target.getAttribute('fill') === 'url(#grid)') {
+                                const selectionService = LogicGraphSelectionService.getInstance();
+                                selectionService.clearSelection();
+                                setCanvasMenu({open:false, x:0, y:0});
+                            }
+                        }}
+
+                        onContextMenu={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (!svgRef.current) return;
+                            const p = svgRef.current.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+                            const tp = p.matrixTransform(svgRef.current.getScreenCTM()?.inverse());
+                            setCanvasMenu({open:true, x: tp.x, y: tp.y});
+                        }}
+                    >
+                    {/* Grid background pattern */}
+                    <defs>
+                        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#333" strokeWidth="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+
+                    {/* Groups under nodes */}
+                    {groups.filter(g => !g.hidden).map(g => (
+                        <g key={g.id}>
+                            {/* Group rectangle */}
+                            <rect x={g.x} y={g.y} width={g.width} height={g.height} fill="#ffffff20" stroke="#ffffff80" strokeWidth={1} rx={6} ry={6} />
+                            {/* Delete button top-right (hidden when locked) */}
+                            {!(g as any).locked && (
+                                <g transform={`translate(${g.x + g.width - 8}, ${g.y + 8})`}>
+                                    <rect x={-22} y={-10} width={20} height={18} fill="#a10000" stroke="#6a0000" strokeWidth={1} rx={3} ry={3}
+                                          style={{cursor:'pointer'}}
+                                          onClick={(e)=>{ 
+                                              e.stopPropagation();
+                                              // Delete ONLY group, NOT nodes (same as layer panel)
+                                              const childGroups = groups.filter(child => child.parentId === g.id);
+                                              setGroups(prev => prev
+                                                  .filter(grp => grp.id !== g.id)
+                                                  .map(grp => childGroups.some(child => child.id === grp.id) ? {...grp, parentId: undefined} : grp)
+                                              );
+                                          }} />
+                                    <text x={-12} y={3} fontSize={12} fill="#fff" textAnchor="middle" style={{userSelect:'none', pointerEvents:'none'}}>🗑</text>
+                                </g>
+                            )}
+                            {/* Resize handle at bottom-left (hidden when locked) */}
+                            {!(g as any).locked && (
+                                <g transform={`translate(${g.x + 4}, ${g.y + g.height - 24})`}>
+                                    <rect x={0} y={0} width={20} height={20} fill="#ffffffaa" stroke="#333" strokeWidth={1} rx={3} ry={3}
+                                          style={{cursor:'nwse-resize'}}
+                                          onMouseDown={(e)=>{
+                                              e.stopPropagation();
+                                              if (!svgRef.current) return;
+                                              const p = svgRef.current.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+                                              const tp = p.matrixTransform(svgRef.current.getScreenCTM()?.inverse());
+                                              setGroupResize({active:true, groupId:g.id, startX:tp.x, startY:tp.y, origWidth:g.width, origHeight:g.height});
+                                          }} />
+                                    {/* Minimize icon (diagonal arrows) */}
+                                    <path d="M 5 11 h 5 v 5 M 4 16 l 5.5 -5.5 M 15 9 h -5 V 4 M 16 4 l -5.5 5.5" fill="none" stroke="#222" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" style={{pointerEvents:'none'}} />
+                                </g>
+                            )}
+                            
+                            {/* Name label centered top - acts as drag handle */}
+                            <g transform={`translate(${g.x + g.width / 2}, ${g.y - 20})`}>
+                                <rect x={-90} y={-12} width={180} height={22} fill={(g as any).locked ? "#ffcccc" : "#ffffffcc"} rx={4} ry={4} style={{cursor:'grab'}}
+                                      onMouseDown={(e)=>{
+                                          e.stopPropagation();
+                                          if (!svgRef.current) return;
+                                          const p = svgRef.current.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+                                          const tp = p.matrixTransform(svgRef.current.getScreenCTM()?.inverse());
+                                          // Move ONLY member nodes (stored at group creation)
+                                          const memberNodes = (g as any).nodeIds || [];
+                                          setGroupDrag({active:true, groupId:g.id, startX:tp.x, startY:tp.y, origX:g.x, origY:g.y, affected:memberNodes});
+                                      }} />
+                                <text x={-82} y={2} fill={(g as any).locked ? "#d00" : "#888"} fontSize={11} style={{userSelect:'none', pointerEvents:'none'}}>{(g as any).locked ? '🔒' : '🔓'}</text>
+                                <text x={0} y={2} fill="#222" fontSize={12} textAnchor="middle" style={{userSelect:'none', pointerEvents:'none'}}>{g.name}</text>
+                                {!(g as any).locked && <text x={82} y={2} fill="#222" fontSize={12} style={{cursor:'pointer'}} onClick={(e)=>{ e.stopPropagation(); setEditingGroupId(g.id); setEditGroupDraft({name:g.name, note:g.note||''}); }}>✏️</text>}
+                            </g>
+                        </g>
+                    ))}
+                    
+                    {/* Render connection lines with right-click disconnect (skip connections touching hidden groups + ungrouped) */}
+                    {(() => {
+                        const hiddenNodeIds = new Set<string>();
+                        const hiddenGroups = groups.filter(g => g.hidden);
+                        const rectsIntersect = (a: {x:number;y:number;width:number;height:number}, b: {x:number;y:number;width:number;height:number}) => {
+                            return !(a.x + a.width < b.x || b.x + b.width < a.x || a.y + a.height < b.y || b.y + b.height < a.y);
+                        };
+                        nodes.forEach(n => {
+                            const b = getNodeBounds(n);
+                            // Hidden by group?
+                            if (hiddenGroups.some(g => rectsIntersect(b, {x:g.x, y:g.y, width:g.width, height:g.height}))) {
+                                hiddenNodeIds.add(n.id);
+                            }
+                            // Hidden by ungrouped toggle?
+                            if (ungroupedHidden) {
+                                const inAnyGroup = groups.some(g => rectsIntersect(b, {x:g.x, y:g.y, width:g.width, height:g.height}));
+                                if (!inAnyGroup) hiddenNodeIds.add(n.id);
+                            }
+                        });
+                        return connections
+                            .filter(c => !hiddenNodeIds.has(c.fromNodeId) && !hiddenNodeIds.has(c.toNodeId))
+                            .map((connection) => (
+                                <ConnectionLine
+                                    key={connection.id}
+                                    connection={connection}
+                                    graph={graph}
+                                    onDisconnect={() => { 
+                                        setConnectionCount(graph.connections.size); 
+                                        const selectionService = LogicGraphSelectionService.getInstance();
+                                        selectionService.selectConnection(null);
+                                    }}
+                                    superadminMode={false}
+                                    selected={getSelectedConnectionId() === connection.id}
+                                    onSelect={(connId) => {
+                                        const selectionService = LogicGraphSelectionService.getInstance();
+                                        selectionService.selectConnection(connId);
+                                    }}
+                                    rmbEnabled={true}
+                                />
+                            ));
+                    })()}
+
+                    {/* Render connection menus (+ symbols) only for visible connections */}
+                    {(() => {
+                        const hiddenNodeIds = new Set<string>();
+                        const hiddenGroups = groups.filter(g => g.hidden);
+                        const rectsIntersect = (a: {x:number;y:number;width:number;height:number}, b: {x:number;y:number;width:number;height:number}) => {
+                            return !(a.x + a.width < b.x || b.x + b.width < a.x || a.y + a.height < b.y || b.y + b.height < a.y);
+                        };
+                        nodes.forEach(n => {
+                            const b = getNodeBounds(n);
+                            // Hidden by group?
+                            if (hiddenGroups.some(g => rectsIntersect(b, {x:g.x, y:g.y, width:g.width, height:g.height}))) {
+                                hiddenNodeIds.add(n.id);
+                            }
+                            // Hidden by ungrouped toggle?
+                            if (ungroupedHidden) {
+                                const inAnyGroup = groups.some(g => rectsIntersect(b, {x:g.x, y:g.y, width:g.width, height:g.height}));
+                                if (!inAnyGroup) hiddenNodeIds.add(n.id);
+                            }
+                        });
+                        return connections
+                            .filter(c => !hiddenNodeIds.has(c.fromNodeId) && !hiddenNodeIds.has(c.toNodeId))
+                            .map((connection) => (
+                                <ConnectionMenu
+                                    key={connection.id}
+                                    connection={connection}
+                                    graph={graph}
+                                    onNodeInserted={handleNodeInserted}
+                                />
+                            ));
+                    })()}
+
+                    {/* Render temporary connection line during drag */}
+                    {dragState.isDragging && dragState.sourceNodeId && dragState.sourcePortName && (
+                        <TempConnectionLine
+                            graph={graph}
+                            dragState={dragState}
+                        />
+                    )}
+
+                    {/* Render nodes (skip nodes inside hidden groups + ungrouped if ungroupedHidden) */}
+                    {(() => {
+                        const hiddenGroups = groups.filter(g => g.hidden);
+                        const rectsIntersect = (a: {x:number;y:number;width:number;height:number}, b: {x:number;y:number;width:number;height:number}) => {
+                            return !(a.x + a.width < b.x || b.x + b.width < a.x || a.y + a.height < b.y || b.y + b.height < a.y);
+                        };
+                        const visibleNodes = nodes.filter(n => {
+                            const b = getNodeBounds(n);
+                            // Hidden by group?
+                            const hiddenByGroup = hiddenGroups.some(g => rectsIntersect(b, {x:g.x, y:g.y, width:g.width, height:g.height}));
+                            if (hiddenByGroup) return false;
+                            // Hidden by ungrouped toggle?
+                            if (ungroupedHidden) {
+                                const inAnyGroup = groups.some(g => rectsIntersect(b, {x:g.x, y:g.y, width:g.width, height:g.height}));
+                                if (!inAnyGroup) return false; // Node is ungrouped and ungroupedHidden is true
+                            }
+                            return true;
+                        });
+                        return visibleNodes.map((node: NodeBase) => (
+                            <Node 
+                                key={node.id} 
+                                node={node} 
+                                graph={graph}
+                                selected={getSelectedNodeIds().has(node.id)}
+                                onSelect={(nodeId, e) => {
+                                    const selectionService = LogicGraphSelectionService.getInstance();
+                                    selectionService.selectConnection(null);
+                                    
+                                    // Check shift/ctrl at time of click
+                                    if (e && (e.shiftKey || e.ctrlKey || e.metaKey)) {
+                                        // Multi-select mode: toggle selection
+                                        selectionService.toggleNodeSelection(nodeId);
+                                    } else {
+                                        const currentSelection = getSelectedNodeIds();
+                                        if (currentSelection.size <= 1) {
+                                            // Single select mode
+                                            selectionService.selectNode(nodeId);
+                                        } else {
+                                            // If multiple selected and clicking one of them, keep selection (for dragging)
+                                            if (!currentSelection.has(nodeId)) {
+                                                selectionService.selectNode(nodeId);
+                                            }
+                                        }
+                                    }
+                                }}
+                                onDelete={(nodeId) => {
+                                    graph.removeNode(nodeId);
+                                    setNodeCount(graph.nodes.size);
+                                    setConnectionCount(graph.connections.size);
+                                    const selectionService = LogicGraphSelectionService.getInstance();
+                                    const currentSelection = getSelectedNodeIds();
+                                    if (currentSelection.has(nodeId)) {
+                                        // If deleting selected node, remove from selection
+                                        currentSelection.delete(nodeId);
+                                        // Re-select remaining nodes
+                                        selectionService.clearSelection();
+                                        currentSelection.forEach(id => selectionService.toggleNodeSelection(id));
+                                    }
+                                }}
+                            />
+                        ));
+                    })()}
+                </svg>
+                </div>
+                
+                {/* Canvas RMB Context Menu */}
+                {canvasMenu.open && (
+                    <svg style={{position:'absolute', left:0, top:0, width:'100%', height:'100%'}} onClick={()=> setCanvasMenu({open:false, x:0, y:0})}>
+                        <foreignObject x={canvasMenu.x} y={canvasMenu.y} width={220} height={140} style={{overflow:'visible'}}>
+                            <div style={styles.contextMenu} onClick={(e)=> e.stopPropagation()}>
+                                {getSelectedNodeIds().size > 0 && (
+                                    <button style={styles.contextItem as any} onClick={()=>{
+                                        const ids = Array.from(getSelectedNodeIds());
+                                        ids.forEach(id => graph.removeNode(id));
+                                        setNodeCount(graph.nodes.size);
+                                        setConnectionCount(graph.connections.size);
+                                        const selectionService = LogicGraphSelectionService.getInstance();
+                                        selectionService.clearSelection();
+                                        setCanvasMenu({open:false, x:0, y:0});
+                                    }}>🗑️ Delete Selected Nodes ({getSelectedNodeIds().size})</button>
+                                )}
+                                <button style={styles.contextItem as any} onClick={()=>{ 
+                                    const selectionService = LogicGraphSelectionService.getInstance();
+                                    selectionService.clearSelection();
+                                    setCanvasMenu({open:false, x:0, y:0}); 
+                                }}>✖️ Clear Selection</button>
+                                {!isGroupDrawMode && (
+                                    <button style={styles.contextItem as any} onClick={()=>{ setIsGroupDrawMode(true); setCanvasMenu({open:false, x:0, y:0}); }}>🗂 Start Group Draw</button>
+                                )}
+                                {isGroupDrawMode && (
+                                    <button style={styles.contextItem as any} onClick={()=>{ setIsGroupDrawMode(false); setCanvasMenu({open:false, x:0, y:0}); }}>🛑 Cancel Group Draw</button>
+                                )}
+                            </div>
+                        </foreignObject>
+                    </svg>
+                )}
+                {/* Confirm Clear Dialog */}
+                {showConfirmClear && (
+                    <div style={styles.confirmOverlay}>
+                        <div style={styles.confirmModal}>
+                            <h3 style={styles.confirmTitle}>Canvas aufräumen?</h3>
+                            <p style={styles.confirmText}>Alle Gruppen und ungruppierten Nodes werden ausgeblendet. Nodes und Connections bleiben erhalten.</p>
+                            <div style={styles.confirmActions}>
+                                <button style={styles.cancelButton} onClick={() => setShowConfirmClear(false)}>Abbrechen</button>
+                                <button
+                                    style={styles.dangerButton}
+                                    onClick={() => {
+                                        // Alle Gruppen ausblenden + Ungrouped toggle aktivieren
+                                        setGroups(prev => prev.map(g => ({...g, hidden: true})));
+                                        setUngroupedHidden(true);
+                                        localStorage.setItem('layers:ungrouped-hidden', 'true');
+                                        window.dispatchEvent(new CustomEvent('layers:ungrouped-toggle', { detail: { hidden: true } }));
+                                        const selectionService = LogicGraphSelectionService.getInstance();
+                                        selectionService.clearSelection();
+                                        setLayoutRevision(prev => prev + 1);
+                                        setShowConfirmClear(false);
+                                    }}
+                                >
+                                    Ausblenden
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Edit Group Modal */}
+                {editingGroupId && (
+                    <div style={styles.confirmOverlay}>
+                        <div style={styles.confirmModal}>
+                            <h3 style={styles.confirmTitle}>Gruppe bearbeiten</h3>
+                            <div style={{display:'flex', flexDirection:'column', gap:8}}>
+                                <label style={{color:'#ddd', fontSize:12}}>Name
+                                    <input style={styles.textInput as any} value={editGroupDraft.name} onChange={(e)=> setEditGroupDraft(s=>({...s, name:e.target.value}))} />
+                                </label>
+                                <label style={{color:'#ddd', fontSize:12}}>Notiz
+                                    <textarea style={{...(styles.textInput as any), minHeight:80}} value={editGroupDraft.note} onChange={(e)=> setEditGroupDraft(s=>({...s, note:e.target.value}))} />
+                                </label>
+                            </div>
+                            <div style={styles.confirmActions}>
+                                <button style={styles.cancelButton} onClick={()=> setEditingGroupId(null)}>Abbrechen</button>
+                                <button style={styles.dangerButton} onClick={()=>{
+                                    setGroups(gs => gs.map(g => g.id===editingGroupId ? {...g, name: editGroupDraft.name || 'Gruppe', note: editGroupDraft.note }: g));
+                                    setEditingGroupId(null);
+                                }}>Speichern</button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Overlap Message Overlay (non-blocking) */}
+                {overlapMessage.show && (
+                    <div style={styles.overlapOverlay}>
+                        <div style={styles.overlapMessage}>
+                            ⚠️ {overlapMessage.text}
+                        </div>
+                    </div>
+                )}
+            </div>
+        </DebugIdTooltip>
+    );
+};
+
+const styles: { [key: string]: React.CSSProperties } = {
+    graphEditor: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        display: 'flex',
+        flexDirection: 'column',
+        backgroundColor: '#1c1c1c',
+        color: '#ccc',
+    },
+    toolbar: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        padding: '10px 20px',
+        backgroundColor: '#2d2d30',
+        borderBottom: '1px solid #3e3e42',
+        flexShrink: 0,
+    },
+    toolbarLabel: {
+        color: '#ccc',
+        fontSize: '13px',
+        fontWeight: 'bold',
+        marginRight: '10px',
+    },
+    layoutButton: {
+        padding: '6px 12px',
+        backgroundColor: '#0e639c',
+        color: '#fff',
+        border: 'none',
+        borderRadius: '3px',
+        cursor: 'pointer',
+        fontSize: '12px',
+        fontWeight: '500',
+        transition: 'background-color 0.2s',
+    },
+    layoutSelect: {
+        backgroundColor: '#1e1e1e',
+        color: '#fff',
+        border: '1px solid #3e3e42',
+        borderRadius: '3px',
+        padding: '6px 8px',
+        fontSize: '12px'
+    },
+    layoutApplyButton: {
+        padding: '6px 12px',
+        backgroundColor: '#0e639c',
+        color: '#fff',
+        border: 'none',
+        borderRadius: '3px',
+        cursor: 'pointer',
+        fontSize: '12px',
+        fontWeight: '500'
+    },
+    clearButton: {
+        padding: '6px 12px',
+        backgroundColor: '#a10000',
+        color: '#fff',
+        border: 'none',
+        borderRadius: '3px',
+        cursor: 'pointer',
+        fontSize: '12px',
+        fontWeight: '500',
+        marginLeft: 'auto'
+    },
+    canvasContainer: {
+        flex: 1,
+        position: 'relative',
+        overflow: 'hidden',
+    },
+    svgCanvas: {
+        backgroundColor: '#252526',
+        cursor: 'default',
+        width: '100%',
+        height: '100%',
+    },
+    confirmOverlay: {
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: 'rgba(0,0,0,0.55)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 12000
+    },
+    confirmModal: {
+        backgroundColor: '#2d2d30',
+        border: '1px solid #444',
+        borderRadius: '6px',
+        width: '420px',
+        maxWidth: '90%',
+        padding: '24px',
+        boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
+        color: '#ddd',
+        fontSize: '14px'
+    },
+    confirmTitle: {
+        margin: '0 0 12px',
+        fontSize: '16px',
+        fontWeight: 600,
+        color: '#fff'
+    },
+    confirmText: {
+        lineHeight: 1.5,
+        margin: '0 0 20px'
+    },
+    confirmActions: {
+        display: 'flex',
+        gap: '12px',
+        justifyContent: 'flex-end'
+    },
+    cancelButton: {
+        padding: '6px 14px',
+        backgroundColor: '#3e3e42',
+        color: '#fff',
+        border: 'none',
+        borderRadius: '4px',
+        cursor: 'pointer'
+    },
+    dangerButton: {
+        padding: '6px 14px',
+        backgroundColor: '#c62828',
+        color: '#fff',
+        border: 'none',
+        borderRadius: '4px',
+        cursor: 'pointer',
+        fontWeight: 600
+    },
+    toggleLabel: {
+        color: '#ccc',
+        fontSize: '12px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px',
+    },
+    contextMenu: {
+        position: 'relative',
+        backgroundColor: '#2d2d30',
+        border: '1px solid #3e3e42',
+        borderRadius: 6,
+        padding: 8,
+        color: '#ddd',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 6,
+        boxShadow: '0 8px 16px rgba(0,0,0,0.6)'
+    },
+    contextItem: {
+        background: '#3a3a3d',
+        color: '#fff',
+        border: '1px solid #4a4a4e',
+        borderRadius: 4,
+        padding: '6px 8px',
+        cursor: 'pointer',
+        textAlign: 'left',
+        fontSize: 12
+    },
+    textInput: {
+        width: '100%',
+        backgroundColor: '#1e1e1e',
+        color: '#fff',
+        border: '1px solid #3e3e42',
+        borderRadius: '3px',
+        padding: '6px 8px',
+        fontSize: '12px'
+    },
+    layoutDropdown: {
+        position: 'absolute',
+        top: '100%',
+        left: 0,
+        marginTop: 4,
+        backgroundColor: '#2d2d30',
+        border: '1px solid #3e3e42',
+        borderRadius: 4,
+        minWidth: 180,
+        boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
+        zIndex: 10000
+    },
+    layoutDropdownItem: {
+        padding: '8px 12px',
+        color: '#ddd',
+        cursor: 'pointer',
+        fontSize: 12,
+        transition: 'background-color 0.15s'
+    },
+    overlapOverlay: {
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 20000,
+        pointerEvents: 'none' // Non-blocking
+    },
+    overlapMessage: {
+        backgroundColor: 'rgba(220, 38, 38, 0.95)', // Red background
+        color: '#fff',
+        padding: '16px 24px',
+        borderRadius: 8,
+        fontSize: 16,
+        fontWeight: 600,
+        boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8
+    }
+};
+
+export default LogicGraphPanel;
+/**
+ * Selection handlers (lasso and group drawing)
+ */
+function getNodeBounds(node: NodeBase) {
+    const PORT_RADIUS = 8;
+    const PORT_MARGIN_Y = 20;
+    const HEADER_HEIGHT = 30;
+    const nodeWidth = 200;
+    const inputsCount = node.inputs.size;
+    const outputsCount = node.outputs.size;
+    const rows = Math.max(inputsCount, outputsCount);
+    const nodeHeight = HEADER_HEIGHT + rows * (PORT_RADIUS * 2 + PORT_MARGIN_Y);
+    return { x: node.x, y: node.y, width: nodeWidth, height: nodeHeight };
+}

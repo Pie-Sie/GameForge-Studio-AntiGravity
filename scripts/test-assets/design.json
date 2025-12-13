@@ -1,0 +1,35 @@
+{
+  "id": "test-healthbar-design",
+  "name": "TestHealthBar",
+  "layout": [
+    {
+      "id": "section-1",
+      "type": "section",
+      "columns": [
+        {
+          "id": "col-1",
+          "type": "column",
+          "width": 100,
+          "widgets": [
+            {
+              "id": "widget-1",
+              "componentType": "progress-bar",
+              "props": {
+                "label": "HP",
+                "currentValue": 80,
+                "maxValue": 100,
+                "barHeight": 24
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "frameConfig": {
+    "width": 400,
+    "height": 200,
+    "backgroundColor": "#1a1a1a"
+  },
+  "displayMode": "function"
+}

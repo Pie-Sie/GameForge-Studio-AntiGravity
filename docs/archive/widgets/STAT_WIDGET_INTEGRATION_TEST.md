@@ -1,0 +1,1 @@
+(Moved) STAT Widget Integration Test - moved to docs/widgets.

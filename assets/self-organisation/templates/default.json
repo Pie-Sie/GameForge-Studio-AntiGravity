@@ -1,0 +1,149 @@
+{
+  "$schema": "../../../docs/schemas/asset-template.schema.json",
+  "id": "self-organisation-default",
+  "name": "Self Organisation Default Template",
+  "description": "Minimal task management setup with 3 nodes and 3 widgets",
+  "version": "1.0.0",
+  
+  "logicGraph": {
+    "nodes": [
+      {
+        "id": "node-task-create-1",
+        "type": "TaskCreateNode",
+        "label": "Create Task",
+        "position": { "x": 100, "y": 100 },
+        "properties": {
+          "defaultTitle": "New Task",
+          "defaultPriority": "medium",
+          "defaultStatus": "todo"
+        },
+        "ports": {
+          "inputs": [
+            { "id": "title", "label": "Title", "dataType": "string", "value": "" },
+            { "id": "description", "label": "Description", "dataType": "string", "value": "" },
+            { "id": "priority", "label": "Priority", "dataType": "string", "value": "medium" },
+            { "id": "trigger", "label": "Trigger", "dataType": "event" }
+          ],
+          "outputs": [
+            { "id": "taskId", "label": "Task ID", "dataType": "string" },
+            { "id": "created", "label": "Created", "dataType": "event" }
+          ]
+        }
+      },
+      {
+        "id": "node-task-query-1",
+        "type": "TaskQueryNode",
+        "label": "Query Tasks",
+        "position": { "x": 100, "y": 300 },
+        "properties": {
+          "filterStatus": "all",
+          "sortBy": "priority"
+        },
+        "ports": {
+          "inputs": [
+            { "id": "status", "label": "Status Filter", "dataType": "string", "value": "all" },
+            { "id": "priority", "label": "Priority Filter", "dataType": "string", "value": "all" },
+            { "id": "trigger", "label": "Trigger", "dataType": "event" }
+          ],
+          "outputs": [
+            { "id": "tasks", "label": "Tasks", "dataType": "array" },
+            { "id": "count", "label": "Count", "dataType": "number" }
+          ]
+        }
+      },
+      {
+        "id": "node-task-update-1",
+        "type": "TaskUpdateNode",
+        "label": "Update Task",
+        "position": { "x": 400, "y": 200 },
+        "properties": {
+          "autoComplete": false
+        },
+        "ports": {
+          "inputs": [
+            { "id": "taskId", "label": "Task ID", "dataType": "string", "value": "" },
+            { "id": "status", "label": "New Status", "dataType": "string", "value": "" },
+            { "id": "completed", "label": "Completed", "dataType": "boolean", "value": false },
+            { "id": "trigger", "label": "Trigger", "dataType": "event" }
+          ],
+          "outputs": [
+            { "id": "updated", "label": "Updated", "dataType": "event" },
+            { "id": "task", "label": "Task", "dataType": "object" }
+          ]
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "conn-1",
+        "source": "node-task-create-1",
+        "sourcePort": "created",
+        "target": "node-task-query-1",
+        "targetPort": "trigger"
+      }
+    ]
+  },
+  
+  "uiLayout": {
+    "windows": [],
+    "widgets": [
+      {
+        "id": "widget-task-list-1",
+        "type": "task-list-widget",
+        "name": "Task List",
+        "position": { "x": 50, "y": 50 },
+        "size": { "width": 400, "height": 300 },
+        "properties": {
+          "filterStatus": "all",
+          "sortBy": "priority",
+          "showCompleted": true
+        },
+        "style": {
+          "backgroundColor": "#1e1e1e",
+          "border": "1px solid #3e3e42",
+          "borderRadius": "8px"
+        }
+      },
+      {
+        "id": "widget-kanban-1",
+        "type": "kanban-board-widget",
+        "name": "Kanban Board",
+        "position": { "x": 500, "y": 50 },
+        "size": { "width": 600, "height": 400 },
+        "properties": {
+          "columns": ["To Do", "In Progress", "Done"],
+          "cardColor": "#3b82f6"
+        },
+        "style": {
+          "backgroundColor": "#252526",
+          "border": "1px solid #3e3e42",
+          "borderRadius": "8px"
+        }
+      },
+      {
+        "id": "widget-status-1",
+        "type": "task-status-widget",
+        "name": "Task Status",
+        "position": { "x": 50, "y": 400 },
+        "size": { "width": 300, "height": 150 },
+        "properties": {
+          "displayMode": "compact",
+          "showPercentage": true
+        },
+        "style": {
+          "backgroundColor": "#1e1e1e",
+          "border": "1px solid #3e3e42",
+          "borderRadius": "8px"
+        }
+      }
+    ]
+  },
+  
+  "metadata": {
+    "author": "GameForge Studio",
+    "category": "productivity",
+    "tags": ["tasks", "kanban", "minimal"],
+    "createdAt": "2025-12-03T00:00:00.000Z",
+    "lastModified": "2025-12-03T00:00:00.000Z"
+  }
+}

@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Erstelle eine `docker-compose.yml`-Datei im Stammverzeichnis des Projekts. Diese Datei soll den offiziellen Appwrite-Stack (Appwrite, MariaDB, Redis, etc.) definieren. Verwende die von Appwrite empfohlenen Konfigurationen für eine lokale Entwicklungsumgebung. Füge Kommentare hinzu, die die wichtigsten Umgebungsvariablen und deren Zweck erklären."

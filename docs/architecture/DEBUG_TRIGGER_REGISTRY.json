@@ -1,0 +1,1162 @@
+{
+  "$schema": "DEBUG_TRIGGER_REGISTRY",
+  "version": "2.7.0",
+  "last_updated": "2025-12-13",
+  "description": "Vollständige Liste aller Debug-Services und Commands für GameForge Studio (Phase 0.9.11 - Complete Consolidation mit allen 116 Services + Admin Panel Fixes + StatManager Orchestrator Services + Asset Management System Phase 1.5.6 + Multi-Database System Phase 1.5.9 + Database Editor Phase 1.5.10 + Launcher-Only Enforcement Phase 1.5.11 + Drop System Phase 2.2.1-2.3.1)",
+  "statistics": {
+    "totalServices": 151,
+    "totalDebugFlags": 151,
+    "totalTriggerCommands": 4,
+    "categories": {
+      "ecs_core_services": 11,
+      "graph_engine_services": 12,
+      "graph_nodes": 18,
+      "core_services": 20,
+      "ui_components": 25,
+      "debug_services": 11,
+      "data_services": 7,
+      "rendering_services": 3,
+      "library_services": 19,
+      "server_services": 3,
+      "react_hooks": 8,
+      "utility_services": 10
+    }
+  },
+  "recentChanges": {
+    "2025-12-13": [
+      "CreateDropTableNode: Production node with Appwrite DB integration (Phase 2.3.1)",
+      "Drop System: Schema validators (Phase 2.2.1) + Node implementation (Phase 2.3.1)",
+      "Dataflow Debug Trigger: create-drop-table-node (Admin Panel only, no window.__DEBUG flags)"
+    ],
+    "2025-12-06": [
+      "LauncherAuthService: Launcher-Only Enforcement HYBRID (Context Check + JWT) (Phase 1.5.11)",
+      "LauncherContextProvider: React Context für Launcher Auth State (Phase 1.5.11)",
+      "LauncherBlockedScreen: Fullscreen Error Screen für direkten Template-Start (Phase 1.5.11)",
+      "Launcher Types: LaunchToken, LaunchTokenClaims, LauncherContextError Interfaces (Phase 1.5.11)",
+      "Server API: POST /api/validate-launch, POST /api/refresh-launch-token (Phase 1.5.11)",
+      "Debug Flag: window.__DEBUG_LAUNCHER_AUTH__",
+      "Trigger Flag: window.__TRIGGER_LAUNCHER_AUTH__",
+      "Debug Flag: window.__DEBUG_LAUNCHER_CONTEXT__",
+      "Trigger Flag: window.__TRIGGER_LAUNCHER_CONTEXT__",
+      "Debug Flag: window.__DEBUG_LAUNCHER_BLOCKED_SCREEN__",
+      "Trigger Flag: window.__TRIGGER_LAUNCHER_BLOCKED_SCREEN__",
+      "DatabaseConfigService: Multi-Database Configuration System (Phase 1.5.9)",
+      "DatabaseWizard: 4-Step Wizard für DB-Setup (Phase 1.5.9)",
+      "SchemaAnalyzerService: Node-Referenz Analyse für DB-Felder (Phase 1.5.10)",
+      "DatabaseEditor: Visueller Datenbank-Editor mit Collection/Schema/Referenzen (Phase 1.5.10)",
+      "Debug Flag: window.__DEBUG_DATABASE_CONFIG_SERVICE__",
+      "Trigger Flag: window.__TRIGGER_DATABASE_CONFIG_SERVICE__",
+      "Debug Flag: window.__DEBUG_DATABASE_WIZARD__",
+      "Trigger Flag: window.__TRIGGER_DATABASE_WIZARD__",
+      "Debug Flag: window.__DEBUG_SCHEMA_ANALYZER__",
+      "Trigger Flag: window.__TRIGGER_SCHEMA_ANALYZER__",
+      "Debug Flag: window.__DEBUG_DATABASE_EDITOR__",
+      "Trigger Flag: window.__TRIGGER_DATABASE_EDITOR__"
+    ],
+    "2025-12-05": [
+      "MainViewTabs Component: Editor Tab Visibility System mit 6s Auto-Trigger",
+      "EditorVisibilityService: Role + Asset based editor visibility",
+      "Debug Flag: window.__DEBUG_MAIN_VIEW_TABS__ (planned)",
+      "AssetManagerService: Load/Unload/Save mit EventBus Integration (Phase 1.5.6)",
+      "Debug Flag: window.__DEBUG_ASSET_MANAGER__",
+      "Trigger Flag: window.__TRIGGER_ASSET_MANAGER__"
+    ],
+    "2025-12-03": [
+      "AssetManagerService: Single Asset Mode (nur 1 Projekt aktiv)",
+      "LibraryPanel: RMB Context Menu für Widget Category Change (SuperAdmin)",
+      "AdminWidgetsPanel: Duplikat-Filter, Category-Only Save",
+      "cleanup-duplicate-widgets.ts: Interaktives Cleanup Script"
+    ]
+  },
+  "debug_modules": {
+    "DataflowDebugging": {
+      "description": "Zentrale Registry aller Debug-Services mit Trigger-Support",
+      "ecs_core_services": {
+        "ecs-entity-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-entity-manager')",
+          "expected_log": "[EntityManager] 🎯 One-shot triggered",
+          "description": "EntityManager - src/core/ecs/EntityManager.ts"
+        },
+        "ecs-component-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-component-manager')",
+          "expected_log": "[ComponentManager] 🎯 One-shot triggered",
+          "description": "ComponentManager - src/core/ecs/ComponentManager.ts"
+        },
+        "ecs-stat-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-stat-manager')",
+          "expected_log": "[StatManager] 🎯 One-shot triggered",
+          "description": "StatManager - src/core/ecs/StatManager.ts"
+        },
+        "ecs-relation-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-relation-manager')",
+          "expected_log": "[RelationManager] 🎯 One-shot triggered",
+          "description": "RelationManager - src/core/ecs/RelationManager.ts"
+        },
+        "ecs-template-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-template-manager')",
+          "expected_log": "[TemplateManager] 🎯 One-shot triggered",
+          "description": "TemplateManager - src/core/ecs/TemplateManager.ts"
+        },
+        "ecs-event-bus": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-event-bus')",
+          "expected_log": "[EventBus] 🎯 One-shot triggered",
+          "description": "EventBus - src/core/ecs/EventBus.ts"
+        },
+        "ecs-world": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-world')",
+          "expected_log": "[World] 🎯 One-shot triggered",
+          "description": "World - src/core/ecs/World.ts"
+        },
+        "ecs-system-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-system-manager')",
+          "expected_log": "[SystemManager] 🎯 One-shot triggered",
+          "description": "SystemManager - src/core/ecs/SystemManager.ts"
+        },
+        "ecs-stat-persistence": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-stat-persistence')",
+          "expected_log": "[StatPersistence] 🎯 TRIGGERED - Current State:",
+          "description": "StatPersistenceService - src/core/ecs/services/StatPersistenceService.ts",
+          "example_flow": "DB health check (listDocuments STAT_SCHEMAS limit 1)"
+        },
+        "ecs-stat-cache": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-stat-cache')",
+          "expected_log": "[StatCache] 🎯 TRIGGERED - Module State:",
+          "description": "StatCache - src/core/ecs/cache/StatCache.ts",
+          "example_flow": "Cache stats: size, maxSize, hitRate"
+        },
+        "ecs-stat-calculator": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ecs-stat-calculator')",
+          "expected_log": "[StatCalculator] 🎯 TRIGGERED - Static Class Info:",
+          "description": "StatCalculator - src/core/ecs/logic/StatCalculator.ts",
+          "example_flow": "Pure function class (stateless), calculation demo"
+        }
+      },
+      "graph_engine_services": {
+        "lg-group-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-group-service')",
+          "expected_log": "[LGGroup] 🎯 One-shot triggered",
+          "description": "LogicGraphGroupService - src/core/services/logicgraph/LogicGraphGroupService.ts"
+        },
+        "lg-drag-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-drag-service')",
+          "expected_log": "[LGDrag] 🎯 One-shot triggered",
+          "description": "LogicGraphDragService - src/core/services/logicgraph/LogicGraphDragService.ts"
+        },
+        "lg-lifecycle-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-lifecycle-manager')",
+          "expected_log": "[LGLifecycle] 🎯 One-shot triggered",
+          "description": "ServiceLifecycleManager - src/core/services/logicgraph/ServiceLifecycleManager.ts"
+        },
+        "lg-canvas-session": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-canvas-session')",
+          "expected_log": "[CanvasSession] 🎯 One-shot triggered",
+          "description": "CanvasSessionService - src/core/services/logicgraph/CanvasSessionService.ts"
+        },
+        "lg-persistence": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-persistence')",
+          "expected_log": "[LGPersistence] 🎯 One-shot triggered",
+          "description": "LogicGraphPersistenceService - src/core/services/logicgraph/LogicGraphPersistenceService.ts"
+        },
+        "lg-connection-validator": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-connection-validator')",
+          "expected_log": "[LGConnectionValidator] 🎯 One-shot triggered",
+          "description": "LogicGraphConnectionValidator - src/core/services/logicgraph/LogicGraphConnectionValidator.ts"
+        },
+        "lg-zoom-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-zoom-service')",
+          "expected_log": "[LGZoom] 🎯 One-shot triggered",
+          "description": "LogicGraphZoomService - src/core/services/logicgraph/LogicGraphZoomService.ts"
+        },
+        "lg-selection-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-selection-service')",
+          "expected_log": "[LGSelection] 🎯 One-shot triggered",
+          "description": "LogicGraphSelectionService - src/core/services/logicgraph/LogicGraphSelectionService.ts"
+        },
+        "lg-node-creation": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-node-creation')",
+          "expected_log": "[NodeCreation] 🎯 One-shot triggered",
+          "description": "NodeCreationService - src/core/services/logicgraph/NodeCreationService.ts"
+        },
+        "lg-layer-library": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-layer-library')",
+          "expected_log": "[LayerLibrary] 🎯 One-shot triggered",
+          "description": "LayerLibraryService - src/core/services/logicgraph/LayerLibraryService.ts"
+        },
+        "lg-collision-detection": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-collision-detection')",
+          "expected_log": "[CollisionDetection] 🎯 One-shot triggered",
+          "description": "CollisionDetectionService - src/core/services/logicgraph/CollisionDetectionService.ts"
+        },
+        "lg-group-bounds": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-group-bounds')",
+          "expected_log": "[GroupBounds] 🎯 One-shot triggered",
+          "description": "GroupBoundsService - src/core/services/logicgraph/GroupBoundsService.ts"
+        }
+      },
+      "graph_nodes": {
+        "node-on-keypress-event": {
+          "trigger_command": "window.__DEBUG_NODE_KEYPRESS__ = true",
+          "expected_log": "[OnKeyPressEventNode] Key pressed: X",
+          "description": "OnKeyPressEventNode - src/core/graph/nodes/OnKeyPressEventNode.ts"
+        },
+        "node-on-collision-event": {
+          "trigger_command": "window.__DEBUG_NODE_COLLISION__ = true",
+          "expected_log": "[OnCollisionEventNode] Collision: A ↔ B",
+          "description": "OnCollisionEventNode - src/core/graph/nodes/OnCollisionEventNode.ts"
+        },
+        "node-set-component-value": {
+          "trigger_command": "window.__DEBUG_NODE_SET_COMPONENT__ = true",
+          "expected_log": "[SetComponentValueNode] Entity: X",
+          "description": "SetComponentValueNode - src/core/graph/nodes/SetComponentValueNode.ts"
+        },
+        "node-modify-health-action": {
+          "trigger_command": "window.__DEBUG_NODE_MODIFY_HEALTH__ = true",
+          "expected_log": "[ModifyHealthActionNode] Entity X Health: Y",
+          "description": "ModifyHealthActionNode - src/core/graph/nodes/ModifyHealthActionNode.ts"
+        },
+        "node-destroy-entity-action": {
+          "trigger_command": "window.__DEBUG_NODE_DESTROY_ENTITY__ = true",
+          "expected_log": "[DestroyEntityActionNode] Destroying: X",
+          "description": "DestroyEntityActionNode - src/core/graph/nodes/DestroyEntityActionNode.ts"
+        },
+        "node-create-entity-action": {
+          "trigger_command": "window.__DEBUG_NODE_CREATE_ENTITY__ = true",
+          "expected_log": "[CreateEntityActionNode] Template: X, Pos: Y",
+          "description": "CreateEntityActionNode - src/core/graph/nodes/CreateEntityActionNode.ts"
+        },
+        "node-ifelse": {
+          "trigger_command": "window.__DEBUG_NODE_IFELSE__ = true",
+          "expected_log": "[IfElseNode] Condition: X",
+          "description": "IfElseNode - src/core/graph/nodes/IfElseNode.ts"
+        },
+        "node-check-collision": {
+          "trigger_command": "window.__DEBUG_NODE_CHECK_COLLISION__ = true",
+          "expected_log": "[CheckCollisionNode] BoxA: {x,y,w,h}, BoxB: {x,y,w,h}",
+          "description": "CheckCollisionNode - src/core/graph/nodes/CheckCollisionNode.ts"
+        },
+        "node-calculate-stat": {
+          "trigger_command": "window.__DEBUG_NODE_CALCULATE_STAT__ = true",
+          "expected_log": "[CalculateStatNode] Base:75, Max:100, Mod:+10",
+          "description": "CalculateStatNode - src/core/graph/nodes/CalculateStatNode.ts"
+        },
+        "node-single-value": {
+          "trigger_command": "window.__DEBUG_NODE_SINGLE_VALUE__ = true",
+          "expected_log": "[SingleValueNode] modId:X, entityId:Y, statKey:Z",
+          "description": "SingleValueNode - src/core/graph/nodes/value/SingleValueNode.ts"
+        },
+        "node-set-stat": {
+          "trigger_command": "window.__DEBUG_NODE_SET_STAT__ = true",
+          "expected_log": "[SetStatNode] Setting statKey to value: X",
+          "description": "SetStatNode - src/core/graph/nodes/value/SetStatNode.ts"
+        },
+        "node-multi-value": {
+          "trigger_command": "window.__DEBUG_NODE_MULTI_VALUE__ = true",
+          "expected_log": "[MultiValueNode] Loading 3 stats",
+          "description": "MultiValueNode - src/core/graph/nodes/value/MultiValueNode.ts"
+        },
+        "node-add": {
+          "trigger_command": "window.__DEBUG_NODE_ADD__ = true",
+          "expected_log": "[AddNode] A=5, B=10",
+          "description": "AddNode - src/core/graph/nodes/AddNode.ts"
+        },
+        "node-counter": {
+          "trigger_command": "window.__DEBUG_NODE_COUNTER__ = true",
+          "expected_log": "[CounterNode] Action: increment",
+          "description": "CounterNode - src/core/graph/nodes/CounterNode.ts"
+        },
+        "node-get-component-value": {
+          "trigger_command": "window.__DEBUG_NODE_GET_COMPONENT_VALUE__ = true",
+          "expected_log": "[GetComponentValueNode] Entity:X, Component:Y, Property:Z",
+          "description": "GetComponentValueNode - src/core/graph/nodes/GetComponentValueNode.ts"
+        },
+        "create-drop-table-node": {
+          "trigger_command": "window.DataflowRegistry.triggerService('create-drop-table-node')",
+          "expected_log": "[CreateDropTableNode] 🎯 TRIGGERED - State Snapshot:",
+          "description": "CreateDropTableNode - src/core/graph/nodes/drop/CreateDropTableNode.ts (Phase 2.3.1)",
+          "note": "Production node with Appwrite DB integration, uses DropTable schema validators from Phase 2.2.1"
+        },
+        "node-get-max-health": {
+          "trigger_command": "window.__DEBUG_NODE_GET_MAX_HEALTH__ = true",
+          "expected_log": "[GetMaxHealthNode] EntityId: X",
+          "description": "GetMaxHealthNode - src/core/logic/nodes/data/GetMaxHealthNode.ts"
+        },
+        "node-get-current-health": {
+          "trigger_command": "window.__DEBUG_NODE_GET_CURRENT_HEALTH__ = true",
+          "expected_log": "[GetCurrentHealthNode] EntityId: X",
+          "description": "GetCurrentHealthNode - src/core/logic/nodes/data/GetCurrentHealthNode.ts"
+        },
+        "node-create-drop-table": {
+          "trigger_command": "window.__DEBUG_NODE_DROP__ = true",
+          "expected_log": "[CreateDropTableNode] Step 1: Validating inputs",
+          "description": "CreateDropTableNode - src/core/graph/nodes/drop/CreateDropTableNode.ts (Phase 2.3.1)"
+        },
+        "node-roll-drop": {
+          "trigger_command": "window.__DEBUG_NODE_DROP__ = true",
+          "expected_log": "[RollDropNode] Step 1: Validating tableId",
+          "description": "RollDropNode - src/core/graph/nodes/drop/RollDropNode.ts (Phase 2.3.2)"
+        },
+        "node-send-reward-to-launcher": {
+          "trigger_command": "window.__DEBUG_NODE_DROP__ = true",
+          "expected_log": "[SendRewardToLauncherNode] Step 1: Validating reward",
+          "description": "SendRewardToLauncherNode - src/core/graph/nodes/drop/SendRewardToLauncherNode.ts (Phase 2.3.3)"
+        }
+      },
+      "core_services": {
+        "asset-registry": {
+          "trigger_command": "window.DataflowRegistry.triggerService('asset-registry')",
+          "expected_log": "[AssetRegistry] 🎯 One-shot triggered",
+          "description": "AssetRegistryService - src/core/services/AssetRegistryService.ts"
+        },
+        "graph-layout": {
+          "trigger_command": "window.DataflowRegistry.triggerService('graph-layout')",
+          "expected_log": "[GraphLayout] 🎯 One-shot triggered",
+          "description": "GraphLayoutService - src/core/services/GraphLayoutService.ts"
+        },
+        "widget-manifest": {
+          "trigger_command": "window.DataflowRegistry.triggerService('widget-manifest')",
+          "expected_log": "[WidgetManifest] 🎯 One-shot triggered",
+          "description": "WidgetManifestService - src/core/services/WidgetManifestService.ts"
+        },
+        "animation-property": {
+          "trigger_command": "window.DataflowRegistry.triggerService('animation-property')",
+          "expected_log": "[AnimationProperty] 🎯 One-shot triggered",
+          "description": "AnimationPropertyService - src/core/services/AnimationPropertyService.ts"
+        },
+        "font-property": {
+          "trigger_command": "window.DataflowRegistry.triggerService('font-property')",
+          "expected_log": "[FontProperty] 🎯 One-shot triggered",
+          "description": "FontPropertyService - src/core/services/FontPropertyService.ts"
+        },
+        "connection-validator": {
+          "trigger_command": "window.DataflowRegistry.triggerService('connection-validator')",
+          "expected_log": "[ConnectionValidator] 🎯 One-shot triggered",
+          "description": "ConnectionValidator - src/core/services/ConnectionValidator.ts"
+        },
+        "hover-property": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hover-property')",
+          "expected_log": "[HoverProperty] 🎯 One-shot triggered",
+          "description": "HoverPropertyService - src/core/services/HoverPropertyService.ts"
+        },
+        "widget-export": {
+          "trigger_command": "window.DataflowRegistry.triggerService('widget-export')",
+          "expected_log": "[WidgetExport] 🎯 One-shot triggered",
+          "description": "WidgetExportService - src/core/services/WidgetExportService.ts"
+        },
+        "spacing-property": {
+          "trigger_command": "window.DataflowRegistry.triggerService('spacing-property')",
+          "expected_log": "[SpacingProperty] 🎯 One-shot triggered",
+          "description": "SpacingPropertyService - src/core/services/SpacingPropertyService.ts"
+        },
+        "node-property-template": {
+          "trigger_command": "window.DataflowRegistry.triggerService('node-property-template')",
+          "expected_log": "[NodePropertyTemplate] 🎯 One-shot triggered",
+          "description": "NodePropertyTemplateService - src/core/services/NodePropertyTemplateService.ts"
+        },
+        "widget-style": {
+          "trigger_command": "window.DataflowRegistry.triggerService('widget-style')",
+          "expected_log": "[WidgetStyle] 🎯 One-shot triggered",
+          "description": "widgetStyleService - src/core/services/widgetStyleService.ts"
+        },
+        "color-property": {
+          "trigger_command": "window.DataflowRegistry.triggerService('color-property')",
+          "expected_log": "[ColorProperty] 🎯 One-shot triggered",
+          "description": "ColorPropertyService - src/core/services/ColorPropertyService.ts"
+        },
+        "asset-import": {
+          "trigger_command": "window.DataflowRegistry.triggerService('asset-import')",
+          "expected_log": "[AssetImport] 🎯 One-shot triggered",
+          "description": "AssetImportService - src/core/services/AssetImportService.ts"
+        },
+        "asset-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('asset-manager')",
+          "expected_log": "[AssetManager] 🎯 TRIGGERED - State:",
+          "description": "AssetManagerService - src/core/services/AssetManagerService.ts",
+          "debug_flag": "window.__DEBUG_ASSET_MANAGER__",
+          "trigger_flag": "window.__TRIGGER_ASSET_MANAGER__",
+          "example_flow": "Load/Unload Asset, lists loaded assets count and available assets",
+          "eventbus_events": ["asset:loaded", "asset:saved", "asset:unloaded"],
+          "phase": "1.5.6"
+        },
+        "drop-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('drop-manager')",
+          "expected_log": "[drop-manager] 🎯 TRIGGERED - State Snapshot:",
+          "description": "DropManager - src/core/drop/DropManager.ts | DropTable Schema - src/core/data/schema/DropTable.ts",
+          "debug_flag": "window.__DEBUG_DROP_MANAGER__",
+          "trigger_flag": "window.__TRIGGER_DROP_MANAGER__",
+          "example_flow": "Publishes drop:roll-requested and drop:roll-completed events with weighted roll result. Schema validators ensure data integrity before DB writes.",
+          "eventbus_events": ["drop:roll-requested", "drop:roll-completed"],
+          "schema_validators": [
+            "validateDropEntry",
+            "validateDropTableDocument",
+            "validateLauncherDropRuleDocument"
+          ],
+          "phase": "2.1 (Events), 2.2.1 (Schema)"
+        },
+        "database-context-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('database-context-manager')",
+          "expected_log": "[DatabaseContext] 🎯 TRIGGERED - Snapshot:",
+          "description": "DatabaseContextManager - src/core/services/DatabaseContextManager.ts",
+          "debug_flag": "window.__DEBUG_DATABASE_CONTEXT__",
+          "trigger_flag": "window.__TRIGGER_DATABASE_CONTEXT__",
+          "example_flow": "Resolve active DB config, adapter selection, snapshot shows databaseId and type",
+          "phase": "1.5.9"
+        },
+        "border-property": {
+          "trigger_command": "window.DataflowRegistry.triggerService('border-property')",
+          "expected_log": "[BorderProperty] 🎯 One-shot triggered",
+          "description": "BorderPropertyService - src/core/services/BorderPropertyService.ts"
+        },
+        "node-registry": {
+          "trigger_command": "window.DataflowRegistry.triggerService('node-registry')",
+          "expected_log": "[NodeRegistry] 🎯 One-shot triggered",
+          "description": "NodeRegistry - src/core/services/NodeRegistry.ts"
+        },
+        "widget-registry": {
+          "trigger_command": "window.DataflowRegistry.triggerService('widget-registry')",
+          "expected_log": "[WidgetRegistry] 🎯 One-shot triggered",
+          "description": "WidgetRegistry - src/core/services/WidgetRegistry.ts"
+        },
+        "window-definition": {
+          "trigger_command": "window.DataflowRegistry.triggerService('window-definition')",
+          "expected_log": "[WindowDefinitionService] 🎯 One-shot triggered",
+          "description": "WindowDefinitionService - src/core/services/WindowDefinitionService.ts"
+        },
+        "user-session": {
+          "trigger_command": "window.DataflowRegistry.triggerService('user-session')",
+          "expected_log": "[UserSession] 🎯 TRIGGERED - State:",
+          "description": "UserSessionService - src/core/services/UserSessionService.ts",
+          "debug_flag": "window.__DEBUG_USER_SESSION__",
+          "trigger_flag": "window.__TRIGGER_USER_SESSION__",
+          "example_flow": "User login/logout, user-specific localStorage keys",
+          "phase": "1.5.9-BugFix"
+        },
+        "editor-visibility": {
+          "trigger_command": "window.DataflowRegistry.triggerService('editor-visibility')",
+          "expected_log": "[EditorVisibility] 🎯 TRIGGERED - State:",
+          "description": "EditorVisibilityService - src/core/services/EditorVisibilityService.ts",
+          "debug_flag": "window.__DEBUG_EDITOR_VISIBILITY__",
+          "trigger_flag": "window.__TRIGGER_EDITOR_VISIBILITY__",
+          "example_flow": "Role + Asset based editor visibility",
+          "eventbus_events": ["editor:visibility:changed"],
+          "phase": "1.5.9-BugFix"
+        },
+        "admin-permissions": {
+          "trigger_command": "window.DataflowRegistry.triggerService('admin-permissions')",
+          "expected_log": "[AdminPermissions] 🎯 TRIGGERED - State:",
+          "description": "AdminPermissionsService - src/core/services/AdminPermissionsService.ts",
+          "debug_flag": "window.__DEBUG_ADMIN_PERMISSIONS__",
+          "trigger_flag": "window.__TRIGGER_ADMIN_PERMISSIONS__",
+          "example_flow": "Permission delegation for Template-Admins, UI element visibility",
+          "phase": "1.5.8"
+        },
+        "launcher-auth-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('launcher-auth-service')",
+          "expected_log": "[launcher-auth-service] 🎯 TRIGGERED - State Snapshot:",
+          "description": "LauncherAuthService - src/core/services/LauncherAuthService.ts",
+          "debug_flag": "window.__DEBUG_LAUNCHER_AUTH__",
+          "trigger_flag": "window.__TRIGGER_LAUNCHER_AUTH__",
+          "example_flow": "Layer 1: Context Check (window.opener + launchToken), Layer 2: JWT Validation, Token Refresh",
+          "eventbus_events": ["launcher:auth:initialized", "launcher:auth:success", "launcher:auth:failed", "launcher:auth:expired"],
+          "phase": "1.5.11"
+        },
+        "end-user-view": {
+          "trigger_command": "window.DataflowRegistry.triggerService('end-user-view')",
+          "expected_log": "[EndUserView] 🎯 TRIGGERED - End-User Template View",
+          "description": "EndUserView - src/core/ui/EndUserView.tsx",
+          "example_flow": "Shows only default template for end-users without system access",
+          "phase": "1.5.9-Roles"
+        }
+      },
+      "ui_components": {
+        "main-view-tabs": {
+          "trigger_command": "window.DataflowRegistry.triggerService('main-view-tabs')",
+          "expected_log": "[MainViewTabs] 🎯 AUTO-TRIGGER (6s): MainViewTabs Debug",
+          "description": "MainViewTabs Component - index.tsx",
+          "debug_flag": "window.__DEBUG_MAIN_VIEW_TABS__ (planned)",
+          "auto_trigger": "6s after app load",
+          "example_flow": "User login → Role detection → EditorVisibilityService → Tab filtering → Render tabs",
+          "expected_logs": [
+            "[MainViewTabs] 🔍 RENDER - v4.2.1 [CACHE-BUSTED]",
+            "[MainViewTabs] 🔍 useEffect TRIGGERED [v4.2.1]",
+            "[EditorVisibility] 🔍 loadRoleVisibility START [v4.2.1]",
+            "🎯 AUTO-TRIGGER (6s): MainViewTabs Debug"
+          ],
+          "eventbus_events": ["editor:visibility:changed"],
+          "phase": "1.5.10"
+        },
+        "editor-visibility-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('editor-visibility')",
+          "expected_log": "[EditorVisibility] 🎯 TRIGGERED - State:",
+          "description": "EditorVisibilityService - src/core/services/EditorVisibilityService.ts",
+          "debug_flag": "window.__DEBUG_EDITOR_VISIBILITY__",
+          "trigger_flag": "window.__TRIGGER_EDITOR_VISIBILITY__",
+          "example_flow": "Combines role-based + asset-based visibility → getCombinedVisibility()",
+          "expected_logs": [
+            "[EditorVisibility] 🔍 loadRoleVisibility START",
+            "[EditorVisibility] 🔍 DB Response",
+            "[EditorVisibility] 🔍 Found Config for {role}",
+            "[EditorVisibility] ✅ Using config from DB / Fallback visibility set"
+          ],
+          "eventbus_events": ["editor:visibility:changed"],
+          "phase": "1.5.10"
+        },
+        "database-config-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('database-config-service')",
+          "expected_log": "[DatabaseConfigService] 🎯 TRIGGERED - Configs:",
+          "description": "DatabaseConfigService - src/core/services/DatabaseConfigService.ts",
+          "debug_flag": "window.__DEBUG_DATABASE_CONFIG_SERVICE__",
+          "trigger_flag": "window.__TRIGGER_DATABASE_CONFIG_SERVICE__",
+          "example_flow": "Template Admin creates DB config → saveConfig() → localStorage → testConnection()",
+          "expected_logs": [
+            "[DatabaseConfigService] 🔍 saveConfig START",
+            "[DatabaseConfigService] 🔍 Saved config {id}",
+            "[DatabaseConfigService] 🔍 testConnection START for {type}",
+            "[DatabaseConfigService] ✅ Connection successful / ❌ Connection failed"
+          ],
+          "phase": "1.5.9"
+        },
+        "database-wizard": {
+          "trigger_command": "window.DataflowRegistry.triggerService('database-wizard')",
+          "expected_log": "[DatabaseWizard] 🎯 TRIGGERED - Step:",
+          "description": "DatabaseWizard - src/core/ui/dialogs/DatabaseWizard.tsx",
+          "debug_flag": "window.__DEBUG_DATABASE_WIZARD__",
+          "trigger_flag": "window.__TRIGGER_DATABASE_WIZARD__",
+          "example_flow": "Step 1: Select DB Type → Step 2: Enter Credentials → Step 3: Test → Step 4: Save",
+          "expected_logs": [
+            "[DatabaseWizard] 🔍 Step 1: DB Type Selection",
+            "[DatabaseWizard] 🔍 Step 2: Credentials Entry",
+            "[DatabaseWizard] 🔍 Step 3: Testing Connection",
+            "[DatabaseWizard] ✅ Connection Test Success / ❌ Failed"
+          ],
+          "phase": "1.5.9"
+        },
+        "schema-analyzer": {
+          "trigger_command": "window.DataflowRegistry.triggerService('schema-analyzer')",
+          "expected_log": "[SchemaAnalyzer] 🎯 DATAFLOW TRIGGER",
+          "description": "SchemaAnalyzerService - src/core/services/SchemaAnalyzerService.ts",
+          "debug_flag": "window.__DEBUG_SCHEMA_ANALYZER__",
+          "trigger_flag": "window.__TRIGGER_SCHEMA_ANALYZER__",
+          "example_flow": "Analyze Logic Graph → Extract Collections & Fields → Map Nodes to DB Operations → getFieldUsage()",
+          "expected_logs": [
+            "[SchemaAnalyzer] Starting analysis...",
+            "[SchemaAnalyzer] Analyzing node: {nodeId, nodeType, operation, collection, fields}",
+            "[SchemaAnalyzer] Registered field usage: {collection, field, operation, nodeId}",
+            "[SchemaAnalyzer] ✅ Analysis complete: {collections, nodeReferences, timestamp}"
+          ],
+          "phase": "1.5.10"
+        },
+        "database-editor": {
+          "trigger_command": "window.DataflowRegistry.triggerService('database-editor')",
+          "expected_log": "[DatabaseEditor] 🎯 DATAFLOW TRIGGER",
+          "description": "DatabaseEditor - src/core/ui/editors/DatabaseEditor.tsx",
+          "debug_flag": "window.__DEBUG_DATABASE_EDITOR__",
+          "trigger_flag": "window.__TRIGGER_DATABASE_EDITOR__",
+          "example_flow": "Select Collection → Load Schema → Select Field → Show Node References",
+          "expected_logs": [
+            "[DatabaseEditor] Collection selected: {collection}",
+            "[DatabaseEditor] Loading schema for: {collection}",
+            "[DatabaseEditor] Field selected: {field}",
+            "[DatabaseEditor] 📊 CURRENT STATE: {collections, selectedCollection, selectedField}"
+          ],
+          "phase": "1.5.10"
+        },
+        "layers-panel-state": {
+          "trigger_command": "window.DataflowRegistry.triggerService('layers-panel-state')",
+          "expected_log": "[LayersPanelState] 🎯 One-shot triggered",
+          "description": "LayersPanelStateService - src/core/services/ui/LayersPanelStateService.ts"
+        },
+        "layers-panel-actions": {
+          "trigger_command": "window.DataflowRegistry.triggerService('layers-panel-actions')",
+          "expected_log": "[LayersPanelActions] 🎯 One-shot triggered",
+          "description": "LayersPanelActionsService - src/core/services/ui/LayersPanelActionsService.ts"
+        },
+        "group-context-menu": {
+          "trigger_command": "window.DataflowRegistry.triggerService('group-context-menu')",
+          "expected_log": "[GroupContextMenu] 🎯 One-shot triggered",
+          "description": "GroupContextMenuService - src/core/services/ui/GroupContextMenuService.ts"
+        },
+        "layers-panel-computation": {
+          "trigger_command": "window.DataflowRegistry.triggerService('layers-panel-computation')",
+          "expected_log": "[LayersPanelComputation] 🎯 One-shot triggered",
+          "description": "LayersPanelComputationService - src/core/services/ui/LayersPanelComputationService.ts"
+        },
+        "system-debug-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('system-debug-panel')",
+          "expected_log": "[SystemDebugPanel] 🎯 One-shot triggered",
+          "description": "SystemDebugPanel - src/core/ui/debug/SystemDebugPanel.tsx"
+        },
+        "template-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('template-manager')",
+          "expected_log": "[TemplateManager] 🎯 One-shot triggered",
+          "description": "TemplateManager - src/core/ui/admin/TemplateManager.tsx"
+        },
+        "ui-editor-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ui-editor-panel')",
+          "expected_log": "[UIEditorPanel] 🎯 One-shot triggered",
+          "description": "UIEditorPanel - src/core/ui/UIEditorPanel.tsx"
+        },
+        "library-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('library-panel')",
+          "expected_log": "[LibraryPanel] 🎯 One-shot triggered",
+          "description": "LibraryPanel - src/core/ui/LibraryPanel.tsx"
+        },
+        "extended-properties-modal": {
+          "trigger_command": "window.DataflowRegistry.triggerService('extended-properties-modal')",
+          "expected_log": "[ExtendedProperties] 🎯 One-shot triggered",
+          "description": "ExtendedPropertiesModal - src/core/ui/modals/ExtendedPropertiesModal.tsx"
+        },
+        "logic-graph-lifecycle": {
+          "trigger_command": "window.DataflowRegistry.triggerService('logic-graph-lifecycle')",
+          "expected_log": "[LGLifecycleHook] 🎯 One-shot triggered",
+          "description": "useLogicGraphLifecycle - src/core/ui/logic-graph/hooks/useLogicGraphLifecycle.ts"
+        },
+        "logic-graph-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('logic-graph-panel')",
+          "expected_log": "[LogicGraphPanel] 🎯 One-shot triggered",
+          "description": "LogicGraphPanel - src/core/ui/LogicGraphPanel.tsx"
+        },
+        "window-editor-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('window-editor-panel')",
+          "expected_log": "[WindowEditorPanel] 🎯 One-shot triggered",
+          "description": "WindowEditorPanel - src/core/ui/WindowEditorPanel.tsx"
+        },
+        "admin-widgets-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('admin-widgets-panel')",
+          "expected_log": "[AdminWidgetsPanel] 🎯 One-shot triggered",
+          "description": "AdminWidgetsPanel - src/core/ui/admin/AdminWidgetsPanel.tsx"
+        },
+        "label-widget": {
+          "trigger_command": "window.DataflowRegistry.triggerService('label-widget')",
+          "expected_log": "[LabelWidget] 🎯 One-shot triggered",
+          "description": "LabelWidget - src/core/ui/widgets/LabelWidget.tsx"
+        },
+        "layers-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('layers-panel')",
+          "expected_log": "[LayersPanel] 🎯 One-shot triggered",
+          "description": "LayersPanel - src/core/ui/LayersPanel.tsx"
+        },
+        "toolbar": {
+          "trigger_command": "window.DataflowRegistry.triggerService('toolbar')",
+          "expected_log": "[Toolbar] 🎯 One-shot triggered",
+          "description": "Toolbar - src/core/ui/Toolbar.tsx"
+        },
+        "lg-dialogs": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-dialogs')",
+          "expected_log": "[LGDialogs] 🎯 One-shot triggered",
+          "description": "LogicGraphDialogs - src/core/ui/logic-graph/components/LogicGraphDialogs.tsx"
+        },
+        "lg-canvas": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-canvas')",
+          "expected_log": "[LGCanvas] 🎯 One-shot triggered",
+          "description": "LogicGraphCanvas - src/core/ui/logic-graph/LogicGraphCanvas.tsx"
+        },
+        "lg-groups": {
+          "trigger_command": "window.DataflowRegistry.triggerService('lg-groups')",
+          "expected_log": "[LGGroups] 🎯 One-shot triggered",
+          "description": "LogicGraphGroups - src/core/ui/logic-graph/LogicGraphGroups.tsx"
+        },
+        "ui-asset-loader": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ui-asset-loader')",
+          "expected_log": "[AssetLoaderDialog] 🎯 TRIGGERED - State:",
+          "description": "AssetLoaderDialog - src/core/ui/dialogs/AssetLoaderDialog.tsx"
+        },
+        "ui-category-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ui-category-manager')",
+          "expected_log": "[CategoryManager] 🎯 TRIGGERED - State:",
+          "description": "CategoryManager - src/core/ui/admin/CategoryManager.tsx"
+        },
+        "system-test-panel": {
+          "trigger_command": "window.DataflowRegistry.triggerService('system-test-panel')",
+          "expected_log": "[SystemTestPanel] 🎯 One-shot triggered",
+          "description": "SystemTestPanel - src/core/ui/admin/SystemTestPanel.tsx"
+        }
+      },
+      "debug_services": {
+        "execution-flow-tracker": {
+          "trigger_command": "window.DataflowRegistry.triggerService('execution-flow-tracker')",
+          "expected_log": "[ExecutionFlow] 🎯 One-shot triggered",
+          "description": "ExecutionFlowTracker - src/core/debug/ExecutionFlowTracker.ts"
+        },
+        "node-execution-monitor": {
+          "trigger_command": "window.DataflowRegistry.triggerService('node-execution-monitor')",
+          "expected_log": "[NodeExecution] 🎯 One-shot triggered",
+          "description": "NodeExecutionMonitor - src/core/debug/NodeExecutionMonitor.ts"
+        },
+        "event-bus-logger": {
+          "trigger_command": "window.DataflowRegistry.triggerService('event-bus-logger')",
+          "expected_log": "[EventBusLogger] 🎯 One-shot triggered",
+          "description": "EventBusLogger - src/core/debug/EventBusLogger.ts"
+        },
+        "devtools": {
+          "trigger_command": "window.DataflowRegistry.triggerService('devtools')",
+          "expected_log": "[DevTools] 🎯 One-shot triggered",
+          "description": "devtools - src/core/debug/devtools.ts"
+        },
+        "debug-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('debug-manager')",
+          "expected_log": "[DebugManager] 🎯 One-shot triggered",
+          "description": "DebugManager - src/core/debug/DebugManager.ts"
+        },
+        "logic-graph-debug": {
+          "trigger_command": "window.DataflowRegistry.triggerService('logic-graph-debug')",
+          "expected_log": "[LGDebug] 🎯 One-shot triggered",
+          "description": "LogicGraphDebugService - src/core/services/debug/LogicGraphDebugService.ts"
+        },
+        "local-storage-cleanup": {
+          "trigger_command": "window.DataflowRegistry.triggerService('local-storage-cleanup')",
+          "expected_log": "[LocalStorageCleanup] 🎯 One-shot triggered",
+          "description": "LocalStorageCleanupService - src/core/services/debug/LocalStorageCleanupService.ts"
+        },
+        "hot-reload-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hot-reload-manager')",
+          "expected_log": "[HotReloadManager] 🎯 One-shot triggered",
+          "description": "HotReloadManager - src/core/dev/HotReloadManager.ts"
+        },
+        "widget-state-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('widget-state-manager')",
+          "expected_log": "[WidgetStateManager] 🎯 One-shot triggered",
+          "description": "WidgetStateManager - src/core/dev/WidgetStateManager.ts"
+        },
+        "vite-hmr-integration": {
+          "trigger_command": "window.DataflowRegistry.triggerService('vite-hmr-integration')",
+          "expected_log": "[ViteHMRIntegration] 🎯 One-shot triggered",
+          "description": "ViteHMRIntegration - src/core/dev/ViteHMRIntegration.ts"
+        },
+        "test-logger": {
+          "trigger_command": "window.DataflowRegistry.triggerService('test-logger')",
+          "expected_log": "[TestLogger] 🎯 One-shot triggered",
+          "description": "TestLogger - src/core/dev/TestLogger.ts"
+        }
+      },
+      "data_services": {
+        "data-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('data-service')",
+          "expected_log": "[DataService] 🎯 One-shot triggered",
+          "description": "dataService - src/core/data/dataService.ts"
+        },
+        "inventory-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('inventory-manager')",
+          "expected_log": "[InventoryManager] 🎯 One-shot triggered",
+          "description": "InventoryManager - src/core/inventory/InventoryManager.ts"
+        },
+        "equipment-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('equipment-manager')",
+          "expected_log": "[EquipmentManager] 🎯 One-shot triggered",
+          "description": "EquipmentManager - src/core/equipment/EquipmentManager.ts"
+        },
+        "project-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('project-manager')",
+          "expected_log": "[ProjectManager] 🎯 One-shot triggered",
+          "description": "ProjectManager - src/core/project/ProjectManager.ts"
+        },
+        "local-feature-adapter": {
+          "trigger_command": "window.DataflowRegistry.triggerService('local-feature-adapter')",
+          "expected_log": "[LocalFeatureAdapter] 🎯 TRIGGERED - Current State:",
+          "description": "LocalFeatureAdapter - src/core/services/adapters/local/LocalFeatureAdapter.ts",
+          "example_flow": "Create Mock Feature Flow - creates feature, waits 500ms, updates status to IN_REVIEW"
+        },
+        "local-ticket-adapter": {
+          "trigger_command": "window.DataflowRegistry.triggerService('local-ticket-adapter')",
+          "expected_log": "[LocalTicketAdapter] 🎯 TRIGGERED - Current State:",
+          "description": "LocalTicketAdapter - src/core/services/adapters/local/LocalTicketAdapter.ts",
+          "example_flow": "Escalation Flow - creates ticket, escalates with reason"
+        },
+        "derived-stat-calculator": {
+          "trigger_command": "window.DataflowRegistry.triggerService('derived-stat-calculator')",
+          "expected_log": "[DerivedStatCalculator] 🎯 One-shot triggered",
+          "description": "DerivedStatCalculator - src/core/stats/DerivedStatCalculator.ts"
+        }
+      },
+      "rendering_services": {
+        "renderer": {
+          "trigger_command": "window.DataflowRegistry.triggerService('renderer')",
+          "expected_log": "[Renderer] 🎯 One-shot triggered",
+          "description": "Renderer - src/core/rendering/Renderer.ts"
+        },
+        "rendering-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('rendering-system')",
+          "expected_log": "[RenderingSystem] 🎯 One-shot triggered",
+          "description": "RenderingSystem - src/core/library/RenderingSystem.ts"
+        },
+        "renderer-fix": {
+          "trigger_command": "window.DataflowRegistry.triggerService('renderer-fix')",
+          "expected_log": "[Renderer_fix] 🎯 One-shot triggered",
+          "description": "Renderer_fix - src/core/rendering/Renderer_fix.ts"
+        }
+      },
+      "library_services": {
+        "movement-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('movement-system')",
+          "expected_log": "[MovementSystem] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "MovementSystem - src/core/library/MovementSystem.ts"
+        },
+        "physics-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('physics-system')",
+          "expected_log": "[PhysicsSystem] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "PhysicsSystem - src/core/library/PhysicsSystem.ts"
+        },
+        "player-input-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('player-input-system')",
+          "expected_log": "[PlayerInputSystem] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "PlayerInputSystem - src/core/library/PlayerInputSystem.ts"
+        },
+        "health-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('health-system')",
+          "expected_log": "[HealthSystem] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "HealthSystem - src/core/library/HealthSystem.ts"
+        },
+        "ai-patrol-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ai-patrol-system')",
+          "expected_log": "[AIPatrolSystem] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "AIPatrolSystem - src/core/library/AIPatrolSystem.ts"
+        },
+        "logic-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('logic-system')",
+          "expected_log": "[LogicSystem] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "LogicSystem - src/core/library/LogicSystem.ts"
+        },
+        "scoring-system": {
+          "trigger_command": "window.DataflowRegistry.triggerService('scoring-system')",
+          "expected_log": "[ScoringSystem] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "ScoringSystem - src/core/library/ScoringSystem.ts"
+        },
+        "component-base": {
+          "trigger_command": "window.DataflowRegistry.triggerService('component-base')",
+          "expected_log": "[ComponentBase] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "ComponentBase - src/core/library/ComponentBase.ts"
+        },
+        "system-base": {
+          "trigger_command": "window.DataflowRegistry.triggerService('system-base')",
+          "expected_log": "[SystemBase] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "SystemBase - src/core/library/SystemBase.ts"
+        },
+        "component-validator": {
+          "trigger_command": "window.DataflowRegistry.triggerService('component-validator')",
+          "expected_log": "[ComponentValidator] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "ComponentValidator - src/core/library/ComponentValidator.ts"
+        },
+        "position-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('position-component')",
+          "expected_log": "[PositionComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "PositionComponent - src/core/library/PositionComponent.ts"
+        },
+        "velocity-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('velocity-component')",
+          "expected_log": "[VelocityComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "VelocityComponent - src/core/library/VelocityComponent.ts"
+        },
+        "sprite-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('sprite-component')",
+          "expected_log": "[SpriteComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "SpriteComponent - src/core/library/SpriteComponent.ts"
+        },
+        "health-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('health-component')",
+          "expected_log": "[HealthComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "HealthComponent - src/core/library/HealthComponent.ts"
+        },
+        "player-input-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('player-input-component')",
+          "expected_log": "[PlayerInputComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "PlayerInputComponent - src/core/library/PlayerInputComponent.ts"
+        },
+        "physics-body-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('physics-body-component')",
+          "expected_log": "[PhysicsBodyComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "PhysicsBodyComponent - src/core/library/PhysicsBodyComponent.ts"
+        },
+        "collider-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('collider-component')",
+          "expected_log": "[ColliderComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "ColliderComponent - src/core/library/ColliderComponent.ts"
+        },
+        "score-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('score-component')",
+          "expected_log": "[ScoreComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "ScoreComponent - src/core/library/ScoreComponent.ts"
+        },
+        "ai-patrol-component": {
+          "trigger_command": "window.DataflowRegistry.triggerService('ai-patrol-component')",
+          "expected_log": "[AIPatrolComponent] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "AIPatrolComponent - src/core/library/AIPatrolComponent.ts"
+        }
+      },
+      "server_services": {
+        "user-service": {
+          "trigger_command": "window.DataflowRegistry.triggerService('user-service')",
+          "expected_log": "[UserService] 🎯 One-shot triggered",
+          "description": "userService - src/server/userService.ts"
+        },
+        "server-api": {
+          "trigger_command": "window.DataflowRegistry.triggerService('server-api')",
+          "expected_log": "[ServerAPI] 🎯 One-shot triggered",
+          "description": "api - src/server/api.ts"
+        },
+        "auth-context": {
+          "trigger_command": "window.DataflowRegistry.triggerService('auth-context')",
+          "expected_log": "[AuthContext] 🎯 One-shot triggered",
+          "description": "AuthContext - src/core/auth/AuthContext.tsx"
+        }
+      },
+      "react_hooks": {
+        "hook-task-list-styles": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-task-list-styles')",
+          "expected_log": "[useTaskListStyles] 🎯 One-shot triggered",
+          "description": "useTaskListStyles - src/core/ui/hooks/useTaskListStyles.ts"
+        },
+        "hook-dynamic-spacer": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-dynamic-spacer')",
+          "expected_log": "[useDynamicSpacer] 🎯 One-shot triggered",
+          "description": "useDynamicSpacer - src/core/ui/hooks/useDynamicSpacer.ts"
+        },
+        "hook-layers-panel-events": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-layers-panel-events')",
+          "expected_log": "[useLayersPanelEvents] 🎯 One-shot triggered",
+          "description": "useLayersPanelEvents - src/core/ui/layers-panel/hooks/useLayersPanelEvents.ts"
+        },
+        "hook-layers-panel-handlers": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-layers-panel-handlers')",
+          "expected_log": "[useLayersPanelHandlers] 🎯 One-shot triggered",
+          "description": "useLayersPanelHandlers - src/core/ui/layers-panel/hooks/useLayersPanelHandlers.ts"
+        },
+        "hook-layers-panel-selection": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-layers-panel-selection')",
+          "expected_log": "[useLayersPanelSelection] 🎯 One-shot triggered",
+          "description": "useLayersPanelSelection - src/core/ui/layers-panel/hooks/useLayersPanelSelection.ts"
+        },
+        "hook-logic-graph-state": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-logic-graph-state')",
+          "expected_log": "[useLogicGraphState] 🎯 One-shot triggered",
+          "description": "useLogicGraphState - src/core/ui/logic-graph/hooks/useLogicGraphState.ts"
+        },
+        "hook-logic-graph-handlers": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-logic-graph-handlers')",
+          "expected_log": "[useLogicGraphHandlers] 🎯 One-shot triggered",
+          "description": "useLogicGraphHandlers - src/core/ui/logic-graph/hooks/useLogicGraphHandlers.ts"
+        },
+        "hook-logic-graph-events": {
+          "trigger_command": "window.DataflowRegistry.triggerService('hook-logic-graph-events')",
+          "expected_log": "[useLogicGraphEvents] 🎯 TRIGGERED - React Hook for canvas events",
+          "description": "useLogicGraphEvents - src/core/ui/logic-graph/hooks/useLogicGraphEvents.ts",
+          "ghost_node_fix": "2025-12-08 - Node deletion now updates AssetManager manifest to persist across reloads",
+          "deletion_logs": [
+            "[useLogicGraphEvents] ✓ Permanently deleted node from Graph: <nodeId>",
+            "[useLogicGraphEvents] ✅ Updated AssetManager manifest after node deletion: <nodeId> (DEBUG mode)"
+          ]
+        }
+      },
+      "utility_services": {
+        "graph-validation": {
+          "trigger_command": "window.DataflowRegistry.triggerService('graph-validation')",
+          "expected_log": "[GraphValidation] 🎯 One-shot triggered",
+          "description": "graphValidation - src/core/utils/graphValidation.ts"
+        },
+        "port-positioning": {
+          "trigger_command": "window.DataflowRegistry.triggerService('port-positioning')",
+          "expected_log": "[PortPositioning] 🎯 One-shot triggered",
+          "description": "portPositioning - src/core/utils/portPositioning.ts"
+        },
+        "viewport-utils": {
+          "trigger_command": "window.DataflowRegistry.triggerService('viewport-utils')",
+          "expected_log": "[ViewportUtils] 🎯 One-shot triggered",
+          "description": "viewportUtils - src/core/utils/viewportUtils.ts"
+        },
+        "selection-utils": {
+          "trigger_command": "window.DataflowRegistry.triggerService('selection-utils')",
+          "expected_log": "[SelectionUtils] 🎯 One-shot triggered",
+          "description": "selectionUtils - src/core/utils/selectionUtils.ts"
+        },
+        "connection-paths": {
+          "trigger_command": "window.DataflowRegistry.triggerService('connection-paths')",
+          "expected_log": "[ConnectionPaths] 🎯 One-shot triggered",
+          "description": "connectionPaths - src/core/utils/connectionPaths.ts"
+        },
+        "node-geometry": {
+          "trigger_command": "window.DataflowRegistry.triggerService('node-geometry')",
+          "expected_log": "[NodeGeometry] 🎯 One-shot triggered",
+          "description": "nodeGeometry - src/core/utils/nodeGeometry.ts"
+        },
+        "group-bounds-calculator": {
+          "trigger_command": "window.DataflowRegistry.triggerService('group-bounds-calculator')",
+          "expected_log": "[GroupBoundsCalc] 🎯 One-shot triggered",
+          "description": "groupBoundsCalculator - src/core/utils/groupBoundsCalculator.ts"
+        },
+        "style-manager": {
+          "trigger_command": "window.DataflowRegistry.triggerService('style-manager')",
+          "expected_log": "[styleManager] 🎯 One-shot triggered",
+          "description": "styleManager - src/core/utils/styleManager.ts"
+        },
+        "google-fonts": {
+          "trigger_command": "window.DataflowRegistry.triggerService('google-fonts')",
+          "expected_log": "[googleFonts] 🎯 One-shot triggered",
+          "description": "googleFonts - src/core/utils/googleFonts.ts"
+        },
+        "runtime-context": {
+          "trigger_command": "window.DataflowRegistry.triggerService('runtime-context')",
+          "expected_log": "[RuntimeContext] 🎯 MODULE-LEVEL TRIGGERED",
+          "description": "RuntimeContext - src/core/runtime/RuntimeContext.ts"
+        }
+      },
+      "flags": [
+        "__DEBUG_ADMIN_WIDGETS_PANEL__",
+        "__DEBUG_AI_PATROL_COMPONENT__",
+        "__DEBUG_AI_PATROL_SYSTEM__",
+        "__DEBUG_ANIMATION_PROPERTY__",
+        "__DEBUG_ASSET_IMPORT__",
+        "__DEBUG_ASSET_REGISTRY__",
+        "__DEBUG_AUTH_CONTEXT__",
+        "__DEBUG_BORDER_PROPERTY__",
+        "__DEBUG_COLLIDER_COMPONENT__",
+        "__DEBUG_COLOR_PROPERTY__",
+        "__DEBUG_COMPONENT_BASE__",
+        "__DEBUG_COMPONENT_VALIDATOR__",
+        "__DEBUG_CONNECTION_PATHS__",
+        "__DEBUG_CONNECTION_VALIDATOR__",
+        "__DEBUG_DATA_SERVICE__",
+        "__DEBUG_DEBUG_MANAGER__",
+        "__DEBUG_DERIVED_STAT_CALCULATOR__",
+        "__DEBUG_DEVTOOLS__",
+        "__DEBUG_ECS_COMPONENT_MANAGER__",
+        "__DEBUG_ECS_ENTITY_MANAGER__",
+        "__DEBUG_ECS_EVENT_BUS__",
+        "__DEBUG_ECS_RELATION_MANAGER__",
+        "__DEBUG_ECS_STAT_MANAGER__",
+        "__DEBUG_ECS_SYSTEM_MANAGER__",
+        "__DEBUG_ECS_TEMPLATE_MANAGER__",
+        "__DEBUG_ECS_WORLD__",
+        "__DEBUG_EQUIPMENT_MANAGER__",
+        "__DEBUG_EVENT_BUS_LOGGER__",
+        "__DEBUG_EXECUTION_FLOW_TRACKER__",
+        "__DEBUG_EXTENDED_PROPERTIES_MODAL__",
+        "__DEBUG_FONT_PROPERTY__",
+        "__DEBUG_GOOGLE_FONTS__",
+        "__DEBUG_GRAPH_LAYOUT__",
+        "__DEBUG_GRAPH_VALIDATION__",
+        "__DEBUG_GROUP_BOUNDS_CALCULATOR__",
+        "__DEBUG_GROUP_CONTEXT_MENU__",
+        "__DEBUG_HEALTH_COMPONENT__",
+        "__DEBUG_HEALTH_SYSTEM__",
+        "__DEBUG_HOOK_DYNAMIC_SPACER__",
+        "__DEBUG_HOOK_LAYERS_PANEL_EVENTS__",
+        "__DEBUG_HOOK_LAYERS_PANEL_HANDLERS__",
+        "__DEBUG_HOOK_LAYERS_PANEL_SELECTION__",
+        "__DEBUG_HOOK_LOGIC_GRAPH_EVENTS__",
+        "__DEBUG_HOOK_LOGIC_GRAPH_HANDLERS__",
+        "__DEBUG_HOOK_LOGIC_GRAPH_STATE__",
+        "__DEBUG_HOOK_TASK_LIST_STYLES__",
+        "__DEBUG_HOT_RELOAD_MANAGER__",
+        "__DEBUG_HOVER_PROPERTY__",
+        "__DEBUG_INVENTORY_MANAGER__",
+        "__DEBUG_LABEL_WIDGET__",
+        "__DEBUG_LAYERS_PANEL_ACTIONS__",
+        "__DEBUG_LAYERS_PANEL_COMPUTATION__",
+        "__DEBUG_LAYERS_PANEL_STATE__",
+        "__DEBUG_LAYERS_PANEL__",
+        "__DEBUG_LG_CANVAS_SESSION__",
+        "__DEBUG_LG_CANVAS__",
+        "__DEBUG_LG_COLLISION_DETECTION__",
+        "__DEBUG_LG_CONNECTION_VALIDATOR__",
+        "__DEBUG_LG_DIALOGS__",
+        "__DEBUG_LG_DRAG_SERVICE__",
+        "__DEBUG_LG_GROUPS__",
+        "__DEBUG_LG_GROUP_BOUNDS__",
+        "__DEBUG_LG_GROUP_SERVICE__",
+        "__DEBUG_LG_LAYER_LIBRARY__",
+        "__DEBUG_LG_LIFECYCLE_MANAGER__",
+        "__DEBUG_LG_NODE_CREATION__",
+        "__DEBUG_LG_PERSISTENCE__",
+        "__DEBUG_LG_SELECTION_SERVICE__",
+        "__DEBUG_LG_ZOOM_SERVICE__",
+        "__DEBUG_LIBRARY_PANEL__",
+        "__DEBUG_LOCAL_STORAGE_CLEANUP__",
+        "__DEBUG_LOGIC_GRAPH_DEBUG__",
+        "__DEBUG_LOGIC_GRAPH_LIFECYCLE__",
+        "__DEBUG_LOGIC_GRAPH_PANEL__",
+        "__DEBUG_LOGIC_SYSTEM__",
+        "__DEBUG_MOVEMENT_SYSTEM__",
+        "__DEBUG_NODE_EXECUTION_MONITOR__",
+        "__DEBUG_NODE_GEOMETRY__",
+        "__DEBUG_NODE_PROPERTY_TEMPLATE__",
+        "__DEBUG_NODE_REGISTRY__",
+        "__DEBUG_PHYSICS_BODY_COMPONENT__",
+        "__DEBUG_PHYSICS_SYSTEM__",
+        "__DEBUG_PLAYER_INPUT_COMPONENT__",
+        "__DEBUG_PLAYER_INPUT_SYSTEM__",
+        "__DEBUG_PORT_POSITIONING__",
+        "__DEBUG_POSITION_COMPONENT__",
+        "__DEBUG_PROJECT_MANAGER__",
+        "__DEBUG_RENDERER_FIX__",
+        "__DEBUG_RENDERER__",
+        "__DEBUG_RENDERING_SYSTEM__",
+        "__DEBUG_RUNTIME_CONTEXT__",
+        "__DEBUG_SCORE_COMPONENT__",
+        "__DEBUG_SCORING_SYSTEM__",
+        "__DEBUG_SELECTION_UTILS__",
+        "__DEBUG_SERVER_API__",
+        "__DEBUG_SPACING_PROPERTY__",
+        "__DEBUG_SPRITE_COMPONENT__",
+        "__DEBUG_STYLE_MANAGER__",
+        "__DEBUG_SYSTEM_BASE__",
+        "__DEBUG_SYSTEM_DEBUG_PANEL__",
+        "__DEBUG_SYSTEM_TEST_PANEL__",
+        "__DEBUG_TEMPLATE_MANAGER__",
+        "__DEBUG_TEST_LOGGER__",
+        "__DEBUG_TOOLBAR__",
+        "__DEBUG_UI_EDITOR_PANEL__",
+        "__DEBUG_USER_SERVICE__",
+        "__DEBUG_VELOCITY_COMPONENT__",
+        "__DEBUG_VIEWPORT_UTILS__",
+        "__DEBUG_VITE_HMR_INTEGRATION__",
+        "__DEBUG_WIDGET_EXPORT__",
+        "__DEBUG_WIDGET_MANIFEST__",
+        "__DEBUG_WIDGET_REGISTRY__",
+        "__DEBUG_WIDGET_STATE_MANAGER__",
+        "__DEBUG_WIDGET_STYLE__",
+        "__DEBUG_WINDOW_DEFINITION__",
+        "__DEBUG_WINDOW_EDITOR_PANEL__"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "id": "test-collapsed-group-duplicate",
+      "name": "Test Collapsed Group Duplicate",
+      "command": "window.GameForge.testCollapsedGroupDuplicate()",
+      "description": "Testet ob Nodes beim Collapse/Expand dupliziert werden",
+      "expected_log": "[TEST] Collapsed Group Duplicate Check: PASS/FAIL",
+      "safe": true,
+      "revertible": true,
+      "category": "logic-graph-test"
+    },
+    {
+      "id": "test-expand-bounds",
+      "name": "Test Expand Bounds",
+      "command": "window.GameForge.testExpandBounds()",
+      "description": "Testet ob Group Bounds nach Expand korrekt wiederhergestellt werden",
+      "expected_log": "[TEST] Expand Bounds Check: PASS/FAIL",
+      "safe": true,
+      "revertible": true,
+      "category": "logic-graph-test"
+    },
+    {
+      "id": "inspect-groups",
+      "name": "Inspect All Groups",
+      "command": "window.GameForge.groupService.getAllGroups()",
+      "description": "Gibt alle aktuellen Groups zurück",
+      "expected_log": "[Array of Group objects]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    },
+    {
+      "id": "entity-manager-get-active",
+      "name": "Get Active Entities",
+      "command": "window.__GAMEFORGE_ENTITY_MANAGER__.getActiveEntities()",
+      "description": "Holt Liste aller aktiven Entities",
+      "expected_log": "[EntityManager] Active entities: [...]",
+      "safe": true,
+      "revertible": false,
+      "category": "inspection"
+    }
+  ]
+}

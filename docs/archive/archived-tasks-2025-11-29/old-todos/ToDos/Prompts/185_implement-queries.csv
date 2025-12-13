@@ -1,0 +1,2 @@
+"step","prompt"
+"implement-queries","Erweitere den `DataService` in `src/core/data/dataService.ts`. Implementiere eine Methode `find<T>(collection: string, query: Record<string, any>): Promise<T[]>`. Diese Methode soll die Daten aus dem LocalStorage laden und clientseitig filtern, um eine einfache Abfragefunktionalität zu simulieren. Beispiel: `getWindowsByProjectId(projectId: string)`."

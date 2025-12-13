@@ -1,0 +1,2623 @@
+{
+  "$schema": "ARCH_MANIFEST",
+  "version": "2.12.0",
+  "description": "Vollständige Architektur-Landkarte für GameForge Studio - enthält ALLE 290+ TypeScript-Dateien + Database Schema + CI/CD + Launcher API + Code Quality Metrics + Debug Instrumentation (Phase 0.9) + Admin Panel Fixes (2025-12-03) + StatManager Orchestrator Pattern (2025-12-05) + Asset Management System (Phase 1.5.6) + Multi-Database System (Phase 1.5.9) + Database Editor (Phase 1.5.10) + Asset Instantiation & Schema Fix (Phase 1.5.12)",
+  "lastUpdated": "2025-12-13",
+  "debugInstrumentation": {
+    "phase": "0.9 - Complete",
+    "totalServices": 116,
+    "totalDebugFlags": 116,
+    "registryLocation": "docs/architecture/DEBUG_TRIGGER_REGISTRY.json",
+    "dataflowPanel": "src/core/ui/admin/dataflow-debugging/DataflowDebugging.tsx",
+    "serviceRegistry": "src/core/ui/admin/dataflow-debugging/DataflowServiceRegistry.ts",
+    "categories": {
+      "ecs_core_services": {
+        "count": 8,
+        "description": "Entity Component System Core (EntityManager, ComponentManager, StatManager, etc.)",
+        "files": [
+          "src/core/ecs/*.ts"
+        ]
+      },
+      "graph_engine_services": {
+        "count": 12,
+        "description": "Logic Graph Engine Services (Group, Drag, Zoom, Selection, etc.)",
+        "files": [
+          "src/core/services/logicgraph/*.ts"
+        ]
+      },
+      "core_services": {
+        "count": 17,
+        "description": "Core Application Services (AssetRegistry, GraphLayout, Widget/Node Registry, Property Services)",
+        "files": [
+          "src/core/services/*.ts"
+        ]
+      },
+      "ui_components": {
+        "count": 20,
+        "description": "React UI Components & Panels (UIEditor, LogicGraph, LayersPanel, Widgets, Modals)",
+        "files": [
+          "src/core/ui/**/*.tsx"
+        ]
+      },
+      "debug_services": {
+        "count": 11,
+        "description": "Debug & Development Tools (ExecutionFlow, NodeExecution, HotReload, DevTools)",
+        "files": [
+          "src/core/debug/*.ts",
+          "src/core/dev/*.ts",
+          "src/core/services/debug/*.ts"
+        ]
+      },
+      "data_services": {
+        "count": 5,
+        "description": "Data Management (DataService, InventoryManager, EquipmentManager, ProjectManager)",
+        "files": [
+          "src/core/data/*.ts",
+          "src/core/inventory/*.ts",
+          "src/core/equipment/*.ts",
+          "src/core/project/*.ts"
+        ]
+      },
+      "rendering_services": {
+        "count": 3,
+        "description": "Rendering Engine (Renderer, RenderingSystem)",
+        "files": [
+          "src/core/rendering/*.ts",
+          "src/core/library/RenderingSystem.ts"
+        ]
+      },
+      "library_services": {
+        "count": 19,
+        "description": "ECS Library Components & Systems (Movement, Physics, Health, AI, etc.)",
+        "files": [
+          "src/core/library/*.ts"
+        ],
+        "note": "Module-level triggers via LibraryDebugTriggers.ts"
+      },
+      "server_services": {
+        "count": 3,
+        "description": "Server & Auth Services (user-service, server-api, auth-context)",
+        "files": [
+          "src/server/*.ts",
+          "src/core/auth/*.tsx"
+        ],
+        "note": "Browser-side only (auth-context); server services nicht im Browser testbar"
+      },
+      "react_hooks": {
+        "count": 8,
+        "description": "Custom React Hooks (LayersPanel, LogicGraph, TaskList, DynamicSpacer)",
+        "files": [
+          "src/core/ui/hooks/*.ts",
+          "src/core/ui/*/hooks/*.ts"
+        ]
+      },
+      "utility_services": {
+        "count": 10,
+        "description": "Utility Functions & Helpers (graphValidation, portPositioning, styleManager, googleFonts, etc.)",
+        "files": [
+          "src/core/utils/*.ts",
+          "src/core/runtime/*.ts",
+          "src/core/stats/*.ts"
+        ],
+        "note": "Some use module-level triggers via UtilityDebugTriggers.ts"
+      }
+    },
+    "triggerMechanism": {
+      "type": "One-shot flag-based",
+      "pattern": "window.__TRIGGER_SERVICE_NAME__ = true (100ms duration)",
+      "registry": "window.DataflowRegistry.triggerService(serviceId)",
+      "autoTriggerEnabled": false,
+      "callbackRegistration": "ServiceInitializer.ts imports trigger modules at startup"
+    },
+    "phases": {
+      "0.9.1": "ECS Core (9 services)",
+      "0.9.2": "Graph Engine Part A (10 services)",
+      "0.9.3": "Graph Engine Part B (10 services)",
+      "0.9.4": "Core Services Batch A (9 services)",
+      "0.9.5": "Core Services Batch B (8 services)",
+      "0.9.6": "React Hooks (8 services)",
+      "0.9.7": "UI Services & Panels Batch A (9 services)",
+      "0.9.8": "Library Components & Systems (19 services)",
+      "0.9.9": "Utility Services (5 services)",
+      "0.9.10": "Server & Auth Documentation (12 services - documentation-only)",
+      "0.9.11": "Final Consolidation & Validation (116 services total)"
+    },
+    "documentation": {
+      "DEBUG_TRIGGER_REGISTRY.json": "Complete service catalog with trigger commands and expected logs",
+      "DATA_FLOW_MAP.md": "42 flows including 5 debug instrumentation flows",
+      "INTERFACE_CONTRACTS.d.ts": "TypeScript interfaces for all services",
+      "validation": "scripts/validate-debug-registry.ps1 - Ensures code/docs sync"
+    }
+  },
+  "codeQuality": {
+    "reportPath": "docs/reports/ARCHITECTURE_CLEANUP_REPORT.md",
+    "lastAnalysis": "2025-11-30",
+    "metrics": {
+      "duplication": {
+        "rate": "3.16%",
+        "threshold": "5%",
+        "status": "PASS",
+        "clones": 134,
+        "filesAnalyzed": 445
+      },
+      "circularDependencies": {
+        "count": 16,
+        "threshold": 20,
+        "status": "WARNING",
+        "critical": 6,
+        "medium": 5,
+        "low": 5
+      },
+      "deadCodeCandidates": {
+        "count": 190,
+        "status": "REVIEW_PENDING",
+        "categories": {
+          "falsePositives": "API entry points, dynamic imports",
+          "intentional": "Future features (Equipment, Inventory)",
+          "toRemove": "Demo code, unused utilities"
+        }
+      }
+    },
+    "tools": {
+      "duplication": "jscpd",
+      "circularDeps": "madge",
+      "deadCode": "ts-prune"
+    }
+  },
+  "databaseSchema": {
+    "databaseId": "gameforge-db",
+    "existingCollections": [
+      "users",
+      "assets",
+      "nodes",
+      "widgets",
+      "projects",
+      "project_layouts",
+      "project_widget_configs",
+      "entityTemplates",
+      "components",
+      "modules",
+      "functions",
+      "tasks",
+      "user_settings",
+      "user_asset_assignments",
+      "editor_library_config",
+      "ENTITY_STATS",
+      "CALCULATED_STATS",
+      "STAT_SCHEMAS",
+      "asset_registry",
+      "drop_tables",
+      "launcher_drop_rules",
+      "achievement_definitions",
+      "user_achievements",
+      "user_progression"
+    ],
+    "appliedMigrations": [
+      {
+        "id": "asset_registry",
+        "name": "Asset Registry",
+        "purpose": "Lokale Assets mit Appwrite synchronisieren (BUG-002 Fix)",
+        "migration": "001_create_asset_registry",
+        "status": "applied",
+        "appliedAt": "2025-11-30"
+      },
+      {
+        "id": "drop_tables",
+        "name": "Drop Tables",
+        "purpose": "Drop-Tabellen Konfiguration (MASTERPLAN 1.5)",
+        "migration": "002_create_drop_tables",
+        "status": "applied",
+        "appliedAt": "2025-11-30"
+      },
+      {
+        "id": "launcher_drop_rules",
+        "name": "Launcher Drop Rules",
+        "purpose": "Cross-Mod Drop-Regeln (MASTERPLAN 1.5)",
+        "migration": "002_create_drop_tables",
+        "status": "applied",
+        "appliedAt": "2025-11-30"
+      },
+      {
+        "id": "achievement_definitions",
+        "name": "Achievement Definitions",
+        "purpose": "Master-Liste aller Achievements (MASTERPLAN 1.6)",
+        "migration": "003_create_progression",
+        "status": "applied",
+        "appliedAt": "2025-11-30"
+      },
+      {
+        "id": "user_achievements",
+        "name": "User Achievements",
+        "purpose": "User-Achievement Junction Table (MASTERPLAN 1.6)",
+        "migration": "003_create_progression",
+        "status": "applied",
+        "appliedAt": "2025-11-30"
+      },
+      {
+        "id": "user_progression",
+        "name": "User Progression",
+        "purpose": "XP, Level, Progression pro User (MASTERPLAN 1.6)",
+        "migration": "003_create_progression",
+        "status": "applied",
+        "appliedAt": "2025-11-30"
+      }
+    ],
+    "schemaDocumentation": "docs/architecture/DATABASE_SCHEMA.md"
+  },
+  "cicd": {
+    "workflow": ".github/workflows/ci.yml",
+    "documentation": "docs/workflows/CI_CD.md",
+    "jobs": [
+      "lint",
+      "test",
+      "build",
+      "migration-check"
+    ],
+    "triggers": [
+      "push:main",
+      "push:develop",
+      "pull_request:main",
+      "workflow_dispatch"
+    ],
+    "testFramework": "jest",
+    "buildTool": "vite",
+    "nodeVersion": "20"
+  },
+  "launcherArchitecture": {
+    "documentation": "docs/architecture/LAUNCHER_ARCHITECTURE.md",
+    "currentPhase": "Shared Database",
+    "futurePhase": "REST API + WebSocket Events",
+    "apiEndpoints": [
+      "/api/launcher/drops",
+      "/api/launcher/progress",
+      "/api/launcher/mods",
+      "/api/launcher/events"
+    ],
+    "interfaces": [
+      "LauncherAPI",
+      "DropEvent",
+      "CrossModEvent",
+      "UserProgression",
+      "InstalledMod"
+    ]
+  },
+  "modules": [
+    {
+      "id": "root-config",
+      "name": "Root Configuration",
+      "path": "/",
+      "type": "config",
+      "files": [
+        "setup-appwrite-schema.ts",
+        "vite.config.ts",
+        "index.tsx"
+      ],
+      "responsibilities": [
+        "Vite Build-Konfiguration",
+        "Appwrite Schema Setup",
+        "App Entry Point"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "types",
+      "name": "Type Definitions",
+      "path": "src/types/",
+      "type": "types",
+      "files": [
+        "Inventory.types.ts",
+        "Equipment.types.ts",
+        "cssmodule.d.ts"
+      ],
+      "responsibilities": [
+        "TypeScript Type-Definitionen",
+        "Module Declarations"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "api",
+      "name": "API Layer",
+      "path": "src/api/",
+      "type": "api",
+      "files": [
+        "AssetRegistryAPI.ts"
+      ],
+      "responsibilities": [
+        "Asset Registry REST API",
+        "External API Interfaces"
+      ],
+      "dependencies": [
+        "core-services"
+      ]
+    },
+    {
+      "id": "components-stats",
+      "name": "Stats UI Components",
+      "path": "src/components/stats/",
+      "type": "ui-components",
+      "files": [
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Stat Display Components",
+        "Stats UI Export"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-ui"
+      ]
+    },
+    {
+      "id": "server",
+      "name": "Server Services",
+      "path": "src/server/",
+      "type": "server",
+      "files": [
+        "userService.ts",
+        "types.ts",
+        "projectService.ts",
+        "api.ts"
+      ],
+      "responsibilities": [
+        "User Management",
+        "Project Management",
+        "Server API"
+      ],
+      "dependencies": [
+        "server-services"
+      ]
+    },
+    {
+      "id": "server-services",
+      "name": "Server Backend Services",
+      "path": "src/server/services/",
+      "type": "backend-services",
+      "files": [
+        "UsersService.ts",
+        "TasksService.ts",
+        "RolesService.ts",
+        "ModulesService.ts",
+        "db.ts",
+        "AuthService.ts"
+      ],
+      "responsibilities": [
+        "Appwrite Database Access",
+        "User/Task/Role/Module CRUD",
+        "Authentication"
+      ],
+      "dependencies": [
+        "core-config"
+      ]
+    },
+    {
+      "id": "core-commands",
+      "name": "Command Pattern",
+      "path": "src/core/commands/",
+      "type": "pattern",
+      "files": [
+        "DestroyEntityCommand.ts",
+        "CreateEntityCommand.ts",
+        "CommandManager.ts",
+        "UpdateComponentCommand.ts",
+        "ICommand.ts"
+      ],
+      "responsibilities": [
+        "Undo/Redo System",
+        "Command Execution",
+        "Entity Creation/Destruction Commands"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-utils",
+      "name": "Core Utilities",
+      "path": "src/core/utils/",
+      "type": "utilities",
+      "files": [
+        "googleFonts.ts",
+        "graphValidation.ts",
+        "connectionPaths.ts",
+        "nodeGeometry.ts",
+        "groupBoundsCalculator.ts",
+        "viewportUtils.ts",
+        "styleManager.ts",
+        "selectionUtils.ts",
+        "portPositioning.ts"
+      ],
+      "responsibilities": [
+        "Graph Validation",
+        "Connection Path Calculation",
+        "Node Geometry",
+        "Group Bounds",
+        "Viewport Utilities",
+        "Style Management"
+      ],
+      "dependencies": [
+        "core-graph"
+      ]
+    },
+    {
+      "id": "core-constants",
+      "name": "Core Constants",
+      "path": "src/core/constants/",
+      "type": "config",
+      "files": [
+        "google-fonts.ts"
+      ],
+      "responsibilities": [
+        "Google Fonts List",
+        "Application Constants"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "core-config",
+      "name": "Core Configuration",
+      "path": "src/core/config/",
+      "type": "config",
+      "files": [
+        "constants.ts",
+        "appwrite.ts"
+      ],
+      "responsibilities": [
+        "Appwrite Client Configuration",
+        "Global Constants"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "core-services-main",
+      "name": "Core Services",
+      "path": "src/core/services/",
+      "type": "services",
+      "files": [
+        "AssetImportService.ts",
+        "AssetRegistryService.ts",
+        "AnimationPropertyService.ts",
+        "BorderPropertyService.ts",
+        "ConnectionValidator.ts",
+        "userApiClient.ts",
+        "WidgetExportService.ts",
+        "WidgetManifestService.ts",
+        "WidgetRegistry.ts",
+        "WindowDefinitionService.ts",
+        "widgetStyleService.ts",
+        "TextStyleService.ts",
+        "SpacingPropertyService.ts",
+        "projectApiClient.ts",
+        "NodeService.ts",
+        "NodeRegistry.ts",
+        "NodePropertyTemplateService.ts",
+        "HoverPropertyService.ts",
+        "GraphLayoutService.ts",
+        "FontPropertyService.ts",
+        "ColorPropertyService.ts"
+      ],
+      "responsibilities": [
+        "Asset Import/Export",
+        "Widget Registry",
+        "Window Definitions",
+        "Property Services (Animation, Border, Spacing, Font, Color, Hover)",
+        "Node Registry/Service",
+        "Connection Validation",
+        "Graph Layout"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-graph",
+        "core-config"
+      ]
+    },
+    {
+      "id": "asset-management",
+      "name": "Asset Management System",
+      "path": "src/core/services/",
+      "type": "services",
+      "files": [
+        "AssetManagerService.ts"
+      ],
+      "responsibilities": [
+        "Asset Load/Unload Lifecycle",
+        "Asset Template Storage (SuperAdmin)",
+        "Asset Instance Management (Template Admin)",
+        "EventBus Integration (asset:loaded, asset:saved, asset:unloaded)",
+        "Node/Widget Registration for Assets",
+        "Multi-Database aware asset persistence via DatabaseContextManager"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-data",
+        "core-ui-dialogs",
+        "core-services-database-context",
+        "core-data-adapters"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_ASSET_MANAGER__",
+        "triggerFlag": "window.__TRIGGER_ASSET_MANAGER__",
+        "serviceId": "asset-manager",
+        "expectedLog": "[AssetManager] 🎯 TRIGGERED - State:"
+      },
+      "uiComponents": [
+        {
+          "id": "asset-loader-dialog",
+          "file": "src/core/ui/dialogs/AssetLoaderDialog.tsx",
+          "breadcrumb": "Toolbar → [📦 Assets] → Dialog",
+          "debugFlag": "window.__DEBUG_UI_ASSET_LOADER__"
+        },
+        {
+          "id": "asset-creation-dialog",
+          "file": "src/core/ui/dialogs/AssetCreationDialog.tsx",
+          "breadcrumb": "Toolbar → [💾 Save as Asset] (SuperAdmin)",
+          "debugFlag": "window.__DEBUG_UI_ASSET_CREATION__"
+        }
+      ],
+      "events": [
+        {
+          "name": "asset:loaded",
+          "payload": "AssetLoadedEvent"
+        },
+        {
+          "name": "asset:saved",
+          "payload": "AssetSavedEvent"
+        },
+        {
+          "name": "asset:unloaded",
+          "payload": "AssetUnloadedEvent"
+        }
+      ]
+    },
+    {
+      "id": "drop-system",
+      "name": "Drop System",
+      "path": "src/core/",
+      "type": "services",
+      "files": [
+        "drop/DropManager.ts",
+        "drop/index.ts",
+        "services/drop/DropEvents.ts",
+        "data/schema/DropTable.ts",
+        "types/drop.types.ts"
+      ],
+      "responsibilities": [
+        "Drop table caching and lookup",
+        "Weighted roll execution with quantity calculation",
+        "EventBus emission for drop lifecycle events",
+        "Schema validation for drop tables and launcher drop rules (Phase 2.2.1)"
+      ],
+      "dependencies": [
+        "core-services-main",
+        "core-config",
+        "core-ecs"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_DROP_MANAGER__",
+        "triggerFlag": "window.__TRIGGER_DROP_MANAGER__",
+        "serviceId": "drop-manager",
+        "expectedLog": "[drop-manager] 🎯 TRIGGERED - State Snapshot:"
+      },
+      "events": [
+        {
+          "name": "drop:roll-requested",
+          "payload": "DropRollRequestedPayload"
+        },
+        {
+          "name": "drop:roll-completed",
+          "payload": "DropRollCompletedPayload"
+        }
+      ]
+    },
+    {
+      "id": "core-services-adapters",
+      "name": "Service Adapters",
+      "path": "src/core/services/adapters/",
+      "type": "adapters",
+      "files": [
+        "types.ts",
+        "local/index.ts",
+        "local/LocalFeatureAdapter.ts",
+        "local/LocalTicketAdapter.ts"
+      ],
+      "responsibilities": [
+        "Adapter Interface Definitions",
+        "Local In-Memory Adapters for Features/Tickets",
+        "Debug Integration via DataflowServiceRegistry"
+      ],
+      "dependencies": [
+        "core-ui-admin"
+      ]
+    },
+    {
+      "id": "core-services-database-config",
+      "name": "Database Configuration Service",
+      "path": "src/core/services/",
+      "type": "services",
+      "files": [
+        "DatabaseConfigService.ts"
+      ],
+      "responsibilities": [
+        "Database Configuration Management (CRUD)",
+        "Connection Testing (Appwrite/Firebase/MongoDB/Supabase)",
+        "localStorage Persistence (encrypted)",
+        "Template Admin Multi-Database Support"
+      ],
+      "dependencies": [
+        "core-data-adapters"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_DATABASE_CONFIG_SERVICE__",
+        "triggerFlag": "window.__TRIGGER_DATABASE_CONFIG_SERVICE__",
+        "serviceId": "database-config-service",
+        "expectedLog": "[DatabaseConfigService] 🎯 TRIGGERED - Configs:"
+      },
+      "phase": "1.5.9"
+    },
+    {
+      "id": "core-data-adapters",
+      "name": "Database Adapters",
+      "path": "src/core/data/adapters/",
+      "type": "adapters",
+      "files": [
+        "IDatabaseAdapter.ts",
+        "AppwriteAdapter.ts",
+        "FirebaseAdapter.ts",
+        "MongoDBAdapter.ts",
+        "SupabaseAdapter.ts",
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Database Adapter Interface (9 methods: connect, disconnect, CRUD, query)",
+        "Appwrite Adapter (PRODUCTION READY - 181 LOC)",
+        "Firebase Adapter (STUB - 73 LOC)",
+        "MongoDB Adapter (STUB - 74 LOC)",
+        "Supabase Adapter (STUB - 71 LOC)",
+        "Factory Pattern: createAdapter(config)"
+      ],
+      "dependencies": [
+        "core-services-database-config"
+      ],
+      "notes": "Only AppwriteAdapter is production-ready with Appwrite SDK integration. Other adapters are stubs for future implementation.",
+      "phase": "1.5.9"
+    },
+    {
+      "id": "core-services-database-context",
+      "name": "Database Context Manager",
+      "path": "src/core/services/",
+      "type": "services",
+      "files": [
+        "DatabaseContextManager.ts"
+      ],
+      "responsibilities": [
+        "Active database selection for Template/Admin runtime",
+        "Adapter resolution (Appwrite/Firebase/MongoDB/Supabase)",
+        "Default GameForge DB fallback (GAMEFORGE_DB_ID)",
+        "Dataflow trigger snapshot for multi-DB state"
+      ],
+      "dependencies": [
+        "core-services-database-config",
+        "core-data-adapters"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_DATABASE_CONTEXT__",
+        "triggerFlag": "window.__TRIGGER_DATABASE_CONTEXT__",
+        "serviceId": "database-context-manager",
+        "expectedLog": "[DatabaseContext] 🎯 TRIGGERED - Snapshot:"
+      },
+      "phase": "1.5.9"
+    },
+    {
+      "id": "core-services-schema-analyzer",
+      "name": "Schema Analyzer Service",
+      "path": "src/core/services/",
+      "type": "services",
+      "files": [
+        "SchemaAnalyzerService.ts"
+      ],
+      "responsibilities": [
+        "Node-Referenz Analyse zu DB-Feldern",
+        "Logic Graph Scanning für DB-Operationen (CRUD)",
+        "Field Usage Mapping (creates, reads, updates, deletes)",
+        "Collection & Field Discovery",
+        "Node-to-Database Operation Tracking"
+      ],
+      "dependencies": [
+        "core-graph"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_SCHEMA_ANALYZER__",
+        "triggerFlag": "window.__TRIGGER_SCHEMA_ANALYZER__",
+        "serviceId": "schema-analyzer",
+        "expectedLog": "[SchemaAnalyzer] 🎯 DATAFLOW TRIGGER"
+      },
+      "interfaces": [
+        "NodeRef",
+        "FieldUsage",
+        "CollectionUsage"
+      ],
+      "phase": "1.5.10",
+      "codeLength": {
+        "total": "376 LOC"
+      }
+    },
+    {
+      "id": "core-ui-editors",
+      "name": "Database & Visual Editors",
+      "path": "src/core/ui/editors/",
+      "type": "ui-components",
+      "files": [
+        "DatabaseEditor.tsx",
+        "DatabaseEditor.css",
+        "DBConnectionDialog.tsx"
+      ],
+      "responsibilities": [
+        "Visueller Datenbank-Editor (Collection/Schema/Referenzen Panels)",
+        "Collection Management (CRUD)",
+        "Schema Definition (Felder: string, number, boolean, date, array, object, reference)",
+        "Node-Referenz Anzeige (gruppiert nach Operation)",
+        "DB Connection Dialog"
+      ],
+      "dependencies": [
+        "core-services-schema-analyzer",
+        "core-services-database-config"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_DATABASE_EDITOR__",
+        "triggerFlag": "window.__TRIGGER_DATABASE_EDITOR__",
+        "serviceId": "database-editor",
+        "expectedLog": "[DatabaseEditor] 🎯 DATAFLOW TRIGGER"
+      },
+      "uiComponents": [
+        {
+          "id": "database-editor",
+          "file": "src/core/ui/editors/DatabaseEditor.tsx",
+          "breadcrumb": "MainViewTabs → [🗄️ Database] → DatabaseEditor",
+          "debugFlag": "window.__DEBUG_DATABASE_EDITOR__"
+        },
+        {
+          "id": "db-connection-dialog",
+          "file": "src/core/ui/editors/DBConnectionDialog.tsx",
+          "breadcrumb": "DatabaseEditor → [Connect] → Dialog",
+          "debugFlag": "window.__DEBUG_DATABASE_EDITOR__"
+        }
+      ],
+      "phase": "1.5.10",
+      "codeLength": {
+        "total": "~863 LOC",
+        "DatabaseEditor.tsx": "613 LOC",
+        "DBConnectionDialog.tsx": "~250 LOC (estimated)"
+      },
+      "notes": "DB-Integration TODO: Collection/Field CRUD currently uses alert() placeholders. Navigation to Logic Graph nodes planned."
+    },
+    {
+      "id": "core-services-launcher-auth",
+      "name": "Launcher Authentication Service",
+      "path": "src/core/services/",
+      "type": "services",
+      "files": [
+        "LauncherAuthService.ts"
+      ],
+      "responsibilities": [
+        "Launcher-Only Enforcement (HYBRID Strategy)",
+        "Layer 1: Context Check (window.opener + launchToken param)",
+        "Layer 2: JWT Token Validation (Server-Side)",
+        "Token Refresh Logic (5 min before expiry)",
+        "EventBus Integration (launcher:auth:success/failed/expired)"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_LAUNCHER_AUTH__",
+        "triggerFlag": "window.__TRIGGER_LAUNCHER_AUTH__",
+        "serviceId": "launcher-auth-service",
+        "expectedLog": "[LauncherAuthService] 🎯 TRIGGERED - State Snapshot:"
+      },
+      "events": [
+        {
+          "name": "launcher:auth:initialized",
+          "payload": "{ hasToken: boolean, timestamp: number }"
+        },
+        {
+          "name": "launcher:auth:success",
+          "payload": "{ userId: string, templateId: string, timestamp: number }"
+        },
+        {
+          "name": "launcher:auth:failed",
+          "payload": "{ errorCode: string, timestamp: number }"
+        },
+        {
+          "name": "launcher:auth:expired",
+          "payload": "{ timestamp: number }"
+        }
+      ],
+      "phase": "1.5.11",
+      "codeLength": {
+        "total": "~450 LOC"
+      }
+    },
+    {
+      "id": "core-auth-launcher-context",
+      "name": "Launcher Context Provider",
+      "path": "src/core/auth/",
+      "type": "react-context",
+      "files": [
+        "LauncherContextProvider.tsx"
+      ],
+      "responsibilities": [
+        "React Context für Launcher Auth State",
+        "useLauncherAuth Hook",
+        "LauncherGuard HOC (blocks rendering if not authenticated)",
+        "EventBus Integration (token expired, auth failed events)"
+      ],
+      "dependencies": [
+        "core-services-launcher-auth",
+        "core-ecs"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_LAUNCHER_CONTEXT__",
+        "triggerFlag": "window.__TRIGGER_LAUNCHER_CONTEXT__",
+        "serviceId": "launcher-context",
+        "expectedLog": "[LauncherContext] 🎯 TRIGGERED"
+      },
+      "phase": "1.5.11",
+      "codeLength": {
+        "total": "~280 LOC"
+      }
+    },
+    {
+      "id": "core-ui-screens-launcher-blocked",
+      "name": "Launcher Blocked Screen",
+      "path": "src/core/ui/screens/",
+      "type": "ui-component",
+      "files": [
+        "LauncherBlockedScreen.tsx",
+        "LauncherBlockedScreen.css"
+      ],
+      "responsibilities": [
+        "Fullscreen Error Screen for direct template start",
+        "Error Message Mapping (NOT_LAUNCHER, TOKEN_EXPIRED, etc.)",
+        "Download Button (GameForge Launcher)",
+        "Technical Details Expandable (Error Code, Message)"
+      ],
+      "dependencies": [
+        "core-types-launcher"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_LAUNCHER_BLOCKED_SCREEN__",
+        "triggerFlag": "window.__TRIGGER_LAUNCHER_BLOCKED_SCREEN__",
+        "serviceId": "launcher-blocked-screen",
+        "expectedLog": "[LauncherBlockedScreen] 🎯 TRIGGERED"
+      },
+      "phase": "1.5.11",
+      "codeLength": {
+        "total": "~150 LOC (TSX) + ~230 LOC (CSS)"
+      }
+    },
+    {
+      "id": "core-types-launcher",
+      "name": "Launcher Types",
+      "path": "src/core/types/",
+      "type": "types",
+      "files": [
+        "launcher.types.ts"
+      ],
+      "responsibilities": [
+        "LaunchToken Interface (JWT Payload)",
+        "LaunchTokenClaims Interface (extends LaunchToken)",
+        "LauncherContextError Class",
+        "LauncherAuthState Interface",
+        "LauncherContextCheck Interface",
+        "TokenValidationResult Interface"
+      ],
+      "dependencies": [],
+      "phase": "1.5.11",
+      "codeLength": {
+        "total": "~170 LOC"
+      }
+    },
+    {
+      "id": "server-launcher-auth-endpoints",
+      "name": "Launcher Auth API Endpoints",
+      "path": "src/server/",
+      "type": "server-api",
+      "files": [
+        "api.ts"
+      ],
+      "responsibilities": [
+        "POST /api/validate-launch (JWT Token Validation)",
+        "POST /api/refresh-launch-token (Token Refresh)",
+        "JWT Signature Validation (TODO: jsonwebtoken package)",
+        "Token Blacklist Check (optional)"
+      ],
+      "dependencies": [],
+      "notes": "Current implementation uses MOCK validation. Production requires jsonwebtoken package installation.",
+      "phase": "1.5.11",
+      "codeLength": {
+        "total": "~150 LOC (added to api.ts)"
+      }
+    },
+    {
+      "id": "core-services-adapters",
+      "name": "Service Adapters",
+      "path": "src/core/data/adapters/",
+      "type": "adapters",
+      "files": [
+        "IDatabaseAdapter.ts",
+        "AppwriteAdapter.ts",
+        "FirebaseAdapter.ts",
+        "MongoDBAdapter.ts",
+        "SupabaseAdapter.ts",
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Database Adapter Interface (9 methods: connect, disconnect, CRUD, query)",
+        "Appwrite Adapter (PRODUCTION READY - 181 LOC)",
+        "Firebase Adapter (STUB - 73 LOC)",
+        "MongoDB Adapter (STUB - 74 LOC)",
+        "Supabase Adapter (STUB - 71 LOC)",
+        "Factory Pattern: createAdapter(config)"
+      ],
+      "dependencies": [
+        "core-services-database-config"
+      ],
+      "notes": "Only AppwriteAdapter is production-ready with Appwrite SDK integration. Other adapters are stubs for future implementation.",
+      "phase": "1.5.9"
+    },
+    {
+      "id": "core-services-logicgraph",
+      "name": "LogicGraph Services",
+      "path": "src/core/services/logicgraph/",
+      "type": "services",
+      "files": [
+        "GroupBoundsService.ts",
+        "LogicGraphConnectionValidator.ts",
+        "LogicGraphPersistenceService.ts",
+        "LogicGraphGroupService.ts",
+        "LogicGraphDragService.ts",
+        "LogicGraphPositioningService.ts",
+        "LogicGraphConnectionService.ts",
+        "LayerLibraryService.ts",
+        "CollisionDetectionService.ts",
+        "CanvasSessionService.ts",
+        "LogicGraphSelectionService.ts",
+        "LogicGraphZoomService.ts",
+        "NodeCreationService.ts",
+        "ServiceLifecycleManager.ts"
+      ],
+      "responsibilities": [
+        "Logic Graph Canvas Management",
+        "Node Drag/Drop",
+        "Connection Management",
+        "Group Management",
+        "Zoom/Pan",
+        "Selection",
+        "Collision Detection",
+        "Layer Library",
+        "Service Lifecycle"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-graph",
+        "core-services-main"
+      ]
+    },
+    {
+      "id": "core-services-logicgraph-types",
+      "name": "LogicGraph Service Types",
+      "path": "src/core/services/logicgraph/types/",
+      "type": "types",
+      "files": [
+        "LayerLibrary.types.ts"
+      ],
+      "responsibilities": [
+        "Layer Library Type Definitions"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "core-services-logicgraph-validation",
+      "name": "LogicGraph Validation Services",
+      "path": "src/core/services/logicgraph/validation/",
+      "type": "services",
+      "files": [
+        "LayerItemValidator.ts"
+      ],
+      "responsibilities": [
+        "Layer Item Validation",
+        "Graph Validation Rules"
+      ],
+      "dependencies": [
+        "core-services-logicgraph"
+      ]
+    },
+    {
+      "id": "core-services-debug",
+      "name": "Debug Services",
+      "path": "src/core/services/debug/",
+      "type": "debug",
+      "files": [
+        "LocalStorageCleanupService.ts",
+        "LogicGraphDebugService.ts"
+      ],
+      "responsibilities": [
+        "LocalStorage Cleanup",
+        "LogicGraph Debugging",
+        "Debug Commands"
+      ],
+      "dependencies": [
+        "core-services-logicgraph"
+      ]
+    },
+    {
+      "id": "core-services-debug-tests",
+      "name": "Debug Service Tests",
+      "path": "src/core/services/debug/tests/",
+      "type": "test",
+      "files": [
+        "BugLGArch3Test.ts"
+      ],
+      "responsibilities": [
+        "Bug Regression Tests",
+        "Architecture Tests"
+      ],
+      "dependencies": [
+        "core-services-debug"
+      ]
+    },
+    {
+      "id": "core-services-ui",
+      "name": "UI Services",
+      "path": "src/core/services/ui/",
+      "type": "services",
+      "files": [
+        "LayersPanelStateService.ts",
+        "LayersPanelComputationService.ts",
+        "LayersPanelActionsService.ts",
+        "GroupContextMenuService.ts"
+      ],
+      "responsibilities": [
+        "Layers Panel State Management",
+        "Panel Actions",
+        "Context Menu"
+      ],
+      "dependencies": [
+        "core-services-logicgraph",
+        "core-ui"
+      ]
+    },
+    {
+      "id": "core-graph-engine",
+      "name": "Graph Engine",
+      "path": "src/core/graph/",
+      "type": "graph-system",
+      "files": [
+        "Graph.ts",
+        "GraphInterpreter.ts",
+        "GraphValidator.ts",
+        "ExecutionContext.ts",
+        "Connection.ts",
+        "NodeBase.ts",
+        "nodeFactory.ts",
+        "IExecutable.ts",
+        "types.ts"
+      ],
+      "codeLength": {
+        "Graph.ts": 250,
+        "GraphInterpreter.ts": 70,
+        "GraphValidator.ts": 80,
+        "ExecutionContext.ts": 85,
+        "Connection.ts": 95,
+        "NodeBase.ts": 280,
+        "nodeFactory.ts": 120,
+        "IExecutable.ts": 250,
+        "types.ts": 40
+      },
+      "responsibilities": [
+        "Graph data structure management (nodes & connections)",
+        "Graph execution engine (interpreter, context)",
+        "Graph validation (connection types, ports)",
+        "Node base class & factory pattern",
+        "Connection lifecycle management",
+        "Layer Library integration for nodes"
+      ],
+      "debugFlags": [
+        "__DEBUG_GRAPH__",
+        "__DEBUG_GRAPH_INTERPRETER__",
+        "__DEBUG_EXECUTION_CONTEXT__",
+        "__DEBUG_GRAPH_VALIDATOR__",
+        "__DEBUG_CONNECTION__",
+        "__DEBUG_NODE_BASE__",
+        "__DEBUG_NODES__",
+        "__DEBUG_NODE_FACTORY__"
+      ],
+      "dataflowTriggers": [
+        "graph",
+        "graph-interpreter",
+        "execution-context",
+        "graph-validator",
+        "connection",
+        "node-base",
+        "node-factory"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-services-logicgraph"
+      ],
+      "dependents": [
+        "core-rendering",
+        "core-services-logicgraph",
+        "core-graph-nodes"
+      ]
+    },
+    {
+      "id": "core-graph-nodes",
+      "name": "Graph Nodes",
+      "path": "src/core/graph/nodes/",
+      "type": "graph-nodes",
+      "files": [
+        "OnCollisionEventNode.ts",
+        "OnKeyPressEventNode.ts",
+        "ModifyHealthActionNode.ts",
+        "CreateEntityActionNode.ts",
+        "DestroyEntityActionNode.ts",
+        "GetComponentValueNode.ts",
+        "SetComponentValueNode.ts",
+        "IfElseNode.ts",
+        "CounterNode.ts",
+        "CheckCollisionNode.ts",
+        "CalculateStatNode.ts",
+        "AddNode.ts",
+        "LogoutNode.ts",
+        "CreateTaskNode.ts",
+        "value/SingleValueNode.ts",
+        "value/SetStatNode.ts",
+        "value/MultiValueNode.ts"
+      ],
+      "codeLength": {
+        "total": "~2400 LOC",
+        "perNode": "~120 LOC average"
+      },
+      "responsibilities": [
+        "Event nodes (Collision, KeyPress)",
+        "Action nodes (Entity CRUD, Health modification)",
+        "Logic nodes (IfElse, CheckCollision)",
+        "Math nodes (Add, Counter)",
+        "Value nodes (SingleValue, SetStat, MultiValue)",
+        "Auth nodes (Logout, CreateTask)"
+      ],
+      "debugFlags": [
+        "__DEBUG_NODES__",
+        "__DEBUG_NODE_COLLISION__",
+        "__DEBUG_NODE_KEYPRESS__"
+      ],
+      "dependencies": [
+        "core-graph-engine",
+        "core-ecs"
+      ],
+      "notes": "All nodes inherit debug logging from NodeBase.execute(). Global __DEBUG_NODES__ flag enables logging for all node types."
+    },
+    {
+      "id": "core-rendering",
+      "name": "Rendering System",
+      "path": "src/core/rendering/",
+      "type": "rendering",
+      "files": [
+        "Renderer.ts",
+        "Renderer_fix.ts"
+      ],
+      "responsibilities": [
+        "Canvas Rendering",
+        "Widget Rendering",
+        "Render Pipeline"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-graph-engine"
+      ]
+    },
+    {
+      "id": "core-runtime",
+      "name": "Runtime System",
+      "path": "src/core/runtime/",
+      "type": "runtime",
+      "files": [
+        "RuntimeContext.ts"
+      ],
+      "responsibilities": [
+        "Runtime Context Management",
+        "Execution Context"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-graph"
+      ]
+    },
+    {
+      "id": "core-stats",
+      "name": "Stats System",
+      "path": "src/core/stats/",
+      "type": "ecs-extension",
+      "files": [
+        "DerivedStatCalculator.ts"
+      ],
+      "responsibilities": [
+        "Derived Stat Calculation",
+        "Stat Formulas"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-ui-config",
+      "name": "UI Configuration",
+      "path": "src/core/ui/",
+      "type": "config",
+      "files": [
+        "canvasSpacingConfig.ts",
+        "canvasDesignConfig.ts",
+        "librarySpacingConfig.ts",
+        "libraryDesignConfig.ts",
+        "inspectorSpacingConfig.ts",
+        "inspectorDesignConfig.ts"
+      ],
+      "responsibilities": [
+        "Canvas Design Tokens",
+        "Library Design Tokens",
+        "Inspector Design Tokens",
+        "Spacing Configuration"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "core-ui-hooks",
+      "name": "UI Hooks",
+      "path": "src/core/ui/hooks/",
+      "type": "hooks",
+      "files": [
+        "useTaskListStyles.ts",
+        "useDynamicSpacer.ts"
+      ],
+      "responsibilities": [
+        "Task List Styling Hook",
+        "Dynamic Spacer Hook"
+      ],
+      "dependencies": [
+        "core-ui-config"
+      ]
+    },
+    {
+      "id": "core-ui-logic-graph",
+      "name": "Logic Graph UI",
+      "path": "src/core/ui/logic-graph/",
+      "type": "ui-components",
+      "files": [
+        "LogicGraphStyles.ts"
+      ],
+      "responsibilities": [
+        "Logic Graph Styling",
+        "Canvas Styles"
+      ],
+      "dependencies": [
+        "core-ui-config"
+      ]
+    },
+    {
+      "id": "core-ui-logic-graph-hooks",
+      "name": "Logic Graph Hooks",
+      "path": "src/core/ui/logic-graph/hooks/",
+      "type": "hooks",
+      "files": [
+        "index.ts",
+        "useLogicGraphState.ts",
+        "useLogicGraphLifecycle.ts",
+        "useLogicGraphKeyboard.ts",
+        "useLogicGraphHandlers.ts",
+        "useLogicGraphEvents.ts"
+      ],
+      "responsibilities": [
+        "Logic Graph State Management",
+        "Lifecycle Hooks",
+        "Keyboard Handling",
+        "Event Handling"
+      ],
+      "dependencies": [
+        "core-services-logicgraph",
+        "core-ui-logic-graph"
+      ]
+    },
+    {
+      "id": "core-ui-logic-graph-ui",
+      "name": "Logic Graph UI Components",
+      "path": "src/core/ui/logic-graph/ui/",
+      "type": "ui-components",
+      "files": [
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Logic Graph UI Component Exports"
+      ],
+      "dependencies": [
+        "core-ui-logic-graph"
+      ]
+    },
+    {
+      "id": "core-ui-logic-graph-dialogs",
+      "name": "Logic Graph Dialogs",
+      "path": "src/core/ui/logic-graph/dialogs/",
+      "type": "ui-components",
+      "files": [
+        "index.ts",
+        "DialogStyles.ts"
+      ],
+      "responsibilities": [
+        "Dialog Styling",
+        "Dialog Components"
+      ],
+      "dependencies": [
+        "core-ui-logic-graph"
+      ]
+    },
+    {
+      "id": "core-ui-dialogs",
+      "name": "System Dialogs",
+      "path": "src/core/ui/dialogs/",
+      "type": "ui-components",
+      "files": [
+        "DatabaseWizard.tsx",
+        "AssetCreationDialog.tsx",
+        "AssetLoaderDialog.tsx",
+        "dialogs.css"
+      ],
+      "responsibilities": [
+        "Database Configuration Wizard (4-Step UI)",
+        "Asset Creation Dialog (Template Admin)",
+        "Asset Loader Dialog (Load Assets)",
+        "Dialog Styling"
+      ],
+      "dependencies": [
+        "core-services-database-config",
+        "core-data-adapters"
+      ],
+      "debugInfo": {
+        "debugFlag": "window.__DEBUG_DATABASE_WIZARD__",
+        "triggerFlag": "window.__TRIGGER_DATABASE_WIZARD__",
+        "serviceId": "database-wizard",
+        "expectedLog": "[DatabaseWizard] 🎯 TRIGGERED - Step:"
+      },
+      "phase": "1.5.9"
+    },
+    {
+      "id": "core-ui-logic-graph-components",
+      "name": "Logic Graph Components",
+      "path": "src/core/ui/logic-graph/components/",
+      "type": "ui-components",
+      "files": [
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Logic Graph Component Exports"
+      ],
+      "dependencies": [
+        "core-ui-logic-graph"
+      ]
+    },
+    {
+      "id": "core-ui-layers-panel",
+      "name": "Layers Panel",
+      "path": "src/core/ui/layers-panel/",
+      "type": "ui-components",
+      "files": [
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Layers Panel Export"
+      ],
+      "dependencies": [
+        "core-services-ui"
+      ]
+    },
+    {
+      "id": "core-ui-layers-panel-styles",
+      "name": "Layers Panel Styles",
+      "path": "src/core/ui/layers-panel/styles/",
+      "type": "styles",
+      "files": [
+        "LayersPanelStyles.ts"
+      ],
+      "responsibilities": [
+        "Layers Panel Styling"
+      ],
+      "dependencies": [
+        "core-ui-config"
+      ]
+    },
+    {
+      "id": "core-ui-layers-panel-debug",
+      "name": "Layers Panel Debug",
+      "path": "src/core/ui/layers-panel/debug/",
+      "type": "debug",
+      "files": [
+        "index.ts",
+        "LayersPanelDebugRegistry.ts"
+      ],
+      "responsibilities": [
+        "Layers Panel Debug Commands",
+        "Debug Registry"
+      ],
+      "dependencies": [
+        "core-ui-layers-panel"
+      ]
+    },
+    {
+      "id": "core-ui-layers-panel-components",
+      "name": "Layers Panel Components",
+      "path": "src/core/ui/layers-panel/components/",
+      "type": "ui-components",
+      "files": [
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Layers Panel Component Exports"
+      ],
+      "dependencies": [
+        "core-ui-layers-panel"
+      ]
+    },
+    {
+      "id": "core-ui-layers-panel-context",
+      "name": "Layers Panel Context",
+      "path": "src/core/ui/layers-panel/context/",
+      "type": "context",
+      "files": [
+        "index.ts"
+      ],
+      "responsibilities": [
+        "Layers Panel React Context"
+      ],
+      "dependencies": [
+        "core-ui-layers-panel"
+      ]
+    },
+    {
+      "id": "core-ui-layers-panel-hooks",
+      "name": "Layers Panel Hooks",
+      "path": "src/core/ui/layers-panel/hooks/",
+      "type": "hooks",
+      "files": [
+        "index.ts",
+        "useLayersPanelEvents.ts",
+        "useLayersPanelHandlers.ts",
+        "useLayersPanelSelection.ts"
+      ],
+      "responsibilities": [
+        "Layers Panel Event Handling",
+        "Selection Hooks"
+      ],
+      "dependencies": [
+        "core-services-ui",
+        "core-ui-layers-panel"
+      ]
+    },
+    {
+      "id": "core-types",
+      "name": "Core Types",
+      "path": "src/core/types/",
+      "type": "types",
+      "files": [
+        "SelfManifest.ts",
+        "FunctionManifest.ts"
+      ],
+      "responsibilities": [
+        "Manifest Type Definitions",
+        "Function Manifests"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "core-project",
+      "name": "Project Management",
+      "path": "src/core/project/",
+      "type": "management",
+      "files": [
+        "IProject.ts",
+        "ProjectManager.ts"
+      ],
+      "responsibilities": [
+        "Project Interface",
+        "Project Loading/Saving"
+      ],
+      "dependencies": [
+        "core-config",
+        "server"
+      ]
+    },
+    {
+      "id": "core-debug",
+      "name": "Debug System",
+      "path": "src/core/debug/",
+      "type": "debug",
+      "files": [
+        "devtools.ts",
+        "DebugManager.ts",
+        "ExecutionFlowTracker.ts",
+        "EventBusLogger.ts",
+        "NodeExecutionMonitor.ts"
+      ],
+      "responsibilities": [
+        "DevTools Integration",
+        "Debug Management",
+        "Execution Flow Tracking",
+        "Event Logging",
+        "Node Monitoring"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-graph"
+      ]
+    },
+    {
+      "id": "core-dev",
+      "name": "Development Tools",
+      "path": "src/core/dev/",
+      "type": "dev",
+      "files": [
+        "TestLogger.ts",
+        "HotReloadManager.ts",
+        "tests.ts",
+        "ViteHMRIntegration.ts",
+        "WidgetStateManager.ts"
+      ],
+      "responsibilities": [
+        "Test Logging",
+        "Hot Reload",
+        "Vite HMR Integration",
+        "Widget State Management"
+      ],
+      "dependencies": [
+        "core-debug"
+      ]
+    },
+    {
+      "id": "core-graph",
+      "name": "Graph Engine",
+      "path": "src/core/graph/",
+      "type": "engine",
+      "files": [
+        "types.ts",
+        "nodeFactory.ts",
+        "NodeBase.ts",
+        "IExecutable.ts",
+        "GraphValidator.ts",
+        "GraphInterpreter.ts",
+        "Graph.ts",
+        "ExecutionContext.ts",
+        "Connection.ts"
+      ],
+      "responsibilities": [
+        "Graph Data Structure",
+        "Node Factory",
+        "Graph Validation",
+        "Graph Interpretation",
+        "Execution Context"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-graph-nodes",
+      "name": "Graph Nodes",
+      "path": "src/core/graph/nodes/",
+      "type": "nodes",
+      "files": [
+        "OnKeyPressEventNode.ts",
+        "OnCollisionEventNode.ts",
+        "SetComponentValueNode.ts",
+        "ModifyHealthActionNode.ts",
+        "LogoutNode.ts",
+        "IfElseNode.ts",
+        "GetComponentValueNode.ts",
+        "DestroyEntityActionNode.ts",
+        "CreateTaskNode.ts",
+        "CreateEntityActionNode.ts",
+        "CounterNode.ts",
+        "CheckCollisionNode.ts",
+        "CalculateStatNode.ts",
+        "AddNode.ts"
+      ],
+      "responsibilities": [
+        "Event Nodes",
+        "Action Nodes",
+        "Logic Nodes",
+        "Data Nodes"
+      ],
+      "dependencies": [
+        "core-graph",
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-graph-nodes-value",
+      "name": "Value Nodes",
+      "path": "src/core/graph/nodes/value/",
+      "type": "nodes",
+      "files": [
+        "SingleValueNode.ts",
+        "SetStatNode.ts",
+        "MultiValueNode.ts"
+      ],
+      "responsibilities": [
+        "Value Input Nodes",
+        "Stat Setting Nodes"
+      ],
+      "dependencies": [
+        "core-graph"
+      ]
+    },
+    {
+      "id": "core-logic-nodes-data",
+      "name": "Logic Data Nodes",
+      "path": "src/core/logic/nodes/data/",
+      "type": "nodes",
+      "files": [
+        "GetMaxHealthNode.ts",
+        "GetCurrentHealthNode.ts"
+      ],
+      "responsibilities": [
+        "Health Data Getter Nodes"
+      ],
+      "dependencies": [
+        "core-graph",
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-ecs",
+      "name": "ECS Core",
+      "path": "src/core/ecs/",
+      "type": "ecs",
+      "files": [
+        "World.ts",
+        "types.ts",
+        "TemplateManager.ts",
+        "SystemManager.ts",
+        "StatManager.ts",
+        "RelationManager.ts",
+        "ISystem.ts",
+        "GameLoop.ts",
+        "EventBus.ts",
+        "EntityManager.ts",
+        "ComponentManager.ts",
+        "Component.ts",
+        "services/StatPersistenceService.ts",
+        "cache/StatCache.ts",
+        "logic/StatCalculator.ts"
+      ],
+      "responsibilities": [
+        "Entity-Component-System Core",
+        "World Management",
+        "System Management",
+        "Entity/Component/Stat Management",
+        "EventBus",
+        "Stat Persistence",
+        "Stat Caching (LRU)",
+        "Stat Calculation (Pure Functions)"
+      ],
+      "dependencies": [
+        "core-config"
+      ]
+    },
+    {
+      "id": "core-ecs-types",
+      "name": "ECS Types",
+      "path": "src/core/ecs/types/",
+      "type": "types",
+      "files": [
+        "Entity.types.ts",
+        "Relation.types.ts",
+        "Template.types.ts",
+        "Stat.types.ts"
+      ],
+      "responsibilities": [
+        "Entity Type Definitions",
+        "Relation Types",
+        "Template Types",
+        "Stat Types"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "core-ecs-cache",
+      "name": "ECS Cache",
+      "path": "src/core/ecs/cache/",
+      "type": "cache",
+      "files": [
+        "TemplateCache.ts",
+        "EntityCache.ts",
+        "StatCache.ts"
+      ],
+      "responsibilities": [
+        "Template Caching",
+        "Entity Caching",
+        "Stat LRU Caching",
+        "Performance Optimization"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-ecs-logic",
+      "name": "ECS Logic",
+      "path": "src/core/ecs/logic/",
+      "type": "logic",
+      "files": [
+        "StatCalculator.ts"
+      ],
+      "responsibilities": [
+        "Stat Calculation (Pure Functions)",
+        "Modifier Application",
+        "Calculation Steps Tracking"
+      ],
+      "dependencies": [
+        "core-ecs-types"
+      ]
+    },
+    {
+      "id": "core-ecs-validators",
+      "name": "ECS Validators",
+      "path": "src/core/ecs/validators/",
+      "type": "validation",
+      "files": [
+        "TemplateValidator.ts"
+      ],
+      "responsibilities": [
+        "Template Validation"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-inventory",
+      "name": "Inventory System",
+      "path": "src/core/inventory/",
+      "type": "ecs-extension",
+      "files": [
+        "InventoryManager.ts"
+      ],
+      "responsibilities": [
+        "Inventory Management",
+        "Item Storage"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "core-equipment",
+      "name": "Equipment System",
+      "path": "src/core/equipment/",
+      "type": "ecs-extension",
+      "files": [
+        "EquipmentManager.ts"
+      ],
+      "responsibilities": [
+        "Equipment Management",
+        "Slot System"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-inventory"
+      ]
+    },
+    {
+      "id": "core-auth",
+      "name": "Authentication",
+      "path": "src/core/auth/",
+      "type": "auth",
+      "files": [
+        "appwriteUserService.ts",
+        "AuthService.ts",
+        "TasksService.ts",
+        "UsersService.ts",
+        "RolesService.ts",
+        "ModulesService.ts"
+      ],
+      "responsibilities": [
+        "Appwrite Authentication",
+        "User/Task/Role/Module Services"
+      ],
+      "dependencies": [
+        "core-config"
+      ]
+    },
+    {
+      "id": "core-library",
+      "name": "Component Library",
+      "path": "src/core/library/",
+      "type": "library",
+      "files": [
+        "ComponentBase.ts",
+        "HealthComponent.ts",
+        "ComponentValidator.ts",
+        "ColliderComponent.ts",
+        "AIPatrolSystem.ts",
+        "AIPatrolComponent.ts",
+        "VelocityComponent.ts",
+        "TemplateManager.ts",
+        "SystemBase.ts",
+        "SpriteComponent.ts",
+        "ScoringSystem.ts",
+        "ScoreComponent.ts",
+        "RenderingSystem.ts",
+        "PositionComponent.ts",
+        "PlayerInputSystem.ts",
+        "PlayerInputComponent.ts",
+        "PhysicsSystem.ts",
+        "PhysicsBodyComponent.ts",
+        "MovementSystem.ts",
+        "LogicSystem.ts",
+        "HealthSystem.ts",
+        "LibraryDebugTriggers.ts"
+      ],
+      "responsibilities": [
+        "Pre-built Components",
+        "Pre-built Systems",
+        "Component Validation",
+        "Template Management"
+      ],
+      "dependencies": [
+        "core-ecs"
+      ]
+    },
+    {
+      "id": "scripts",
+      "name": "Utility Scripts",
+      "path": "scripts/",
+      "type": "scripts",
+      "files": [
+        "add-node-manifests.ts",
+        "cleanup-nodes.ts",
+        "cleanup-duplicates.ts",
+        "backup-database.ts",
+        "fix-missing-database-entries.ts",
+        "export-asset-registry.ts",
+        "schema.ts",
+        "seed-all.ts",
+        "run-window-service-test.ts",
+        "reseed-widgets.ts",
+        "list-projects.ts",
+        "import-asset-package.ts",
+        "delete-all-widgets.ts",
+        "appwrite-client.ts",
+        "seed-modules.ts",
+        "seed-entity-templates.ts",
+        "seed-database.ts",
+        "seed-components.ts",
+        "seed-projects.ts",
+        "seed-roles.ts",
+        "seed-nodes.ts",
+        "set-project-live.ts",
+        "seed-widgets.ts",
+        "setup-appwrite-schema.ts",
+        "test-label-widget.ts",
+        "sync-asset-registry-to-db.ts",
+        "verify-label-styles-isolation.ts",
+        "validate-logicgraph-runtime.ts",
+        "upsert-widgets-from-manifest.ts",
+        "upsert-nodes-from-manifest.ts",
+        "update-user-assignments.ts",
+        "update-hotreload-logs.ts",
+        "update-editor-library-config-permissions.ts",
+        "test-window-editor-automated.ts",
+        "test-window-definitions.ts",
+        "test-window-creation.ts",
+        "test-widget-registry.ts",
+        "test-stat-widget-integration.ts",
+        "show-recent-nodes.ts",
+        "setup-user-assignments.ts",
+        "setup-editor-visibility-config.ts",
+        "setup-editor-library-config.ts",
+        "setup-database.ts"
+      ],
+      "responsibilities": [
+        "Database Seeding",
+        "Schema Setup",
+        "Testing",
+        "Data Export/Import",
+        "Cleanup"
+      ],
+      "dependencies": [
+        "server-services",
+        "core-config"
+      ]
+    },
+    {
+      "id": "scripts-archive",
+      "name": "Archived Scripts",
+      "path": "scripts/archive/",
+      "type": "archive",
+      "files": [
+        "test-overlap-detection.ts",
+        "node-registry-full-report.ts",
+        "md-inventory.ts",
+        "find-health-nodes.ts",
+        "check-widget-rendering.ts",
+        "check-widget-registry-population.ts",
+        "verify-database-widgets.ts",
+        "check-node-registry.ts",
+        "verify-library-displaymode.ts",
+        "verify-label-widget.ts",
+        "verify-entity-stats.ts",
+        "verify-database.ts",
+        "check-doc-links.ts"
+      ],
+      "responsibilities": [
+        "Legacy Scripts",
+        "Archived Verification Tools"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "tests",
+      "name": "Test Suite",
+      "path": "tests/",
+      "type": "tests",
+      "files": [
+        "jest-axe.d.ts",
+        "setup.ts"
+      ],
+      "responsibilities": [
+        "Jest Configuration",
+        "Test Setup"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "tests-integration",
+      "name": "Integration Tests",
+      "path": "tests/integration/",
+      "type": "tests",
+      "files": [
+        "LabelWidget.integration.test.ts"
+      ],
+      "responsibilities": [
+        "Widget Integration Tests"
+      ],
+      "dependencies": [
+        "core-services-main"
+      ]
+    },
+    {
+      "id": "tests-unit",
+      "name": "Unit Tests",
+      "path": "tests/unit/",
+      "type": "tests",
+      "files": [
+        "InspectorPropsFlow.test.ts",
+        "InventoryManager.test.ts",
+        "RelationManager.test.ts",
+        "MultiValueNode.test.ts",
+        "LogicGraphZoomService.test.ts",
+        "StatManager.basic.test.ts",
+        "StatManager.refactored.test.ts",
+        "StatDefinitionSection.test.ts",
+        "SingleValueNode.test.ts",
+        "SetStatNode.test.ts",
+        "LogicGraphPersistenceService.test.ts",
+        "LogicGraphDragService.test.ts",
+        "StatManager.test.ts",
+        "LogicGraphConnectionValidator.test.ts",
+        "WidgetInspector.test.ts",
+        "TextStyleService.test.ts",
+        "TemplateManager.test.ts",
+        "LayerLibraryService.test.ts",
+        "EquipmentManager.test.ts",
+        "EntityManager.test.ts",
+        "DerivedStats.test.ts",
+        "ConnectionValidator.test.ts",
+        "CanvasSessionService.test.ts"
+      ],
+      "responsibilities": [
+        "Unit Tests for Services",
+        "Unit Tests for ECS",
+        "Unit Tests for Graph Nodes"
+      ],
+      "dependencies": [
+        "core-ecs",
+        "core-graph",
+        "core-services-main"
+      ]
+    },
+    {
+      "id": "tests-unit-services",
+      "name": "Service Unit Tests",
+      "path": "tests/unit/services/",
+      "type": "tests",
+      "files": [
+        "LogicGraphSelectionService.test.ts",
+        "LogicGraphGroupService.test.ts",
+        "LogicGraphConnectionService.test.ts",
+        "CollisionDetectionService.test.ts"
+      ],
+      "responsibilities": [
+        "LogicGraph Service Tests"
+      ],
+      "dependencies": [
+        "core-services-logicgraph"
+      ]
+    },
+    {
+      "id": "tests-mocks",
+      "name": "Test Mocks",
+      "path": "tests/mocks/",
+      "type": "mocks",
+      "files": [
+        "AppwriteMock.ts"
+      ],
+      "responsibilities": [
+        "Appwrite Mocking",
+        "Test Doubles"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "admin-dataflow-debugging",
+      "name": "Dataflow Debugging System",
+      "path": "src/core/ui/admin/dataflow-debugging/",
+      "type": "admin",
+      "files": [
+        "index.ts",
+        "types.ts",
+        "DataflowServiceRegistry.ts",
+        "DataflowDebuggingPanel.tsx",
+        "dataflow-debugging.css"
+      ],
+      "responsibilities": [
+        "Zentrale Debug-Flag Registry",
+        "Service Debug-Aktivierung/Deaktivierung",
+        "Blender-Style UI für Debug-Kontrolle",
+        "Konsolen-Ausgaben Management"
+      ],
+      "dependencies": [
+        "core-ui-admin"
+      ],
+      "exposes": [
+        "DataflowDebuggingPanel",
+        "DataflowServiceRegistry"
+      ]
+    }
+  ],
+  "fileCodeMetrics": {
+    "description": "Codelängen-Analyse aller src/ TypeScript-Dateien",
+    "generatedAt": "2025-11-30",
+    "totalFiles": 329,
+    "batches": [
+      {
+        "id": "A",
+        "name": "XXL Services (>700 LOC)",
+        "fileCount": 10,
+        "lineRange": "759-2099",
+        "files": [
+          {
+            "path": "src/core/dev/tests.ts",
+            "lines": 2099
+          },
+          {
+            "path": "src/core/services/logicgraph/LogicGraphGroupService.ts",
+            "lines": 1403
+          },
+          {
+            "path": "src/core/ui/debug/SystemDebugPanel.tsx",
+            "lines": 1310
+          },
+          {
+            "path": "src/core/ui/admin/TemplateManager.tsx",
+            "lines": 1197
+          },
+          {
+            "path": "src/core/ui/UIEditorPanel.tsx",
+            "lines": 1115
+          },
+          {
+            "path": "src/core/ecs/StatManager.ts",
+            "lines": 994
+          },
+          {
+            "path": "src/core/ui/LibraryPanel.tsx",
+            "lines": 874
+          },
+          {
+            "path": "src/core/inventory/InventoryManager.ts",
+            "lines": 821
+          },
+          {
+            "path": "src/core/ui/modals/ExtendedPropertiesModal.tsx",
+            "lines": 762
+          },
+          {
+            "path": "src/core/ui/logic-graph/hooks/useLogicGraphLifecycle.ts",
+            "lines": 759
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "name": "XL Services (500-724 LOC)",
+        "fileCount": 15,
+        "lineRange": "489-724",
+        "files": [
+          {
+            "path": "src/core/ui/LogicGraphPanel.tsx",
+            "lines": 724
+          },
+          {
+            "path": "src/core/ui/WindowEditorPanel.tsx",
+            "lines": 680
+          },
+          {
+            "path": "src/core/ui/admin/AdminWidgetsPanel.tsx",
+            "lines": 645
+          },
+          {
+            "path": "src/core/services/logicgraph/LogicGraphDragService.ts",
+            "lines": 628
+          },
+          {
+            "path": "src/core/services/logicgraph/ServiceLifecycleManager.ts",
+            "lines": 625
+          },
+          {
+            "path": "src/core/ui/widgets/LabelWidget.tsx",
+            "lines": 615
+          },
+          {
+            "path": "src/core/services/logicgraph/CanvasSessionService.ts",
+            "lines": 606
+          },
+          {
+            "path": "src/core/ui/LayersPanel.tsx",
+            "lines": 590
+          },
+          {
+            "path": "src/core/ui/Toolbar.tsx",
+            "lines": 578
+          },
+          {
+            "path": "src/core/ui/logic-graph/components/LogicGraphDialogs.tsx",
+            "lines": 573
+          },
+          {
+            "path": "src/core/ui/logic-graph/LogicGraphCanvas.tsx",
+            "lines": 526
+          },
+          {
+            "path": "src/core/ecs/RelationManager.ts",
+            "lines": 522
+          },
+          {
+            "path": "src/core/ui/logic-graph/LogicGraphGroups.tsx",
+            "lines": 514
+          },
+          {
+            "path": "src/core/ui/admin/SystemTestPanel.tsx",
+            "lines": 549
+          },
+          {
+            "path": "src/core/services/logicgraph/LogicGraphPersistenceService.ts",
+            "lines": 510
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "name": "L Services (336-482 LOC)",
+        "fileCount": 25,
+        "lineRange": "336-482"
+      },
+      {
+        "id": "D",
+        "name": "M Services (248-330 LOC)",
+        "fileCount": 30,
+        "lineRange": "248-330"
+      },
+      {
+        "id": "E",
+        "name": "S Services (178-246 LOC)",
+        "fileCount": 40,
+        "lineRange": "178-246"
+      },
+      {
+        "id": "F",
+        "name": "XS Services (126-176 LOC)",
+        "fileCount": 50,
+        "lineRange": "126-176"
+      },
+      {
+        "id": "G",
+        "name": "XXS Services (95-125 LOC)",
+        "fileCount": 50,
+        "lineRange": "95-125"
+      },
+      {
+        "id": "H",
+        "name": "Mini Services (63-94 LOC)",
+        "fileCount": 40,
+        "lineRange": "63-94"
+      },
+      {
+        "id": "I",
+        "name": "Micro Services (38-62 LOC)",
+        "fileCount": 35,
+        "lineRange": "38-62"
+      },
+      {
+        "id": "J",
+        "name": "Nano Services (16-37 LOC)",
+        "fileCount": 25,
+        "lineRange": "16-37"
+      },
+      {
+        "id": "K",
+        "name": "Index/Config Files (<16 LOC)",
+        "fileCount": 9,
+        "lineRange": "4-15"
+      }
+    ]
+  },
+  "serverAndAuth": {
+    "note": "Server-only Services (nicht im Browser testbar)",
+    "services": [
+      {
+        "id": "user-service",
+        "path": "src/server/userService.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "User CRUD",
+          "Session mgmt"
+        ],
+        "exposes": [
+          "createUser",
+          "getUserById"
+        ]
+      },
+      {
+        "id": "project-service",
+        "path": "src/server/projectService.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Project CRUD",
+          "Metadata"
+        ],
+        "exposes": [
+          "createProject",
+          "getProjects"
+        ]
+      },
+      {
+        "id": "server-api",
+        "path": "src/server/api.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "HTTP endpoints",
+          "Routing"
+        ],
+        "exposes": [
+          "/auth/login",
+          "/projects"
+        ]
+      },
+      {
+        "id": "server-types",
+        "path": "src/server/types.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Shared types"
+        ],
+        "exposes": []
+      },
+      {
+        "id": "users-service",
+        "path": "src/server/services/UsersService.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Users SDK wrapper"
+        ],
+        "exposes": [
+          "create",
+          "get",
+          "list"
+        ]
+      },
+      {
+        "id": "tasks-service",
+        "path": "src/server/services/TasksService.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Tasks SDK wrapper"
+        ],
+        "exposes": [
+          "create",
+          "get",
+          "list"
+        ]
+      },
+      {
+        "id": "roles-service",
+        "path": "src/server/services/RolesService.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Roles mgmt"
+        ],
+        "exposes": [
+          "assignRole",
+          "revokeRole"
+        ]
+      },
+      {
+        "id": "modules-service",
+        "path": "src/server/services/ModulesService.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Modules mgmt"
+        ],
+        "exposes": [
+          "install",
+          "uninstall",
+          "list"
+        ]
+      },
+      {
+        "id": "auth-service-server",
+        "path": "src/server/services/AuthService.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Auth (server)",
+          "Token mgmt"
+        ],
+        "exposes": [
+          "login",
+          "logout"
+        ]
+      },
+      {
+        "id": "db-service",
+        "path": "src/server/services/db.ts",
+        "runtime": "server",
+        "status": "server-only",
+        "responsibilities": [
+          "Database connector"
+        ],
+        "exposes": [
+          "getDb"
+        ]
+      },
+      {
+        "id": "appwrite-user-service",
+        "path": "src/core/auth/appwriteUserService.ts",
+        "runtime": "shared",
+        "status": "server-linked",
+        "responsibilities": [
+          "Appwrite account client"
+        ],
+        "exposes": [
+          "getAccount",
+          "getSession"
+        ]
+      },
+      {
+        "id": "auth-service-client",
+        "path": "src/core/auth/AuthService.ts",
+        "runtime": "shared",
+        "status": "server-linked",
+        "responsibilities": [
+          "Client auth facade"
+        ],
+        "exposes": [
+          "login",
+          "logout",
+          "isAuthenticated"
+        ]
+      }
+    ]
+  },
+  "templateDatabases": {
+    "note": "Template-specific Databases (Single Database per Template Admin - Phase 1.5.9)",
+    "templates": [
+      {
+        "id": "so-template",
+        "name": "Self Organisation Template",
+        "displayName": "Self Organisation (SO)",
+        "appwriteProjectId": "693329570025723c0d6c",
+        "appwriteDatabaseId": "693329570025723c0d6c",
+        "appwriteEndpoint": "https://cloud.appwrite.io/v1",
+        "status": "production",
+        "description": "Template Admin Database für Self-Organisation Asset - Managed Collections & User Data",
+        "owner": "Template Admin (via Launcher)",
+        "managedCollections": [
+          {
+            "name": "tasks",
+            "purpose": "Task CRUD per User",
+            "fields": [
+              "id",
+              "title",
+              "status",
+              "priority",
+              "createdAt",
+              "updatedAt"
+            ]
+          },
+          {
+            "name": "task_categories",
+            "purpose": "Task Categories/Tags",
+            "fields": [
+              "id",
+              "name",
+              "color",
+              "description"
+            ]
+          }
+        ],
+        "launcherContext": "Launched via GameForge Launcher with authentication",
+        "createdAt": "2025-12-06",
+        "phase": "1.5.10"
+      }
+    ]
+  },
+  "graphNodes": {
+    "note": "Logic Graph Nodes - Node System Components",
+    "services": [
+      {
+        "id": "node-create-drop-table",
+        "name": "CreateDropTableNode",
+        "path": "src/core/graph/nodes/drop/CreateDropTableNode.ts",
+        "type": "graph-node",
+        "category": "Data",
+        "runtime": "browser",
+        "status": "active",
+        "responsibilities": [
+          "Create Drop Table with weighted items",
+          "Validate itemIds and weights",
+          "Output tableId for use in RollDropNode"
+        ],
+        "inputs": [
+          "itemIds (string[])",
+          "weights (number[])"
+        ],
+        "outputs": [
+          "tableId (string)"
+        ],
+        "debugInfo": {
+          "debugFlag": "window.__DEBUG_NODE_DROP__",
+          "triggerFlag": "window.__TRIGGER_NODE_DROP__",
+          "expectedLog": "[CreateDropTableNode] Step 1: Validating inputs"
+        },
+        "phase": "2.3.1",
+        "codeLength": {
+          "total": "~120 LOC"
+        }
+      },
+      {
+        "id": "node-roll-drop",
+        "name": "RollDropNode",
+        "path": "src/core/graph/nodes/drop/RollDropNode.ts",
+        "type": "graph-node",
+        "category": "Data",
+        "runtime": "browser",
+        "status": "active",
+        "responsibilities": [
+          "Weighted random drop selection",
+          "Roll from existing drop table",
+          "Return selected itemId based on weights"
+        ],
+        "inputs": [
+          "tableId (string)"
+        ],
+        "outputs": [
+          "itemId (string)",
+          "success (boolean)"
+        ],
+        "debugInfo": {
+          "debugFlag": "window.__DEBUG_NODE_DROP__",
+          "triggerFlag": "window.__TRIGGER_NODE_DROP__",
+          "expectedLog": "[RollDropNode] Step 1: Validating tableId"
+        },
+        "phase": "2.3.2",
+        "codeLength": {
+          "total": "~135 LOC"
+        }
+      },
+      {
+        "id": "node-send-reward-to-launcher",
+        "name": "SendRewardToLauncherNode",
+        "path": "src/core/graph/nodes/drop/SendRewardToLauncherNode.ts",
+        "type": "graph-node",
+        "category": "Data",
+        "runtime": "browser",
+        "status": "active",
+        "responsibilities": [
+          "Send reward data to GameForge Launcher",
+          "Validate reward payload (itemId, quantity, metadata)",
+          "Use window.postMessage to communicate with launcher"
+        ],
+        "inputs": [
+          "itemId (string)",
+          "quantity (number)",
+          "metadata (any)"
+        ],
+        "outputs": [
+          "success (boolean)",
+          "errorMessage (string)"
+        ],
+        "debugInfo": {
+          "debugFlag": "window.__DEBUG_NODE_DROP__",
+          "triggerFlag": "window.__TRIGGER_NODE_DROP__",
+          "expectedLog": "[SendRewardToLauncherNode] Step 1: Validating reward"
+        },
+        "phase": "2.3.3",
+        "codeLength": {
+          "total": "~190 LOC"
+        }
+      }
+    ]
+  },
+  "statistics": {
+    "totalFiles": 293,
+    "totalModules": 57,
+    "byType": {
+      "services": 42,
+      "ecs": 12,
+      "graph": 9,
+      "nodes": 19,
+      "ui-components": 15,
+      "hooks": 13,
+      "types": 11,
+      "tests": 28,
+      "scripts": 56,
+      "config": 10,
+      "debug": 7,
+      "other": 68
+    }
+  },
+  "criticalPaths": [
+    {
+      "name": "ECS → Graph → Services",
+      "modules": [
+        "core-ecs",
+        "core-graph",
+        "core-services-main",
+        "core-services-logicgraph"
+      ]
+    },
+    {
+      "name": "UI → Services → ECS",
+      "modules": [
+        "core-ui-logic-graph",
+        "core-services-ui",
+        "core-services-logicgraph",
+        "core-ecs"
+      ]
+    },
+    {
+      "name": "Auth → Config → Server",
+      "modules": [
+        "core-auth",
+        "core-config",
+        "server-services"
+      ]
+    }
+  ]
+}

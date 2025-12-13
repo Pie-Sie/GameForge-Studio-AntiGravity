@@ -1,0 +1,212 @@
+step,action,file,code,test,documentation
+1,update,src/core/ui/WidgetInspector.tsx,"// Add after Event Bindings Section
+
+{/* ✨ Widget Features Section */}
+{widgetDefinition.features && widgetDefinition.features.length > 0 && (
+    <InspectorGroup title=""✨ Widget Features"">
+        {widgetDefinition.features.map((feature) => (
+            <BooleanCheckbox
+                key={feature.id}
+                label={feature.name}
+                description={feature.description}
+                checked={getNestedValue(widget.config, feature.propPath) ?? feature.defaultValue}
+                onChange={(checked) => {
+                    const updatedConfig = setNestedValue(
+                        widget.config || {},
+                        feature.propPath,
+                        checked
+                    );
+                    
+                    updateWidget({
+                        ...widget,
+                        config: updatedConfig
+                    });
+                }}
+            />
+        ))}
+    </InspectorGroup>
+)}","// Widget with features
+// Verify: Checkboxes appear for each feature
+// Check 'Enable Decrement Button'
+// Verify: widget.config.showDecrement = true
+// Widget without features
+// Verify: Section not visible","Add Widget Features Section to Inspector"
+2,add-helper-functions,src/core/ui/WidgetInspector.tsx,"/**
+ * Get nested value from object by path
+ * @example getNestedValue({ config: { showDecrement: true } }, 'config.showDecrement') => true
+ */
+function getNestedValue(obj: any, path: string): any {
+    return path.split('.').reduce((acc, part) => acc?.[part], obj);
+}
+
+/**
+ * Set nested value in object by path
+ * @example setNestedValue({}, 'config.showDecrement', true) => { config: { showDecrement: true } }
+ */
+function setNestedValue(obj: any, path: string, value: any): any {
+    const keys = path.split('.');
+    const lastKey = keys.pop()!;
+    const target = keys.reduce((acc, key) => {
+        if (!acc[key]) acc[key] = {};
+        return acc[key];
+    }, obj);
+    target[lastKey] = value;
+    return { ...obj };
+}","// Test getNestedValue
+const obj1 = { config: { showDecrement: true } };
+console.assert(getNestedValue(obj1, 'config.showDecrement') === true);
+
+// Test setNestedValue
+const obj2 = {};
+const result = setNestedValue(obj2, 'config.showDecrement', true);
+console.assert(result.config.showDecrement === true);","Add helper functions for nested prop access"
+3,create,docs/features/FEATURE_TOGGLE_SYSTEM.md,"# Feature Toggle System
+
+**Feature:** P0.3  
+**Component:** WidgetInspector  
+**Version:** 1.0.0
+
+## Beschreibung
+
+Template Admins können Widget Features (z.B. Enable Decrement Button) aktivieren/deaktivieren über Checkboxen im Inspector.
+
+## UI Elements
+
+### 1. Checkboxen (BooleanCheckbox):
+- Label: feature.name (z.B. ""Enable Decrement Button"")
+- Description: feature.description
+- Checked: getNestedValue(widget.config, feature.propPath)
+- onChange: setNestedValue(widget.config, feature.propPath, checked)
+
+## Template Admin Workflow
+
+1. Widget mit Node verbinden (Task 240)
+2. Inspector → Widget Features Section
+3. ✅ ""Enable Decrement Button"" aktivieren
+4. Live-Preview → - Button erscheint im Widget
+5. ✅ ""Enable Reset Button"" aktivieren
+6. Live-Preview → 🔄 Button erscheint im Widget
+
+## Technical Details
+
+### Widget Manifest (features):
+```json
+{
+    ""id"": ""click-counter-widget"",
+    ""features"": [
+        {
+            ""id"": ""enable_decrementButton"",
+            ""name"": ""Enable Decrement Button"",
+            ""description"": ""Shows the decrement (-) button"",
+            ""defaultValue"": false,
+            ""propPath"": ""config.showDecrement""
+        },
+        {
+            ""id"": ""enable_resetButton"",
+            ""name"": ""Enable Reset Button"",
+            ""description"": ""Shows the reset (🔄) button"",
+            ""defaultValue"": false,
+            ""propPath"": ""config.showReset""
+        }
+    ]
+}
+```
+
+### Widget Config:
+```typescript
+interface WidgetConfig {
+    showDecrement?: boolean;
+    showReset?: boolean;
+}
+```
+
+### Widget Implementation:
+```typescript
+const { showDecrement = false, showReset = false } = config;
+
+return (
+    <Container>
+        <IncrementButton>+</IncrementButton>
+        {showDecrement && <DecrementButton>-</DecrementButton>}
+        {showReset && <ResetButton>🔄</ResetButton>}
+    </Container>
+);
+```
+
+### Helper Functions:
+
+#### getNestedValue(obj, path):
+```typescript
+const value = getNestedValue({ config: { showDecrement: true } }, 'config.showDecrement');
+// Returns: true
+```
+
+#### setNestedValue(obj, path, value):
+```typescript
+const result = setNestedValue({}, 'config.showDecrement', true);
+// Returns: { config: { showDecrement: true } }
+```
+
+## Debugging
+
+### Problem: Checkbox nicht checked trotz config
+**Lösung:**
+- Check propPath: `'config.showDecrement'`
+- Check getNestedValue() return value
+- Console: `console.log(getNestedValue(widget.config, 'config.showDecrement'))`
+
+### Problem: Feature Toggle wirkt nicht im Widget
+**Lösung:**
+- Check Widget conditional render: `{showDecrement && ...}`
+- Check Widget props destructuring
+
+## Best Practices
+
+✅ DO: features array in Manifest definieren
+✅ DO: propPath präzise setzen
+❌ DON'T: Keine hardcoded Features
+❌ DON'T: Keine falschen propPaths
+","Open docs/features/FEATURE_TOGGLE_SYSTEM.md and verify content","Create comprehensive documentation"
+4,add-test-button,src/core/ui/SystemTestPanel.tsx,"const testFeatureToggleUI = () => {
+    console.log('[TEST] Feature-Toggle UI');
+    
+    const widget1 = {
+        id: '1',
+        type: 'click-counter',
+        config: {}
+    };
+    const widgetDef = {
+        features: [
+            { id: 'enable_decrement', name: 'Enable Decrement', propPath: 'config.showDecrement', defaultValue: false },
+            { id: 'enable_reset', name: 'Enable Reset', propPath: 'config.showReset', defaultValue: false }
+        ]
+    };
+    console.log('Test 1: Widget mit Features', widget1, widgetDef);
+    // Expected: 2 Checkboxen erscheinen
+    
+    console.log('Test 2: Enable Decrement Checkbox aktivieren');
+    // Expected: widget.config.showDecrement = true
+    
+    console.log('Test 3: Widget im Preview sollte Decrement Button zeigen');
+    // Expected: - Button erscheint
+    
+    const obj = { config: { label: 'Test' } };
+    const result = setNestedValue(obj, 'config.showDecrement', true);
+    console.log('Test 4: setNestedValue', result);
+    // Expected: { config: { label: 'Test', showDecrement: true } }
+};
+
+// In return:
+<button onClick={testFeatureToggleUI}>Test Feature-Toggle UI</button>","Click button and verify:
+1. Console logs appear
+2. Checkboxes render for each feature
+3. Toggle checkbox → config updated
+4. Helper functions work correctly
+5. Live-Preview updates","Add manual test button to SystemTestPanel"
+5,verify,all,,"Run final checks:
+1. No TypeScript errors
+2. No ESLint warnings
+3. Widget Features section renders
+4. Checkboxes work correctly
+5. Helper functions tested
+6. Documentation complete","Final verification of implementation"

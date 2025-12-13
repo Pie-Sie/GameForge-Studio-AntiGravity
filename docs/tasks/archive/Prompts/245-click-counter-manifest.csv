@@ -1,0 +1,252 @@
+step,action,file,code,test,documentation
+1,update,src/core/graph/node-manifest.json,"{
+    ""nodes"": [
+        {
+            ""id"": ""counter-node"",
+            ""name"": ""Counter Node"",
+            ""category"": ""State Management"",
+            ""subcategory"": ""Counters"",
+            ""description"": ""Manages a simple counter state with increment, decrement, and reset actions"",
+            ""version"": ""1.0.0"",
+            ""author"": ""GameForge Studio"",
+            ""className"": ""CounterNode"",
+            ""filePath"": ""src/core/library/CounterNode.ts"",
+            ""inputs"": [
+                { ""id"": ""increment"", ""name"": ""Increment"", ""description"": ""Increases count by 1"", ""eventPattern"": ""node:increment:<nodeId>"" },
+                { ""id"": ""decrement"", ""name"": ""Decrement"", ""description"": ""Decreases count by 1"", ""eventPattern"": ""node:decrement:<nodeId>"" },
+                { ""id"": ""reset"", ""name"": ""Reset"", ""description"": ""Resets count to 0"", ""eventPattern"": ""node:reset:<nodeId>"" },
+                { ""id"": ""get-value"", ""name"": ""Get Value"", ""description"": ""Requests current count value"", ""eventPattern"": ""node:get-value:<nodeId>"" }
+            ],
+            ""outputs"": [
+                { ""id"": ""value"", ""name"": ""Value"", ""description"": ""Emits current count value"", ""eventPattern"": ""node:value:<nodeId>"", ""payload"": ""{ value: number, nodeId: string }"" },
+                { ""id"": ""error"", ""name"": ""Error"", ""description"": ""Emits error message"", ""eventPattern"": ""node:error:<nodeId>"", ""payload"": ""{ error: string, nodeId: string }"" }
+            ],
+            ""defaultConfig"": {
+                ""initialValue"": 0
+            }
+        }
+    ]
+}","// Load node-manifest.json
+const manifest = loadNodeManifest();
+const counterNode = manifest.nodes.find(n => n.id === 'counter-node');
+console.assert(counterNode !== undefined);
+console.assert(counterNode.inputs.length === 4);
+console.assert(counterNode.outputs.length === 2);","Add CounterNode entry to node-manifest.json"
+2,update,src/core/widgets/widget-registry.ts,"import { ClickCounterWidget } from './ClickCounterWidget';
+
+/**
+ * Widget Registry
+ * Maps widget IDs to React Components
+ */
+export const widgetRegistry: Record<string, React.ComponentType<any>> = {
+    // ...existing widgets
+    'click-counter-widget': ClickCounterWidget,
+};
+
+/**
+ * Load Widget Component by ID
+ */
+export function loadWidget(widgetId: string): React.ComponentType<any> | null {
+    const Widget = widgetRegistry[widgetId];
+    if (!Widget) {
+        console.error(`[WidgetRegistry] Widget not found: ${widgetId}`);
+        return null;
+    }
+    return Widget;
+}","// Test loadWidget
+const Widget = loadWidget('click-counter-widget');
+console.assert(Widget !== null);
+console.assert(Widget === ClickCounterWidget);","Register ClickCounterWidget in widget-registry.ts"
+3,update,src/core/widgets/widget-manifest-loader.ts,"import clickCounterManifest from './ClickCounterWidget.manifest.json';
+
+/**
+ * Widget Manifest Loader
+ */
+export function loadWidgetManifests(): WidgetManifest[] {
+    return [
+        // ...existing manifests
+        clickCounterManifest,
+    ];
+}
+
+/**
+ * Get Widget Manifest by ID
+ */
+export function getWidgetManifest(widgetId: string): WidgetManifest | null {
+    const manifests = loadWidgetManifests();
+    const manifest = manifests.find(m => m.id === widgetId);
+    if (!manifest) {
+        console.error(`[WidgetManifestLoader] Manifest not found: ${widgetId}`);
+        return null;
+    }
+    return manifest;
+}","// Test getWidgetManifest
+const manifest = getWidgetManifest('click-counter-widget');
+console.assert(manifest !== null);
+console.assert(manifest.id === 'click-counter-widget');","Add ClickCounterWidget manifest to loader"
+4,add-validation,src/core/widgets/widget-manifest-loader.ts,"/**
+ * Validate Widget Manifest
+ */
+export function validateWidgetManifest(manifest: WidgetManifest): boolean {
+    // Required fields
+    if (!manifest.id || !manifest.name || !manifest.version) {
+        console.error('[WidgetManifestLoader] Missing required fields');
+        return false;
+    }
+    
+    // requiresNode validation
+    if (manifest.requiresNode && (!manifest.compatibleNodes || manifest.compatibleNodes.length === 0)) {
+        console.error('[WidgetManifestLoader] requiresNode=true but no compatibleNodes defined');
+        return false;
+    }
+    
+    // features validation
+    if (manifest.features) {
+        for (const feature of manifest.features) {
+            if (!feature.id || !feature.name || !feature.propPath) {
+                console.error(`[WidgetManifestLoader] Invalid feature: ${feature.id}`);
+                return false;
+            }
+        }
+    }
+    
+    return true;
+}","// Test validateWidgetManifest
+const validManifest = { id: 'test', name: 'Test', version: '1.0.0', requiresNode: true, compatibleNodes: ['counter-node'] };
+console.assert(validateWidgetManifest(validManifest) === true);
+
+const invalidManifest = { id: 'test', requiresNode: true, compatibleNodes: [] };
+console.assert(validateWidgetManifest(invalidManifest) === false);","Add validateWidgetManifest function"
+5,create,docs/examples/CLICK_COUNTER_EXAMPLE.md,"# Click Counter Example
+
+**Version:** 1.0.0  
+**Components:** CounterNode + ClickCounterWidget  
+**Category:** Complete Example
+
+## Beschreibung
+
+Das Click Counter Beispiel demonstriert die vollständige Integration von Node + Widget + Inspector.
+
+## Components
+
+### 1. CounterNode
+- **ID:** `counter-node`
+- **Category:** State Management
+- **Actions:** increment, decrement, reset, get-value
+- **State:** count (number)
+
+### 2. ClickCounterWidget
+- **ID:** `click-counter-widget`
+- **Category:** Input
+- **Props:** nodeId, label, showDecrement, showReset
+- **Features:** Enable Decrement Button, Enable Reset Button
+
+## Template Admin Workflow
+
+### Schritt 1: Widget platzieren
+1. Windows Editor öffnen
+2. Widget Library → ""Input"" Category
+3. ""Click Counter Widget"" auswählen
+4. Auf Page ziehen
+
+### Schritt 2: Node verbinden
+1. Widget selektieren
+2. Inspector → Node Configuration
+3. Dropdown → ""Counter Node"" auswählen
+4. ✅ Connected to: counter-node
+
+### Schritt 3: Features aktivieren
+1. Inspector → Widget Features
+2. ✅ Enable Decrement Button
+3. ✅ Enable Reset Button
+4. Live-Preview: Buttons erscheinen
+
+### Schritt 4: Testen
+1. + Button klicken → Count: 1
+2. - Button klicken → Count: 0
+3. 🔄 Button klicken → Count: 0
+
+## SuperAdmin: Asset Creation
+
+### Schritt 1-4: [Node + Widget erstellen]
+
+### Schritt 5: Registry Integration
+```typescript
+// widget-registry.ts
+export const widgetRegistry = {
+    'click-counter-widget': ClickCounterWidget
+};
+
+// node-manifest.json
+{ ""id"": ""counter-node"", ""name"": ""Counter Node"", ... }
+```
+
+## Debugging
+
+### Problem: Widget nicht in Library
+**Lösung:**
+- Check widget-registry.ts Entry
+- Check widget-manifest-loader.ts Import
+- Restart Dev Server
+
+### Problem: Node verbinden funktioniert nicht
+**Lösung:**
+- Check node-manifest.json Entry
+- Check CounterNode Import
+- Check EventBus Integration
+
+## Best Practices
+
+✅ DO: Jedes Asset dokumentieren
+✅ DO: Manifests validieren
+❌ DON'T: Keine Assets ohne Manifest
+","Open docs/examples/CLICK_COUNTER_EXAMPLE.md and verify content","Create comprehensive example documentation"
+6,add-test-button,src/core/ui/SystemTestPanel.tsx,"const testClickCounterIntegration = () => {
+    console.log('[TEST] Click Counter Integration');
+    
+    // Step 1: Load Widget
+    const Widget = loadWidget('click-counter-widget');
+    console.log('Step 1: Widget loaded', Widget);
+    
+    // Step 2: Load Manifest
+    const manifest = getWidgetManifest('click-counter-widget');
+    console.log('Step 2: Manifest loaded', manifest);
+    
+    // Step 3: Validate
+    const isValid = validateWidgetManifest(manifest);
+    console.log('Step 3: Manifest valid', isValid);
+    
+    // Step 4: Initialize Node
+    const node = new CounterNode('demo-integration', 0);
+    console.log('Step 4: Node initialized', node);
+    
+    // Step 5: Render
+    const testContainer = document.createElement('div');
+    testContainer.id = 'click-counter-integration-test';
+    document.body.appendChild(testContainer);
+    
+    const root = ReactDOM.createRoot(testContainer);
+    root.render(<Widget config={{ nodeId: 'demo-integration', label: 'Integration Test', showDecrement: true, showReset: true }} />);
+    
+    console.log('[TEST] Widget rendered. Test manually.');
+};
+
+// In return:
+<button onClick={testClickCounterIntegration}>Test Click Counter Integration</button>","Click button and verify:
+1. Widget loads from registry
+2. Manifest loads correctly
+3. Manifest validates successfully
+4. Node initializes
+5. Widget renders in browser
+6. + button increments
+7. - button decrements
+8. 🔄 button resets","Add end-to-end test button"
+7,verify,all,,"Run all tests:
+1. Unit tests pass (4 tests)
+2. End-to-End test passes
+3. Widget in Library visible
+4. Registry loading works
+5. Manifest validation works
+6. No TypeScript errors
+7. No ESLint warnings
+8. Documentation complete","Final verification of integration"

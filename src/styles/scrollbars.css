@@ -1,0 +1,41 @@
+:root {
+  --scrollbar-track-bg:#2a2a2a;
+  --scrollbar-thumb-bg:#4a4a4a;
+  --scrollbar-thumb-hover-bg:#5a5a5a;
+  --scrollbar-thumb-active-bg:#6a6a6a;
+  --scrollbar-width:12px;
+  --scrollbar-corner-bg:#2a2a2a;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb-bg) var(--scrollbar-track-bg);
+}
+
+/* WebKit */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track-bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: 6px;
+  border: 1px solid var(--scrollbar-track-bg);
+  min-height: 24px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover-bg); }
+::-webkit-scrollbar-thumb:active { background: var(--scrollbar-thumb-active-bg); }
+::-webkit-scrollbar-corner { background: var(--scrollbar-corner-bg); }
+
+/* BUGFIX (2025-11-18): scrollbar-gutter VOLLSTÄNDIG ENTFERNT per SUP-TODO */
+.scroll-container-gutter {
+  /* ★ scrollbar-gutter: stable; → REMOVED - kein reservierter Platz mehr */
+  /* Scrollbar rendert als Overlay, contentPaddingRight = 0 in librarySpacingConfig */
+}
+
+/* 🔥 CRITICAL FIX (2025-11-18): TabSystem scrollbar enforcement */
+.tab-system-scrollable {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  /* MUST override any parent styles that set overflow: hidden */
+  /* This is the ONLY scroll owner for Inspector content */
+}

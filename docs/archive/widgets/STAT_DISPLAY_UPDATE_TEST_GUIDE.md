@@ -1,0 +1,1 @@
+(Moved) STAT Display Update Test Guide - moved to docs/widgets.

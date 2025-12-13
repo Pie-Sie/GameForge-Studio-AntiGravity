@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Bearbeite die `src/core/assets/ui-widget-manifest.json`. Füge den Widget-Definitionen für 'task-list' und 'create-task-form' die Eigenschaft `"asset": "Selforganisation"` hinzu."

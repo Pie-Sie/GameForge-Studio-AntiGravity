@@ -1,0 +1,698 @@
+{
+  "window-editor-panel": {
+    "name": "WindowEditorPanel",
+    "logPrefix": "[WindowEditorPanel]",
+    "filePath": "src/core/ui/WindowEditorPanel.tsx",
+    "category": "ui"
+  },
+  "group-bounds-calculator": {
+    "name": "groupBoundsCalculator",
+    "logPrefix": "[GroupBoundsCalc]",
+    "filePath": "src/core/utils/groupBoundsCalculator.ts",
+    "category": "utils"
+  },
+  "movement-system": {
+    "name": "MovementSystem",
+    "logPrefix": "[MovementSystem]",
+    "filePath": "src/core/library/MovementSystem.ts",
+    "category": "library"
+  },
+  "server-api": {
+    "name": "api",
+    "logPrefix": "[ServerAPI]",
+    "filePath": "src/server/api.ts",
+    "category": "server"
+  },
+  "lg-canvas-session": {
+    "name": "CanvasSessionService",
+    "logPrefix": "[CanvasSession]",
+    "filePath": "src/core/services/logicgraph/CanvasSessionService.ts",
+    "category": "graph"
+  },
+  "lg-collision-detection": {
+    "name": "CollisionDetectionService",
+    "logPrefix": "[CollisionDetection]",
+    "filePath": "src/core/services/logicgraph/CollisionDetectionService.ts",
+    "category": "graph"
+  },
+  "hook-logic-graph-handlers": {
+    "name": "useLogicGraphHandlers",
+    "logPrefix": "[useLogicGraphHandlers]",
+    "filePath": "src/core/ui/logic-graph/hooks/useLogicGraphHandlers.ts",
+    "category": "ui"
+  },
+  "lg-group-bounds": {
+    "name": "GroupBoundsService",
+    "logPrefix": "[GroupBounds]",
+    "filePath": "src/core/services/logicgraph/GroupBoundsService.ts",
+    "category": "graph"
+  },
+  "score-component": {
+    "name": "ScoreComponent",
+    "logPrefix": "[ScoreComponent]",
+    "filePath": "src/core/library/ScoreComponent.ts",
+    "category": "library"
+  },
+  "library-panel": {
+    "name": "LibraryPanel",
+    "logPrefix": "[LibraryPanel]",
+    "filePath": "src/core/ui/LibraryPanel.tsx",
+    "category": "ui"
+  },
+  "ecs-entity-manager": {
+    "name": "EntityManager",
+    "logPrefix": "[EntityManager]",
+    "filePath": "src/core/ecs/EntityManager.ts",
+    "category": "ecs"
+  },
+  "font-property": {
+    "name": "FontPropertyService",
+    "logPrefix": "[FontProperty]",
+    "filePath": "src/core/services/FontPropertyService.ts",
+    "category": "services"
+  },
+  "ecs-event-bus": {
+    "name": "EventBus",
+    "logPrefix": "[EventBus]",
+    "filePath": "src/core/ecs/EventBus.ts",
+    "category": "ecs"
+  },
+  "local-storage-cleanup": {
+    "name": "LocalStorageCleanupService",
+    "logPrefix": "[LocalStorageCleanup]",
+    "filePath": "src/core/services/debug/LocalStorageCleanupService.ts",
+    "category": "debug"
+  },
+  "node-execution-monitor": {
+    "name": "NodeExecutionMonitor",
+    "logPrefix": "[NodeExecution]",
+    "filePath": "src/core/debug/NodeExecutionMonitor.ts",
+    "category": "debug"
+  },
+  "node-registry": {
+    "name": "NodeRegistry",
+    "logPrefix": "[NodeRegistry]",
+    "filePath": "src/core/services/NodeRegistry.ts",
+    "category": "services"
+  },
+  "spacing-property": {
+    "name": "SpacingPropertyService",
+    "logPrefix": "[SpacingProperty]",
+    "filePath": "src/core/services/SpacingPropertyService.ts",
+    "category": "services"
+  },
+  "lg-groups": {
+    "name": "LogicGraphGroups",
+    "logPrefix": "[LGGroups]",
+    "filePath": "src/core/ui/logic-graph/LogicGraphGroups.tsx",
+    "category": "ui"
+  },
+  "derived-stat-calculator": {
+    "name": "DerivedStatCalculator",
+    "logPrefix": "[DerivedStatCalculator]",
+    "filePath": "src/core/stats/DerivedStatCalculator.ts",
+    "category": "data"
+  },
+  "window-definition": {
+    "name": "WindowDefinitionService",
+    "logPrefix": "[WindowDefinitionService]",
+    "filePath": "src/core/services/WindowDefinitionService.ts",
+    "category": "services"
+  },
+  "graph-validation": {
+    "name": "graphValidation",
+    "logPrefix": "[GraphValidation]",
+    "filePath": "src/core/utils/graphValidation.ts",
+    "category": "utils"
+  },
+  "hook-task-list-styles": {
+    "name": "useTaskListStyles",
+    "logPrefix": "[useTaskListStyles]",
+    "filePath": "src/core/ui/hooks/useTaskListStyles.ts",
+    "category": "ui"
+  },
+  "system-debug-panel": {
+    "name": "SystemDebugPanel",
+    "logPrefix": "[SystemDebugPanel]",
+    "filePath": "src/core/ui/debug/SystemDebugPanel.tsx",
+    "category": "ui"
+  },
+  "event-bus-logger": {
+    "name": "EventBusLogger",
+    "logPrefix": "[EventBusLogger]",
+    "filePath": "src/core/debug/EventBusLogger.ts",
+    "category": "debug"
+  },
+  "test-logger": {
+    "name": "TestLogger",
+    "logPrefix": "[TestLogger]",
+    "filePath": "src/core/dev/TestLogger.ts",
+    "category": "debug"
+  },
+  "layers-panel-state": {
+    "name": "LayersPanelStateService",
+    "logPrefix": "[LayersPanelState]",
+    "filePath": "src/core/services/ui/LayersPanelStateService.ts",
+    "category": "ui"
+  },
+  "player-input-component": {
+    "name": "PlayerInputComponent",
+    "logPrefix": "[PlayerInputComponent]",
+    "filePath": "src/core/library/PlayerInputComponent.ts",
+    "category": "library"
+  },
+  "logic-graph-debug": {
+    "name": "LogicGraphDebugService",
+    "logPrefix": "[LGDebug]",
+    "filePath": "src/core/services/debug/LogicGraphDebugService.ts",
+    "category": "debug"
+  },
+  "ecs-relation-manager": {
+    "name": "RelationManager",
+    "logPrefix": "[RelationManager]",
+    "filePath": "src/core/ecs/RelationManager.ts",
+    "category": "ecs"
+  },
+  "runtime-context": {
+    "name": "RuntimeContext",
+    "logPrefix": "[RuntimeContext]",
+    "filePath": "src/core/runtime/RuntimeContext.ts",
+    "category": "runtime"
+  },
+  "lg-node-creation": {
+    "name": "NodeCreationService",
+    "logPrefix": "[NodeCreation]",
+    "filePath": "src/core/services/logicgraph/NodeCreationService.ts",
+    "category": "graph"
+  },
+  "data-service": {
+    "name": "dataService",
+    "logPrefix": "[DataService]",
+    "filePath": "src/core/data/dataService.ts",
+    "category": "data"
+  },
+  "asset-import": {
+    "name": "AssetImportService",
+    "logPrefix": "[AssetImport]",
+    "filePath": "src/core/services/AssetImportService.ts",
+    "category": "services"
+  },
+  "sprite-component": {
+    "name": "SpriteComponent",
+    "logPrefix": "[SpriteComponent]",
+    "filePath": "src/core/library/SpriteComponent.ts",
+    "category": "library"
+  },
+  "lg-connection-validator": {
+    "name": "LogicGraphConnectionValidator",
+    "logPrefix": "[LGConnectionValidator]",
+    "filePath": "src/core/services/logicgraph/LogicGraphConnectionValidator.ts",
+    "category": "graph"
+  },
+  "component-base": {
+    "name": "ComponentBase",
+    "logPrefix": "[ComponentBase]",
+    "filePath": "src/core/library/ComponentBase.ts",
+    "category": "library"
+  },
+  "hook-logic-graph-events": {
+    "name": "useLogicGraphEvents",
+    "logPrefix": "[useLogicGraphEvents]",
+    "filePath": "src/core/ui/logic-graph/hooks/useLogicGraphEvents.ts",
+    "category": "ui"
+  },
+  "hover-property": {
+    "name": "HoverPropertyService",
+    "logPrefix": "[HoverProperty]",
+    "filePath": "src/core/services/HoverPropertyService.ts",
+    "category": "services"
+  },
+  "widget-export": {
+    "name": "WidgetExportService",
+    "logPrefix": "[WidgetExport]",
+    "filePath": "src/core/services/WidgetExportService.ts",
+    "category": "services"
+  },
+  "health-component": {
+    "name": "HealthComponent",
+    "logPrefix": "[HealthComponent]",
+    "filePath": "src/core/library/HealthComponent.ts",
+    "category": "library"
+  },
+  "toolbar": {
+    "name": "Toolbar",
+    "logPrefix": "[Toolbar]",
+    "filePath": "src/core/ui/Toolbar.tsx",
+    "category": "ui"
+  },
+  "port-positioning": {
+    "name": "portPositioning",
+    "logPrefix": "[PortPositioning]",
+    "filePath": "src/core/utils/portPositioning.ts",
+    "category": "utils"
+  },
+  "border-property": {
+    "name": "BorderPropertyService",
+    "logPrefix": "[BorderProperty]",
+    "filePath": "src/core/services/BorderPropertyService.ts",
+    "category": "services"
+  },
+  "equipment-manager": {
+    "name": "EquipmentManager",
+    "logPrefix": "[EquipmentManager]",
+    "filePath": "src/core/equipment/EquipmentManager.ts",
+    "category": "data"
+  },
+  "physics-body-component": {
+    "name": "PhysicsBodyComponent",
+    "logPrefix": "[PhysicsBodyComponent]",
+    "filePath": "src/core/library/PhysicsBodyComponent.ts",
+    "category": "library"
+  },
+  "hook-layers-panel-handlers": {
+    "name": "useLayersPanelHandlers",
+    "logPrefix": "[useLayersPanelHandlers]",
+    "filePath": "src/core/ui/layers-panel/hooks/useLayersPanelHandlers.ts",
+    "category": "ui"
+  },
+  "ecs-stat-manager": {
+    "name": "StatManager",
+    "logPrefix": "[StatManager]",
+    "filePath": "src/core/ecs/StatManager.ts",
+    "category": "ecs"
+  },
+  "lg-selection-service": {
+    "name": "LogicGraphSelectionService",
+    "logPrefix": "[LGSelection]",
+    "filePath": "src/core/services/logicgraph/LogicGraphSelectionService.ts",
+    "category": "graph"
+  },
+  "position-component": {
+    "name": "PositionComponent",
+    "logPrefix": "[PositionComponent]",
+    "filePath": "src/core/library/PositionComponent.ts",
+    "category": "library"
+  },
+  "debug-manager": {
+    "name": "DebugManager",
+    "logPrefix": "[DebugManager]",
+    "filePath": "src/core/debug/DebugManager.ts",
+    "category": "debug"
+  },
+  "physics-system": {
+    "name": "PhysicsSystem",
+    "logPrefix": "[PhysicsSystem]",
+    "filePath": "src/core/library/PhysicsSystem.ts",
+    "category": "library"
+  },
+  "group-context-menu": {
+    "name": "GroupContextMenuService",
+    "logPrefix": "[GroupContextMenu]",
+    "filePath": "src/core/services/ui/GroupContextMenuService.ts",
+    "category": "ui"
+  },
+  "renderer-fix": {
+    "name": "Renderer_fix",
+    "logPrefix": "[Renderer_fix]",
+    "filePath": "src/core/rendering/Renderer_fix.ts",
+    "category": "rendering"
+  },
+  "ecs-system-manager": {
+    "name": "SystemManager",
+    "logPrefix": "[SystemManager]",
+    "filePath": "src/core/ecs/SystemManager.ts",
+    "category": "ecs"
+  },
+  "devtools": {
+    "name": "devtools",
+    "logPrefix": "[DevTools]",
+    "filePath": "src/core/debug/devtools.ts",
+    "category": "debug"
+  },
+  "viewport-utils": {
+    "name": "viewportUtils",
+    "logPrefix": "[ViewportUtils]",
+    "filePath": "src/core/utils/viewportUtils.ts",
+    "category": "utils"
+  },
+  "ecs-template-manager": {
+    "name": "TemplateManager",
+    "logPrefix": "[TemplateManager]",
+    "filePath": "src/core/ecs/TemplateManager.ts",
+    "category": "ecs"
+  },
+  "widget-registry": {
+    "name": "WidgetRegistry",
+    "logPrefix": "[WidgetRegistry]",
+    "filePath": "src/core/services/WidgetRegistry.ts",
+    "category": "services"
+  },
+  "animation-property": {
+    "name": "AnimationPropertyService",
+    "logPrefix": "[AnimationProperty]",
+    "filePath": "src/core/services/AnimationPropertyService.ts",
+    "category": "services"
+  },
+  "widget-style": {
+    "name": "widgetStyleService",
+    "logPrefix": "[WidgetStyle]",
+    "filePath": "src/core/services/widgetStyleService.ts",
+    "category": "services"
+  },
+  "layers-panel-computation": {
+    "name": "LayersPanelComputationService",
+    "logPrefix": "[LayersPanelComputation]",
+    "filePath": "src/core/services/ui/LayersPanelComputationService.ts",
+    "category": "ui"
+  },
+  "ai-patrol-system": {
+    "name": "AIPatrolSystem",
+    "logPrefix": "[AIPatrolSystem]",
+    "filePath": "src/core/library/AIPatrolSystem.ts",
+    "category": "library"
+  },
+  "hook-dynamic-spacer": {
+    "name": "useDynamicSpacer",
+    "logPrefix": "[useDynamicSpacer]",
+    "filePath": "src/core/ui/hooks/useDynamicSpacer.ts",
+    "category": "ui"
+  },
+  "lg-persistence": {
+    "name": "LogicGraphPersistenceService",
+    "logPrefix": "[LGPersistence]",
+    "filePath": "src/core/services/logicgraph/LogicGraphPersistenceService.ts",
+    "category": "graph"
+  },
+  "vite-hmr-integration": {
+    "name": "ViteHMRIntegration",
+    "logPrefix": "[ViteHMRIntegration]",
+    "filePath": "src/core/dev/ViteHMRIntegration.ts",
+    "category": "debug"
+  },
+  "project-manager": {
+    "name": "ProjectManager",
+    "logPrefix": "[ProjectManager]",
+    "filePath": "src/core/project/ProjectManager.ts",
+    "category": "data"
+  },
+  "hook-layers-panel-events": {
+    "name": "useLayersPanelEvents",
+    "logPrefix": "[useLayersPanelEvents]",
+    "filePath": "src/core/ui/layers-panel/hooks/useLayersPanelEvents.ts",
+    "category": "ui"
+  },
+  "google-fonts": {
+    "name": "googleFonts",
+    "logPrefix": "[googleFonts]",
+    "filePath": "src/core/utils/googleFonts.ts",
+    "category": "utils"
+  },
+  "ai-patrol-component": {
+    "name": "AIPatrolComponent",
+    "logPrefix": "[AIPatrolComponent]",
+    "filePath": "src/core/library/AIPatrolComponent.ts",
+    "category": "library"
+  },
+  "node-geometry": {
+    "name": "nodeGeometry",
+    "logPrefix": "[NodeGeometry]",
+    "filePath": "src/core/utils/nodeGeometry.ts",
+    "category": "utils"
+  },
+  "collider-component": {
+    "name": "ColliderComponent",
+    "logPrefix": "[ColliderComponent]",
+    "filePath": "src/core/library/ColliderComponent.ts",
+    "category": "library"
+  },
+  "template-manager": {
+    "name": "TemplateManager",
+    "logPrefix": "[TemplateManager]",
+    "filePath": "src/core/ui/admin/TemplateManager.tsx",
+    "category": "ui"
+  },
+  "hot-reload-manager": {
+    "name": "HotReloadManager",
+    "logPrefix": "[HotReloadManager]",
+    "filePath": "src/core/dev/HotReloadManager.ts",
+    "category": "debug"
+  },
+  "graph-layout": {
+    "name": "GraphLayoutService",
+    "logPrefix": "[GraphLayout]",
+    "filePath": "src/core/services/GraphLayoutService.ts",
+    "category": "services"
+  },
+  "lg-group-service": {
+    "name": "LogicGraphGroupService",
+    "logPrefix": "[LGGroup]",
+    "filePath": "src/core/services/logicgraph/LogicGraphGroupService.ts",
+    "category": "graph"
+  },
+  "logic-graph-panel": {
+    "name": "LogicGraphPanel",
+    "logPrefix": "[LogicGraphPanel]",
+    "filePath": "src/core/ui/LogicGraphPanel.tsx",
+    "category": "ui"
+  },
+  "asset-registry": {
+    "name": "AssetRegistryService",
+    "logPrefix": "[AssetRegistry]",
+    "filePath": "src/core/services/AssetRegistryService.ts",
+    "category": "services"
+  },
+  "lg-lifecycle-manager": {
+    "name": "ServiceLifecycleManager",
+    "logPrefix": "[LGLifecycle]",
+    "filePath": "src/core/services/logicgraph/ServiceLifecycleManager.ts",
+    "category": "graph"
+  },
+  "system-test-panel": {
+    "name": "SystemTestPanel",
+    "logPrefix": "[SystemTestPanel]",
+    "filePath": "src/core/ui/admin/SystemTestPanel.tsx",
+    "category": "ui"
+  },
+  "user-service": {
+    "name": "userService",
+    "logPrefix": "[UserService]",
+    "filePath": "src/server/userService.ts",
+    "category": "server"
+  },
+  "widget-state-manager": {
+    "name": "WidgetStateManager",
+    "logPrefix": "[WidgetStateManager]",
+    "filePath": "src/core/dev/WidgetStateManager.ts",
+    "category": "debug"
+  },
+  "style-manager": {
+    "name": "styleManager",
+    "logPrefix": "[styleManager]",
+    "filePath": "src/core/utils/styleManager.ts",
+    "category": "utils"
+  },
+  "label-widget": {
+    "name": "LabelWidget",
+    "logPrefix": "[LabelWidget]",
+    "filePath": "src/core/ui/widgets/LabelWidget.tsx",
+    "category": "ui"
+  },
+  "velocity-component": {
+    "name": "VelocityComponent",
+    "logPrefix": "[VelocityComponent]",
+    "filePath": "src/core/library/VelocityComponent.ts",
+    "category": "library"
+  },
+  "auth-context": {
+    "name": "AuthContext",
+    "logPrefix": "[AuthContext]",
+    "filePath": "src/core/auth/AuthContext.tsx",
+    "category": "server"
+  },
+  "renderer": {
+    "name": "Renderer",
+    "logPrefix": "[Renderer]",
+    "filePath": "src/core/rendering/Renderer.ts",
+    "category": "rendering"
+  },
+  "layers-panel": {
+    "name": "LayersPanel",
+    "logPrefix": "[LayersPanel]",
+    "filePath": "src/core/ui/LayersPanel.tsx",
+    "category": "ui"
+  },
+  "ui-editor-panel": {
+    "name": "UIEditorPanel",
+    "logPrefix": "[UIEditorPanel]",
+    "filePath": "src/core/ui/UIEditorPanel.tsx",
+    "category": "ui"
+  },
+  "hook-layers-panel-selection": {
+    "name": "useLayersPanelSelection",
+    "logPrefix": "[useLayersPanelSelection]",
+    "filePath": "src/core/ui/layers-panel/hooks/useLayersPanelSelection.ts",
+    "category": "ui"
+  },
+  "system-base": {
+    "name": "SystemBase",
+    "logPrefix": "[SystemBase]",
+    "filePath": "src/core/library/SystemBase.ts",
+    "category": "library"
+  },
+  "lg-dialogs": {
+    "name": "LogicGraphDialogs",
+    "logPrefix": "[LGDialogs]",
+    "filePath": "src/core/ui/logic-graph/components/LogicGraphDialogs.tsx",
+    "category": "ui"
+  },
+  "admin-widgets-panel": {
+    "name": "AdminWidgetsPanel",
+    "logPrefix": "[AdminWidgetsPanel]",
+    "filePath": "src/core/ui/admin/AdminWidgetsPanel.tsx",
+    "category": "ui"
+  },
+  "logic-system": {
+    "name": "LogicSystem",
+    "logPrefix": "[LogicSystem]",
+    "filePath": "src/core/library/LogicSystem.ts",
+    "category": "library"
+  },
+  "color-property": {
+    "name": "ColorPropertyService",
+    "logPrefix": "[ColorProperty]",
+    "filePath": "src/core/services/ColorPropertyService.ts",
+    "category": "services"
+  },
+  "inventory-manager": {
+    "name": "InventoryManager",
+    "logPrefix": "[InventoryManager]",
+    "filePath": "src/core/inventory/InventoryManager.ts",
+    "category": "data"
+  },
+  "component-validator": {
+    "name": "ComponentValidator",
+    "logPrefix": "[ComponentValidator]",
+    "filePath": "src/core/library/ComponentValidator.ts",
+    "category": "library"
+  },
+  "scoring-system": {
+    "name": "ScoringSystem",
+    "logPrefix": "[ScoringSystem]",
+    "filePath": "src/core/library/ScoringSystem.ts",
+    "category": "library"
+  },
+  "hook-logic-graph-state": {
+    "name": "useLogicGraphState",
+    "logPrefix": "[useLogicGraphState]",
+    "filePath": "src/core/ui/logic-graph/hooks/useLogicGraphState.ts",
+    "category": "ui"
+  },
+  "ecs-component-manager": {
+    "name": "ComponentManager",
+    "logPrefix": "[ComponentManager]",
+    "filePath": "src/core/ecs/ComponentManager.ts",
+    "category": "ecs"
+  },
+  "lg-layer-library": {
+    "name": "LayerLibraryService",
+    "logPrefix": "[LayerLibrary]",
+    "filePath": "src/core/services/logicgraph/LayerLibraryService.ts",
+    "category": "graph"
+  },
+  "execution-flow-tracker": {
+    "name": "ExecutionFlowTracker",
+    "logPrefix": "[ExecutionFlow]",
+    "filePath": "src/core/debug/ExecutionFlowTracker.ts",
+    "category": "debug"
+  },
+  "connection-paths": {
+    "name": "connectionPaths",
+    "logPrefix": "[ConnectionPaths]",
+    "filePath": "src/core/utils/connectionPaths.ts",
+    "category": "utils"
+  },
+  "connection-validator": {
+    "name": "ConnectionValidator",
+    "logPrefix": "[ConnectionValidator]",
+    "filePath": "src/core/services/ConnectionValidator.ts",
+    "category": "services"
+  },
+  "health-system": {
+    "name": "HealthSystem",
+    "logPrefix": "[HealthSystem]",
+    "filePath": "src/core/library/HealthSystem.ts",
+    "category": "library"
+  },
+  "layers-panel-actions": {
+    "name": "LayersPanelActionsService",
+    "logPrefix": "[LayersPanelActions]",
+    "filePath": "src/core/services/ui/LayersPanelActionsService.ts",
+    "category": "ui"
+  },
+  "widget-manifest": {
+    "name": "WidgetManifestService",
+    "logPrefix": "[WidgetManifest]",
+    "filePath": "src/core/services/WidgetManifestService.ts",
+    "category": "services"
+  },
+  "lg-drag-service": {
+    "name": "LogicGraphDragService",
+    "logPrefix": "[LGDrag]",
+    "filePath": "src/core/services/logicgraph/LogicGraphDragService.ts",
+    "category": "graph"
+  },
+  "lg-canvas": {
+    "name": "LogicGraphCanvas",
+    "logPrefix": "[LGCanvas]",
+    "filePath": "src/core/ui/logic-graph/LogicGraphCanvas.tsx",
+    "category": "ui"
+  },
+  "logic-graph-lifecycle": {
+    "name": "useLogicGraphLifecycle",
+    "logPrefix": "[LGLifecycleHook]",
+    "filePath": "src/core/ui/logic-graph/hooks/useLogicGraphLifecycle.ts",
+    "category": "ui"
+  },
+  "rendering-system": {
+    "name": "RenderingSystem",
+    "logPrefix": "[RenderingSystem]",
+    "filePath": "src/core/library/RenderingSystem.ts",
+    "category": "rendering"
+  },
+  "extended-properties-modal": {
+    "name": "ExtendedPropertiesModal",
+    "logPrefix": "[ExtendedProperties]",
+    "filePath": "src/core/ui/modals/ExtendedPropertiesModal.tsx",
+    "category": "ui"
+  },
+  "player-input-system": {
+    "name": "PlayerInputSystem",
+    "logPrefix": "[PlayerInputSystem]",
+    "filePath": "src/core/library/PlayerInputSystem.ts",
+    "category": "library"
+  },
+  "node-property-template": {
+    "name": "NodePropertyTemplateService",
+    "logPrefix": "[NodePropertyTemplate]",
+    "filePath": "src/core/services/NodePropertyTemplateService.ts",
+    "category": "services"
+  },
+  "ecs-world": {
+    "name": "World",
+    "logPrefix": "[World]",
+    "filePath": "src/core/ecs/World.ts",
+    "category": "ecs"
+  },
+  "lg-zoom-service": {
+    "name": "LogicGraphZoomService",
+    "logPrefix": "[LGZoom]",
+    "filePath": "src/core/services/logicgraph/LogicGraphZoomService.ts",
+    "category": "graph"
+  },
+  "selection-utils": {
+    "name": "selectionUtils",
+    "logPrefix": "[SelectionUtils]",
+    "filePath": "src/core/utils/selectionUtils.ts",
+    "category": "utils"
+  }
+}

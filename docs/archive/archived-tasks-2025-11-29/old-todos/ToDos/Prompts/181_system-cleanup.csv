@@ -1,0 +1,2 @@
+"step","prompt"
+"cleanup","Führe eine Analyse des Dateisystems durch, um alle 'Platzhalter-Dateien' zu identifizieren. Gib eine Liste der zu löschenden Dateien aus. Füge dann eine explizite Regel zu den Workflow-Dokumenten hinzu, die besagt, dass Platzhalter in eckigen Klammern Variablen sind und nicht als literale Dateinamen behandelt werden dürfen."

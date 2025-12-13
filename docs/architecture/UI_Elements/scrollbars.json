@@ -1,0 +1,162 @@
+[
+  {
+    "ui_id": "ui_0410 ",
+    "source_file": "src\\core\\ui\\GameCanvas.tsx",
+    "source_line": 116,
+    "style_snippet": "{{\n                width: '100%',\n                flex: 1,\n                overflow: 'hidden',\n                position: 'relative'\n            }}",
+    "component": "div",
+    "parent_ui_id": "ui_0410 "
+  },
+  {
+    "ui_id": "ui_0585 ",
+    "source_file": "src\\core\\ui\\LibraryPanel.tsx",
+    "source_line": 790,
+    "style_snippet": "{{\n                        ...styles.categoryDropdown,\n                        position: 'fixed',\n                        top: menuPosition.top,\n                        left: menuPosition.left,\n                        maxHeight: '400px',\n                        overflowY: 'hidden'\n                    }}",
+    "component": "div",
+    "parent_ui_id": "ui_0585 "
+  },
+  {
+    "ui_id": "ui_0871 ",
+    "source_file": "src\\core\\ui\\RightSidebar.tsx",
+    "source_line": 380,
+    "style_snippet": "{{\n                        // FIX: Kein height: 100%, damit Content natural height hat und TabSystem scrollt\n                        width: INSPECTOR_DESIGN.contentWidth,\n                        display: INSPECTOR_DESIGN.contentDisplay,\n                        boxSizing: INSPECTOR_DESIGN.contentBoxSizing,\n                        padding: INSPECTOR_SPACING.tabContentPadding,\n                        paddingBottom: 0, // KEIN paddingBottom - dynamic spacer übernimmt!\n                    }}",
+    "component": "div",
+    "parent_ui_id": "ui_0871 "
+  },
+  {
+    "ui_id": "ui_0961 ",
+    "source_file": "src\\core\\ui\\TabSystem.tsx",
+    "source_line": 82,
+    "style_snippet": "{{\n                        ...styles.tabContent,\n                        // CRITICAL FIX (2025-11-18): Wenn enableScrollbar=false, MUSS overflow: visible sein!\n                        // Sonst limitiert flex: 1 + minHeight: 0 den Container und erzwingt Scrollbar\n                        overflow: enableScrollbar ? undefined : 'visible',\n                    }}",
+    "component": "div",
+    "parent_ui_id": "ui_0961 "
+  },
+  {
+    "ui_id": "ui_2429 ",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 301,
+    "style_snippet": "{{ height: '100%', overflowY: 'auto' }}",
+    "component": "div",
+    "parent_ui_id": "ui_2429 "
+  },
+  {
+    "ui_id": "ui_2471 ",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 332,
+    "style_snippet": "{{ \n                            backgroundColor: '#1e1e1e', \n                            padding: '1rem', \n                            borderRadius: '4px', \n                            color: '#4ec9b0',\n                            fontSize: '0.85rem',\n                            overflowX: 'auto'\n                        }}",
+    "component": "pre",
+    "parent_ui_id": "ui_2471 "
+  },
+  {
+    "ui_id": "ui_2490 ",
+    "source_file": "src\\core\\ui\\admin\\SystemTestPanel.tsx",
+    "source_line": 406,
+    "style_snippet": "{{ height: '100%', overflowY: 'auto' }}",
+    "component": "div",
+    "parent_ui_id": "ui_2490 "
+  },
+  {
+    "ui_id": "ui_3636 ",
+    "source_file": "src\\core\\ui\\debug\\ScrollbarDebugPanel.tsx",
+    "source_line": 264,
+    "style_snippet": "{{\n                flex: 1,\n                padding: '1rem',\n                overflowY: 'auto',\n                backgroundColor: '#252526'\n            }}",
+    "component": "div",
+    "parent_ui_id": "ui_3636 "
+  },
+  {
+    "ui_id": "ui_3704 ",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 405,
+    "style_snippet": "{{\n                        flex: 1,\n                        padding: '0.75rem 1rem',\n                        backgroundColor: activeTab === 'scrollbar' ? '#007acc' : 'transparent',\n                        color: activeTab === 'scrollbar' ? '#fff' : '#ccc',\n                        border: 'none',\n                        cursor: 'pointer',\n                        fontSize: '0.9rem',\n                        fontWeight: activeTab === 'scrollbar' ? 'bold' : 'normal',\n                        borderRight: '1px solid #444'\n                    }}",
+    "component": "button",
+    "parent_ui_id": "ui_3704 "
+  },
+  {
+    "ui_id": "ui_3710 ",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 455,
+    "style_snippet": "{{\n                flex: 1,\n                padding: '1rem',\n                overflowY: 'auto',\n                backgroundColor: '#252526'\n            }}",
+    "component": "div",
+    "parent_ui_id": "ui_3710 "
+  },
+  {
+    "ui_id": "ui_3745 ",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 757,
+    "style_snippet": "{{\n                    backgroundColor: '#1e1e1e',\n                    border: '1px solid #444',\n                    borderRadius: '4px',\n                    padding: '1rem',\n                    maxHeight: '400px',\n                    overflowY: 'auto',\n                    fontFamily: 'monospace',\n                    fontSize: '0.75rem',\n                    color: '#ccc',\n                    whiteSpace: 'pre-wrap'\n                }}",
+    "component": "div",
+    "parent_ui_id": "ui_3745 "
+  },
+  {
+    "ui_id": "ui_3814 ",
+    "source_file": "src\\core\\ui\\debug\\SystemDebugPanel.tsx",
+    "source_line": 1253,
+    "style_snippet": "{{\n                backgroundColor: '#1e1e1e',\n                border: '1px solid #444',\n                borderRadius: '4px',\n                padding: '0.5rem',\n                maxHeight: '300px',\n                overflowY: 'auto',\n                fontFamily: 'monospace',\n                fontSize: '0.75rem'\n            }}",
+    "component": "div",
+    "parent_ui_id": "ui_3814 "
+  },
+  {
+    "ui_id": "ui_4565 ",
+    "source_file": "src\\core\\ui\\dialogs\\ProjectDashboard.tsx",
+    "source_line": 218,
+    "style_snippet": "{{ \n                                        display: 'grid', \n                                        gap: '12px',\n                                        maxHeight: '400px',\n                                        overflowY: 'auto'\n                                    }}",
+    "component": "div",
+    "parent_ui_id": "ui_4565 "
+  },
+  {
+    "ui_id": "ui_4894 ",
+    "source_file": "src\\core\\ui\\graph\\ConnectionMenu.tsx",
+    "source_line": 424,
+    "style_snippet": "{{\n                            position: 'fixed',\n                            left: menuPosition.x,\n                            top: menuPosition.y,\n                            zIndex: 9999,\n                            backgroundColor: '#2d2d2d',\n                            border: '1px solid #555',\n                            borderRadius: '4px',\n                            boxShadow: '0 4px 12px rgba(0,0,0,0.5)',\n                            minWidth: '200px',\n                            maxHeight: '400px',\n                            overflowY: 'auto',\n                        }}",
+    "component": "div",
+    "parent_ui_id": "ui_4894 "
+  },
+  {
+    "ui_id": "ui_5338 ",
+    "source_file": "src\\core\\ui\\logic-graph\\LogicGraphGroups.tsx",
+    "source_line": 506,
+    "style_snippet": "{{\n                                            userSelect: 'none',\n                                            pointerEvents: 'none',\n                                            maxWidth: '160px',\n                                            overflow: 'hidden',\n                                            textOverflow: 'ellipsis',\n                                            whiteSpace: 'nowrap'\n                                        }}",
+    "component": "text",
+    "parent_ui_id": "ui_5338 "
+  },
+  {
+    "ui_id": "ui_5748 ",
+    "source_file": "src\\core\\ui\\widgets\\ProfileWidget.tsx",
+    "source_line": 286,
+    "style_snippet": "{{\n                        width: '100%',\n                        height: '8px',\n                        backgroundColor: '#2a2a2a',\n                        borderRadius: '4px',\n                        overflow: 'hidden'\n                    }}",
+    "component": "div",
+    "parent_ui_id": "ui_5748 "
+  },
+  {
+    "ui_id": "ui_5889 ",
+    "source_file": "src\\core\\ui\\admin\\dataflow-debugging\\DataflowDebuggingPanel.tsx",
+    "source_line": 492,
+    "style_snippet": "{{ \n                position: 'fixed', \n                right: stepsButtonRef.current ? (window.innerWidth - stepsButtonRef.current.getBoundingClientRect().right) : 0,\n                top: dropdownPosition === 'bottom' && stepsButtonRef.current \n                  ? stepsButtonRef.current.getBoundingClientRect().bottom + 4 \n                  : undefined,\n                bottom: dropdownPosition === 'top' && stepsButtonRef.current \n                  ? (window.innerHeight - stepsButtonRef.current.getBoundingClientRect().top + 4) \n                  : undefined,\n                zIndex: 9999, \n                background: '#1f2937', \n                border: '1px solid #374151', \n                borderRadius: 4, \n                padding: 8, \n                minWidth: 220,\n                maxHeight: '300px',\n                overflowY: 'auto' as const,\n                boxShadow: '0 4px 12px rgba(0,0,0,0.4)'\n              }}",
+    "component": "div",
+    "parent_ui_id": "ui_5889 "
+  },
+  {
+    "ui_id": "ui_6157 ",
+    "source_file": "src\\core\\ui\\logic-graph\\dialogs\\LoadDialog.tsx",
+    "source_line": 32,
+    "style_snippet": "{{\n                ...DialogStyles.modalCustomWidth('600px'),\n                maxHeight: '70vh',\n                overflow: 'auto',\n            }}",
+    "component": "div",
+    "parent_ui_id": "ui_6157 "
+  },
+  {
+    "ui_id": "ui_6262 ",
+    "source_file": "src\\core\\ui\\logic-graph\\ui\\LogicGraphContextMenu.tsx",
+    "source_line": 107,
+    "style_snippet": "{{overflow: 'visible'}}",
+    "component": "foreignObject",
+    "parent_ui_id": "ui_6262 "
+  },
+  {
+    "ui_id": "ui_6311 ",
+    "source_file": "src\\core\\ui\\widgets\\examples\\HealthBarWidget.tsx",
+    "source_line": 159,
+    "style_snippet": "{{\n                    backgroundColor: bgColor,\n                    height,\n                    borderRadius,\n                    overflow: 'hidden',\n                    border: '1px solid #444',\n                    position: 'relative',\n                }}",
+    "component": "div",
+    "parent_ui_id": "ui_6311 "
+  }
+]

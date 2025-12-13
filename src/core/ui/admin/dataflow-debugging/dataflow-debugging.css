@@ -1,0 +1,866 @@
+/**
+ * Dataflow Debugging CSS
+ * 
+ * Blender-ähnliches Styling für das Dataflow Debugging Panel.
+ * Dark Theme mit klaren visuellen Hierarchien.
+ */
+
+/* Panel Container */
+.dataflow-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header */
+.dataflow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 0.5rem 0;
+  border-bottom: 1px solid #3a3a3a;
+  margin-bottom: 0.5rem;
+}
+
+.dataflow-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.dataflow-stats {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.stat-badge {
+  background: #2a4a2a;
+  color: #7dff7d;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Description */
+.dataflow-description {
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+/* Controls */
+.dataflow-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.dataflow-search {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.5rem 0.75rem;
+  background: #1e1e1e;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+}
+
+.dataflow-search:focus {
+  outline: none;
+  border-color: #007acc;
+  box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.2);
+}
+
+.dataflow-search::placeholder {
+  color: #666;
+}
+
+.dataflow-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-enable-all,
+.btn-disable-all {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-enable-all {
+  background: #2a4a2a;
+  color: #7dff7d;
+}
+
+.btn-enable-all:hover {
+  background: #3a5a3a;
+}
+
+.btn-disable-all {
+  background: #4a2a2a;
+  color: #ff7d7d;
+}
+
+.btn-disable-all:hover {
+  background: #5a3a3a;
+}
+
+/* Categories Container */
+.dataflow-categories {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Scrollbar Styling */
+.dataflow-categories::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dataflow-categories::-webkit-scrollbar-track {
+  background: #1e1e1e;
+  border-radius: 3px;
+}
+
+.dataflow-categories::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.dataflow-categories::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Category */
+.dataflow-category {
+  margin-bottom: 0.5rem;
+  background: #252525;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Category Header - Blender Style */
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: #2d2d2d;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.category-header:hover {
+  background: #353535;
+}
+
+.category-icon {
+  font-size: 1rem;
+  width: 1.5rem;
+  text-align: center;
+}
+
+.category-name {
+  flex: 1;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.category-count {
+  font-size: 0.8rem;
+  color: #888;
+  margin-right: 0.5rem;
+}
+
+.category-toggle {
+  font-size: 0.7rem;
+  color: #666;
+  width: 1rem;
+  text-align: center;
+}
+
+.category-actions {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+.btn-category-toggle {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.btn-category-toggle:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+/* Services List */
+.category-services {
+  border-top: 1px solid #1a1a1a;
+}
+
+/* Service Row - Blender Property Style */
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.5rem;
+  background: #252525;
+  border-bottom: 1px solid #1e1e1e;
+  transition: background 0.15s;
+}
+
+.service-row:hover {
+  background: #2a2a2a;
+}
+
+.service-row.enabled {
+  background: #1e2a1e;
+}
+
+.service-row.enabled:hover {
+  background: #253025;
+}
+
+.service-row:last-child {
+  border-bottom: none;
+}
+
+/* Custom Checkbox - Blender Style */
+.service-checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.service-checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.service-checkbox .checkmark {
+  width: 16px;
+  height: 16px;
+  background: #1a1a1a;
+  border: 1px solid #4a4a4a;
+  border-radius: 3px;
+  transition: all 0.15s;
+}
+
+.service-checkbox:hover .checkmark {
+  border-color: #666;
+}
+
+.service-checkbox input:checked ~ .checkmark {
+  background: #007acc;
+  border-color: #007acc;
+}
+
+.service-checkbox .checkmark::after {
+  content: '';
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.service-checkbox input:checked ~ .checkmark::after {
+  display: block;
+}
+
+/* Service Info */
+.service-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.service-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.service-path {
+  font-size: 0.75rem;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Service Meta */
+.service-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.service-lines {
+  font-size: 0.75rem;
+  color: #666;
+  font-family: 'Consolas', 'Monaco', monospace;
+  padding: 0.15rem 0.4rem;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+.service-status {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* ==========================================
+   TRIGGER SYSTEM STYLES
+   ========================================== */
+
+/* Trigger Controls Container */
+.service-triggers {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Einmal-Trigger Button */
+.btn-trigger {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: #3a3a3a;
+  color: #e0e0e0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-trigger:hover {
+  background: #007acc;
+  transform: scale(1.1);
+}
+
+.btn-trigger:active {
+  transform: scale(0.95);
+}
+
+/* Example Flow Button */
+.btn-example {
+  background: #2d3a2d;
+  border: 1px solid #3d5a3d;
+}
+
+.btn-example:hover {
+  background: #3d6a3d;
+  border-color: #5a8a5a;
+}
+
+.btn-example.running {
+  background: #4a3a2d;
+  border-color: #8a6a3d;
+  cursor: wait;
+  animation: pulse-example 1s infinite;
+}
+
+@keyframes pulse-example {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.btn-example:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+/* Example Flow Completed State */
+.btn-example.completed {
+  background: #1a4a1a;
+  border-color: #2d8a2d;
+  color: #4ade80;
+}
+
+.btn-example.completed:hover {
+  background: #2d5a2d;
+  border-color: #3daa3d;
+}
+
+/* Auto-Trigger Input Container */
+.auto-trigger-input {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.auto-trigger-seconds {
+  width: 36px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid #3a3a3a;
+  border-radius: 3px 0 0 3px;
+  background: #1e1e1e;
+  color: #e0e0e0;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.auto-trigger-seconds:focus {
+  outline: none;
+  border-color: #007acc;
+}
+
+.auto-trigger-seconds::placeholder {
+  color: #555;
+}
+
+/* Hide number input arrows */
+.auto-trigger-seconds::-webkit-inner-spin-button,
+.auto-trigger-seconds::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.btn-set-auto {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 0 3px 3px 0;
+  background: #3a3a3a;
+  color: #888;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+}
+
+.btn-set-auto:hover:not(:disabled) {
+  background: #4a7a2a;
+  color: #7dff7d;
+}
+
+.btn-set-auto:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Active Auto-Trigger Display */
+.auto-trigger-active {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #2a4a2a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  animation: pulse-glow 1s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(125, 255, 125, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(125, 255, 125, 0.6);
+  }
+}
+
+.countdown {
+  font-size: 0.75rem;
+  font-family: 'Consolas', 'Monaco', monospace;
+  color: #7dff7d;
+  font-weight: 600;
+  min-width: 45px;
+}
+
+.btn-cancel-auto {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: #ff7d7d;
+  cursor: pointer;
+  font-size: 0.7rem;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.btn-cancel-auto:hover {
+  background: #4a2a2a;
+}
+
+/* Category Trigger Button */
+.btn-category-trigger {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.btn-category-trigger:hover {
+  background: #007acc;
+  color: #fff;
+}
+
+/* Empty State */
+.dataflow-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   RUN ALL TESTS BUTTON
+   ========================================== */
+
+.btn-run-all-tests {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #4a2a7a 0%, #2a4a7a 100%);
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-run-all-tests:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a3a8a 0%, #3a5a8a 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(100, 100, 200, 0.3);
+}
+
+.btn-run-all-tests:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ==========================================
+   TEST RESULTS MODAL
+   ========================================== */
+
+.test-results-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.test-results-modal {
+  background: #252525;
+  border-radius: 8px;
+  border: 1px solid #3a3a3a;
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.test-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #3a3a3a;
+  background: #2d2d2d;
+  border-radius: 8px 8px 0 0;
+}
+
+.test-results-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.btn-close-modal {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.btn-close-modal:hover {
+  background: #4a2a2a;
+  color: #ff7d7d;
+}
+
+/* Summary Stats */
+.test-results-summary {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #1e1e1e;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.summary-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+}
+
+.summary-stat.passed {
+  background: #1e3a1e;
+}
+
+.summary-stat.failed {
+  background: #3a1e1e;
+}
+
+.summary-stat.total {
+  background: #2a2a3a;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* Results Content */
+.test-results-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.results-section {
+  margin-bottom: 1.5rem;
+}
+
+.results-section h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.section-hint {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.failed-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.failed-section li {
+  padding: 0.4rem 0.75rem;
+  background: #2a1e1e;
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.failed-section .service-name {
+  color: #ff9999;
+  font-weight: 500;
+}
+
+.failed-section .service-id {
+  color: #666;
+  font-size: 0.75rem;
+}
+
+.category-results {
+  margin-bottom: 1rem;
+}
+
+.category-results h5 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+  color: #aaa;
+  border-bottom: 1px solid #3a3a3a;
+  padding-bottom: 0.25rem;
+}
+
+/* Passed List */
+.passed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.passed-badge {
+  background: #1e3a1e;
+  color: #7dff7d;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Footer */
+.test-results-footer {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #3a3a3a;
+  background: #2d2d2d;
+  border-radius: 0 0 8px 8px;
+}
+
+.btn-copy-results {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: #2a4a2a;
+  color: #7dff7d;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-copy-results:hover {
+  background: #3a5a3a;
+}
+
+.btn-close-results {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  background: transparent;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-close-results:hover {
+  background: #3a3a3a;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dataflow-controls {
+    flex-direction: column;
+  }
+
+  .dataflow-search {
+    min-width: 100%;
+  }
+
+  .dataflow-buttons {
+    justify-content: stretch;
+    flex-wrap: wrap;
+  }
+
+  .btn-enable-all,
+  .btn-disable-all,
+  .btn-run-all-tests {
+    flex: 1;
+    min-width: calc(50% - 0.25rem);
+  }
+
+  .service-path {
+    display: none;
+  }
+  
+  .test-results-modal {
+    width: 95%;
+    max-height: 90vh;
+  }
+  
+  .test-results-summary {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

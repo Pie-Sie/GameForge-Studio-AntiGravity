@@ -1,0 +1,405 @@
+/**
+ * Right Sidebar Styles
+ * 
+ * Styling für das rechte Panel mit Eigenschaften-Inspector
+ */
+
+/* Root Container */
+#right-sidebar-root {
+    background-color: #1e1e1e;
+    border-left: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Header */
+#right-sidebar-header {
+    padding: 1rem;
+    border-bottom: 1px solid #333;
+    background-color: #252525;
+}
+
+#right-sidebar-title {
+    margin: 0;
+    color: #e0f2ff;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Content Area */
+#right-sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem;
+}
+
+/* Empty State */
+#right-sidebar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #888;
+    text-align: center;
+    padding: 2rem;
+}
+
+#right-sidebar-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+#right-sidebar-empty-text {
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Property Sections */
+.right-sidebar-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.right-sidebar-section:last-child {
+    border-bottom: none;
+}
+
+.right-sidebar-section-title {
+    color: #b3d9ff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Property Rows */
+.right-sidebar-property {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+}
+
+.right-sidebar-property-label {
+    color: #999;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.right-sidebar-property-value {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 0.5rem;
+    color: #eee;
+    font-size: 0.9rem;
+}
+
+/* Input Fields */
+.right-sidebar-input,
+.right-sidebar-select,
+.right-sidebar-textarea {
+    width: 100%;
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 0.5rem;
+    color: #eee;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.right-sidebar-input:focus,
+.right-sidebar-select:focus,
+.right-sidebar-textarea:focus {
+    outline: none;
+    border-color: #3b6b94;
+    box-shadow: 0 0 0 2px rgba(59, 107, 148, 0.2);
+}
+
+.right-sidebar-input:disabled,
+.right-sidebar-select:disabled,
+.right-sidebar-textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #252525;
+}
+
+.right-sidebar-textarea {
+    min-height: 80px;
+    resize: vertical;
+    font-family: 'Courier New', monospace;
+}
+
+/* Checkbox/Toggle */
+.right-sidebar-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background-color: #2a2a2a;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.right-sidebar-checkbox-wrapper:hover {
+    background-color: #333;
+}
+
+.right-sidebar-checkbox {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.right-sidebar-checkbox-label {
+    color: #ccc;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Number Input with Stepper */
+.right-sidebar-number-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.right-sidebar-number-input {
+    flex: 1;
+}
+
+.right-sidebar-stepper-btn {
+    width: 32px;
+    height: 32px;
+    background-color: #3b6b94;
+    color: #e0f2ff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.right-sidebar-stepper-btn:hover {
+    background-color: #5a9bd5;
+}
+
+.right-sidebar-stepper-btn:active {
+    background-color: #2a5a7a;
+}
+
+/* Color Picker */
+.right-sidebar-color-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.right-sidebar-color-preview {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #444;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.right-sidebar-color-input {
+    flex: 1;
+}
+
+/* Button Group */
+.right-sidebar-button-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.right-sidebar-button {
+    padding: 0.5rem 1rem;
+    background-color: #3b6b94;
+    color: #e0f2ff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.right-sidebar-button:hover {
+    background-color: #5a9bd5;
+}
+
+.right-sidebar-button:active {
+    background-color: #2a5a7a;
+}
+
+.right-sidebar-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #444;
+}
+
+.right-sidebar-button-danger {
+    background-color: #8b3a3a;
+    color: #ffe0e0;
+}
+
+.right-sidebar-button-danger:hover {
+    background-color: #a54545;
+}
+
+.right-sidebar-button-success {
+    background-color: #2d7a3f;
+    color: #e0ffe0;
+}
+
+.right-sidebar-button-success:hover {
+    background-color: #3a9450;
+}
+
+/* Tag/Badge List */
+.right-sidebar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.right-sidebar-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    background-color: #3b6b94;
+    color: #e0f2ff;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.right-sidebar-tag-remove {
+    background: none;
+    border: none;
+    color: #e0f2ff;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.right-sidebar-tag-remove:hover {
+    opacity: 1;
+}
+
+/* Divider */
+.right-sidebar-divider {
+    height: 1px;
+    background-color: #333;
+    margin: 1.5rem 0;
+}
+
+/* Info Box */
+.right-sidebar-info-box {
+    background-color: #2a4d6e;
+    border: 1px solid #3b6b94;
+    border-radius: 4px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.right-sidebar-info-text {
+    color: #b3d9ff;
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Warning Box */
+.right-sidebar-warning-box {
+    background-color: #4d3a2a;
+    border: 1px solid #947c3b;
+    border-radius: 4px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.right-sidebar-warning-text {
+    color: #ffd9b3;
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Error Box */
+.right-sidebar-error-box {
+    background-color: #3d1f1f;
+    border: 1px solid #662222;
+    border-radius: 4px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.right-sidebar-error-text {
+    color: #ff8080;
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Scrollbar Styling */
+#right-sidebar-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+#right-sidebar-content::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+#right-sidebar-content::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+#right-sidebar-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    #right-sidebar-root {
+        min-width: 200px;
+    }
+    
+    .right-sidebar-section-title {
+        font-size: 0.85rem;
+    }
+    
+    .right-sidebar-property-label {
+        font-size: 0.8rem;
+    }
+    
+    .right-sidebar-button-group {
+        flex-direction: column;
+    }
+    
+    .right-sidebar-button {
+        width: 100%;
+    }
+}

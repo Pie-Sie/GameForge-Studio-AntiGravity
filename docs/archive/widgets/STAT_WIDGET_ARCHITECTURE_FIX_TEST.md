@@ -1,0 +1,1 @@
+(Moved) STAT Widget Architecture Fix Test - moved to docs/widgets.

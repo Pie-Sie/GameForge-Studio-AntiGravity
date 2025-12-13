@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Erweitere die `IProject`-Schnittstelle in `src/core/project/IProject.ts`. Füge eine optionale Eigenschaft `windowDesigns?: Record<string, WindowDesign>` hinzu, um die Daten der Fenster-Designs zu speichern. Erstelle auch den `WindowDesign`-Typ, der `id`, `name`, `layout` und `frameConfig` enthält."

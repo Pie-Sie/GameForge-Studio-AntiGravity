@@ -1,0 +1,11 @@
+{
+  "type": "custom-widget",
+  "name": "TestHealthBar",
+  "version": "1.0.0",
+  "author": "TestAdmin",
+  "description": "Test health bar widget for automated import testing",
+  "category": "UI Elements",
+  "displayMode": "function",
+  "dependencies": [],
+  "createdAt": "2025-11-16T10:00:00Z"
+}

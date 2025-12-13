@@ -1,0 +1,2 @@
+"step","prompt"
+"implement-crud","Erweitere den `DataService` in `src/core/data/dataService.ts`. Implementiere generische CRUD-Methoden: `getAll<T>(collection: string): Promise<T[]>`, `getById<T>(collection: string, id: string): Promise<T>`, `create<T>(collection: string, data: Partial<T>): Promise<T>`, `update<T>(collection: string, id: string, data: Partial<T>): Promise<T>`, und `delete(collection: string, id: string): Promise<void>`."

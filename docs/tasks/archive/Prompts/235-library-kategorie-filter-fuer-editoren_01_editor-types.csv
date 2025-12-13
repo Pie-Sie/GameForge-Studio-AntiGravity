@@ -1,0 +1,2 @@
+"step","prompt"
+"implementierung","Definiere den EditorType Enum in src/core/data/types.ts. Erstelle ein TypeScript Enum EditorType mit den Werten: SCENE = 'scene', UI_EDITOR = 'ui-editor', LOGIC_GRAPH = 'logic-graph', LAYERS = 'layers', WINDOWS = 'windows'. Erstelle auch ein Type EditorTypeString als Union Type der String-Werte für einfachere API-Kommunikation. Füge JSDoc-Kommentar hinzu der erklärt, dass dies die verfügbaren Editor-Typen im GameForge Studio definiert."

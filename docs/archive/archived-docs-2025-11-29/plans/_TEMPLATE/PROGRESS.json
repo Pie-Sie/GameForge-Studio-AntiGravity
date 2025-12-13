@@ -1,0 +1,94 @@
+{
+  "plan_name": "[PLAN-NAME]",
+  "created_at": "[ISO-DATE]",
+  "updated_at": "[ISO-DATE]",
+  "status": "PLANNING",
+  "current_phase": 0,
+  "total_phases": 0,
+  
+  "context_loaded": {
+    "arch_manifest": false,
+    "data_flow_map": false,
+    "interface_contracts": false,
+    "debug_triggers": false
+  },
+  
+  "phases": [
+    {
+      "id": 1,
+      "name": "[Phase Name]",
+      "status": "NOT_STARTED",
+      "started_at": null,
+      "completed_at": null,
+      "architect_requirements": {
+        "debug_logging": false,
+        "error_boundary": false,
+        "data_testids": false,
+        "arch_doc_update": false
+      },
+      "steps": [
+        {
+          "id": "1.1",
+          "description": "[Beschreibung]",
+          "status": "NOT_STARTED"
+        }
+      ],
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "deferred_bugs": []
+    }
+  ],
+  
+  "perspectives_analysis": {
+    "critic": {
+      "completed": false,
+      "findings_count": 0,
+      "high_risks": 0,
+      "medium_risks": 0,
+      "low_risks": 0
+    },
+    "opportunist": {
+      "completed": false,
+      "findings_count": 0,
+      "quick_wins_implemented": 0
+    },
+    "architect": {
+      "completed": false,
+      "requirements_count": 0,
+      "phases_with_requirements": 0
+    }
+  },
+  
+  "bugs": {
+    "total": 0,
+    "sofort": 0,
+    "spaeter": 0,
+    "ende": 0,
+    "fixed": 0
+  },
+  
+  "context_files_updated": {
+    "arch_manifest": {
+      "updated": false,
+      "changes": null
+    },
+    "data_flow_map": {
+      "updated": false,
+      "changes": null
+    },
+    "interface_contracts": {
+      "updated": false,
+      "changes": null
+    },
+    "debug_triggers": {
+      "updated": false,
+      "changes": null
+    }
+  },
+  
+  "completion": {
+    "completed_at": null,
+    "final_status": null,
+    "lessons_learned": []
+  }
+}

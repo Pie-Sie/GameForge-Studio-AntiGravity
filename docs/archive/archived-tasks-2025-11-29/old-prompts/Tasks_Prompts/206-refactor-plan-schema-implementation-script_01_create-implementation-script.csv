@@ -1,0 +1,2 @@
+step_slug;prompt
+create-implementation-script;Erstelle das Grundgerüst für das `setup-database.ts` Skript und eine begleitende `schema.ts` Konfigurationsdatei, wie in `Tasks/206-refactor-plan-schema-implementation-script.md` beschrieben.

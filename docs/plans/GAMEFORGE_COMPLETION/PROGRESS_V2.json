@@ -1,0 +1,220 @@
+{
+  "plan_name": "GAMEFORGE_COMPLETION",
+  "version": "2.5",
+  "status": "IN_PROGRESS",
+  "current_phase": "0.9",
+  "total_phases": 16,
+  "created_at": "2025-11-29T12:00:00Z",
+  "kritiker_completed_at": "2025-11-29T14:00:00Z",
+  "architekt_completed_at": "2025-11-29T15:00:00Z",
+  "opportunist_completed_at": "2025-11-29T16:00:00Z",
+  "last_updated": "2025-12-03T00:00:00Z",
+  "phased_structure": {
+    "docs_location": "docs/plans/",
+    "files": [
+      "todo-Phase-0.md",
+      "todo-Phase-1.md",
+      "todo-Phase-2.md",
+      "todo-Phase-3.md",
+      "todo-Phase-4.md",
+      "todo-Phase-5.md",
+      "todo-Phase-6.md",
+      "todo-Phase-7.md",
+      "todo-Phase-8.md",
+      "Phase0-Controlling.md"
+    ]
+  },
+  "planning_state": {
+    "kritiker": {
+      "status": "COMPLETE",
+      "rounds": 10,
+      "findings": 30
+    },
+    "architekt": {
+      "status": "COMPLETE",
+      "rounds": 10,
+      "findings": 42
+    },
+    "opportunist": {
+      "status": "COMPLETE",
+      "rounds": 25,
+      "findings": 50,
+      "quick_wins_hours_saved": 21
+    },
+    "audit": {
+      "status": "IN_PROGRESS",
+      "document": "Phase0-Controlling.md",
+      "total_services": 116,
+      "audited_services": 0
+    }
+  },
+  "estimates": {
+    "v1_total_hours": 42,
+    "v2_before_quickwins": 130,
+    "v2_after_quickwins": 109,
+    "quickwin_savings": 21,
+    "factor": 2.6,
+    "workdays_8h": 14,
+    "workdays_5h": 22
+  },
+  "phases": [
+    {
+      "id": "0",
+      "name": "Architektur-Foundation",
+      "status": "COMPLETE",
+      "estimated_hours": 8,
+      "document": "todo-Phase-0.md"
+    },
+    {
+      "id": "0.5",
+      "name": "Database Schema & Migrations",
+      "status": "COMPLETE",
+      "estimated_hours": 6,
+      "new_phase": true,
+      "document": "todo-Phase-0.md"
+    },
+    {
+      "id": "0.6",
+      "name": "CI/CD & Testing Setup",
+      "status": "COMPLETE",
+      "estimated_hours": 4,
+      "new_phase": true,
+      "document": "todo-Phase-0.md"
+    },
+    {
+      "id": "0.7",
+      "name": "Launcher-Architektur-Klärung",
+      "status": "COMPLETE",
+      "estimated_hours": 4,
+      "new_phase": true,
+      "document": "todo-Phase-0.md"
+    },
+    {
+      "id": "0.8",
+      "name": "Architektur-Cleanup",
+      "status": "COMPLETE",
+      "estimated_hours": 6,
+      "new_phase": true,
+      "arch_findings": ["ARCH-004", "ARCH-007", "ARCH-042", "ARCH-005", "ARCH-020"],
+      "document": "todo-Phase-0.md"
+    },
+    {
+      "id": "0.9",
+      "name": "Debug Flags & Service-Hygiene",
+      "status": "IN_PROGRESS",
+      "estimated_hours": 4,
+      "new_phase": true,
+      "protocol_requirement": true,
+      "audit_document": "Phase0-Controlling.md",
+      "tasks": [
+        "Service-Header-Template definieren",
+        "Debug-Flags in jeden Service",
+        "Service-Flow ASCII in jeden Service",
+        "116 Services mit DEBUG-PFLICHT-BLOCK"
+      ],
+      "document": "todo-Phase-0.md"
+    },
+    {
+      "id": "0.10",
+      "name": "Dataflow Debugging",
+      "status": "COMPLETE",
+      "estimated_hours": 2,
+      "progress": "75/77 PASSED (97%)",
+      "document": "todo-Phase-0.md"
+    },
+    {
+      "id": "1",
+      "name": "Kritische Bugs",
+      "status": "COMPLETE",
+      "estimated_hours": 8,
+      "document": "todo-Phase-1.md"
+    },
+    {
+      "id": "2",
+      "name": "Drop & Reward System",
+      "status": "PENDING",
+      "estimated_hours": 14,
+      "document": "todo-Phase-2.md"
+    },
+    {
+      "id": "3",
+      "name": "Progression System",
+      "status": "PENDING",
+      "estimated_hours": 11,
+      "document": "todo-Phase-3.md"
+    },
+    {
+      "id": "4",
+      "name": "Node-Reuse & Similarity",
+      "status": "PENDING",
+      "estimated_hours": 5,
+      "priority": "NICE_TO_HAVE",
+      "document": "todo-Phase-4.md"
+    },
+    {
+      "id": "5",
+      "name": "Mod-Export System",
+      "status": "PENDING",
+      "estimated_hours": 12,
+      "document": "todo-Phase-5.md"
+    },
+    {
+      "id": "6",
+      "name": "Mod-Store UI",
+      "status": "PENDING",
+      "estimated_hours": 8,
+      "document": "todo-Phase-6.md"
+    },
+    {
+      "id": "7",
+      "name": "Mittlere Bugs",
+      "status": "PENDING",
+      "estimated_hours": 6,
+      "document": "todo-Phase-7.md"
+    },
+    {
+      "id": "8",
+      "name": "Dokumentation & Onboarding",
+      "status": "PENDING",
+      "estimated_hours": 7,
+      "document": "todo-Phase-8.md"
+    }
+  ],
+  "architekt_findings": {
+    "critical": [
+      { "id": "ARCH-004", "finding": "Keine zentrale Debug-Registry (GameForgeDebug)", "phase": "0.8" },
+      { "id": "ARCH-007", "finding": "Zwei verschiedene TemplateManager!", "phase": "0.8" },
+      { "id": "ARCH-024", "finding": "Keine Dependency-Injection - tight coupling", "phase": "ongoing" },
+      { "id": "ARCH-034", "finding": "~7% Test-Coverage (25/327 Dateien)", "phase": "0.6" },
+      { "id": "ARCH-023", "finding": "Tests hacken Singletons", "phase": "ongoing" },
+      { "id": "ARCH-042", "finding": "Debug-Systeme inkonsistent", "phase": "0.8" }
+    ],
+    "high": [
+      { "id": "ARCH-001", "finding": "LayersPanelDebug isoliert", "phase": "0.8" },
+      { "id": "ARCH-002", "finding": "data-testid nur in LayersPanel", "phase": "ongoing" },
+      { "id": "ARCH-005", "finding": "Naming-Chaos (*Manager/*Service/*Registry)", "phase": "0.8" },
+      { "id": "ARCH-009", "finding": "ErrorBoundary nur für LayersPanel", "phase": "ongoing" },
+      { "id": "ARCH-011", "finding": "Kein zentrales Error-Reporting", "phase": "ongoing" },
+      { "id": "ARCH-013", "finding": "EventBus untyped (magic strings)", "phase": "4" },
+      { "id": "ARCH-015", "finding": "Keine Event-Dokumentation", "phase": "0" },
+      { "id": "ARCH-020", "finding": "Keine ARCHITECTURE.md", "phase": "0.8" },
+      { "id": "ARCH-026", "finding": "Services verstreut", "phase": "ongoing" },
+      { "id": "ARCH-027", "finding": "Keine Feature-Isolation", "phase": "ongoing" },
+      { "id": "ARCH-030", "finding": "as any für Styles", "phase": "ongoing" },
+      { "id": "ARCH-032", "finding": "Types verstreut", "phase": "ongoing" },
+      { "id": "ARCH-035", "finding": "Keine E2E-Tests", "phase": "0.6" },
+      { "id": "ARCH-036", "finding": "Keine Component-Tests", "phase": "0.6" },
+      { "id": "ARCH-037", "finding": "UI ungetestet", "phase": "ongoing" },
+      { "id": "ARCH-039", "finding": "Debug-Kategorien unvollständig", "phase": "0.8" }
+    ]
+  },
+  "architekt_requirements_per_phase": {
+    "debug_interface": "window.GameForgeDebug.[ServiceName] registrieren",
+    "typed_events": "Event-Payloads in TypeScript definieren",
+    "error_boundary": "Für alle UI-Komponenten",
+    "data_testid": "Für alle interaktiven Elemente",
+    "unit_tests": "Minimum 60% Coverage",
+    "jsdoc": "Alle public Methoden",
+    "naming": "*Service für Services, *Manager für State"
+  }
+}

@@ -1,0 +1,2 @@
+step,prompt
+implementierung,"Refaktoriere die `dataService.ts`-Datei. Importiere `Client` und `Databases` aus dem `appwrite`-SDK. Entferne die `initialize`-Methode und die direkten `LocalStorage`-Zugriffe. Initialisiere im Konstruktor (oder in einer neuen `init`-Methode) einen Appwrite-Client und einen `Databases`-Client. Konfiguriere den Client mit den Umgebungsvariablen `VITE_APPWRITE_ENDPOINT` und `VITE_APPWRITE_PROJECT_ID`. Füge Konstanten für die Datenbank-ID (z.B. `GAMEFORGE_DB_ID`) und die Collection-IDs hinzu."

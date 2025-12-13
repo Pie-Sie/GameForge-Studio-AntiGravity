@@ -1,0 +1,22 @@
+/* Library Panel visual fixes */
+#library-panel,
+#library-panel:focus,
+#library-panel:focus-visible,
+#library-content,
+#library-content:focus,
+#library-content:focus-visible,
+[data-debug-id="DEBUG_LIBRARY_PANEL"],
+[data-debug-id="DEBUG_LIBRARY_PANEL"]:focus,
+[data-debug-id="DEBUG_LIBRARY_PANEL"]:focus-visible {
+  outline: none !important;
+  outline-width: 0 !important;
+  outline-style: none !important;
+  box-shadow: none !important;
+}
+
+/* Defensive: ensure no accidental debug border shows */
+#library-panel,
+#library-content,
+[data-debug-id="DEBUG_LIBRARY_PANEL"] {
+  border-color: transparent;
+}

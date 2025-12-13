@@ -1,0 +1,1 @@
+(Moved) STAT Widget Test Guide - moved to docs/widgets.

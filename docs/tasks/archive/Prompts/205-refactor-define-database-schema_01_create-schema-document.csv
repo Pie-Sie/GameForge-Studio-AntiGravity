@@ -1,0 +1,2 @@
+step_slug;prompt
+create-schema-document;Erstelle das `DATABASE_SCHEMA.md` Dokument gemäß der Spezifikation in `Tasks/205-refactor-define-database-schema.md`.

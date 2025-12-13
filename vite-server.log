@@ -1,0 +1,67 @@
+
+> v2-gameforge-studio@0.0.0 dev
+> vite
+
+[32mÔ£ö[0m [33mConsole Ninja[0m extension is connected to [33mVite[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+
+  [32m[1mVITE[22m v6.4.1[39m  [2mready in [0m[1m7202[22m[2m[0m ms[22m
+
+  [32mÔ×£[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3000[22m/[39m
+15:23:19 [vite] Internal server error: Transform failed with 1 error:
+D:/OneDrive/Apps/GameForge-Studio/src/core/services/ui/GroupContextMenuService.ts:84:38: ERROR: Expected ";" but found ":"
+  Plugin: vite:esbuild
+  File: D:/OneDrive/Apps/GameForge-Studio/src/core/services/ui/GroupContextMenuService.ts:84:38
+  
+  Expected ";" but found ":"
+  82 |                              {
+  83 |                                  label: '­ƒöô Gruppe aufl├Âsen',
+  84 |                                  action: 'ungroup',
+     |                                        ^
+  85 |                                  onClick: () => {
+  86 |                                      this.eventBus.publish('logicgraph:group-ungroup', { groupId });
+  
+      at failureErrorWithLog (D:\OneDrive\Apps\GameForge-Studio\node_modules\esbuild\lib\main.js:1467:15)
+      at D:\OneDrive\Apps\GameForge-Studio\node_modules\esbuild\lib\main.js:736:50
+      at responseCallbacks.<computed> (D:\OneDrive\Apps\GameForge-Studio\node_modules\esbuild\lib\main.js:603:9)
+      at handleIncomingPacket (D:\OneDrive\Apps\GameForge-Studio\node_modules\esbuild\lib\main.js:658:12)
+      at Socket.readFromStdout (D:\OneDrive\Apps\GameForge-Studio\node_modules\esbuild\lib\main.js:581:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mindex.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/CanvasContainer.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/AdminDashboard.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/core/stats/DerivedStatCalculator.ts[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/logic-graph/components/LogicGraphDialogs.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/core/rendering/Renderer.ts[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mtest-browser-errors.html[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mtest-connections.html[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/inputs/NodeSelector.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/LogicGraphPanel.tsx, /src/core/ui/logic-graph/ui/LogicGraphToolbar.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/LogicGraphNodePalette.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/logic-graph/ui/LogicGraphToolbar.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/layout/Column.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/logic-graph/components/LogicGraphDialogs.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/LogicGraphPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/AdminDesignsPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/AdminWidgetsPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/CategoryVisibilityManager.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/ModuleManagementPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/UserManagementPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/TemplateManager.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/SystemTestPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/admin/EditorVisibilityManager.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/LogicGraphPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/LogicGraphPanel.tsx, /src/core/ui/logic-graph/ui/LogicGraphToolbar.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/core/services/NodeRegistry.ts[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/widgets/EmptyFunction.tsx, /src/core/ui/WindowEditorPanel.tsx, /src/core/ui/UIEditorPanel.tsx, /src/core/ui/WidgetPicker.tsx, /src/core/ui/widgets/HeadingWidget.tsx, /src/core/ui/widgets/ImageWidget.tsx, /src/core/ui/widgets/SpacerWidget.tsx, /src/core/ui/widgets/PercentageDisplayWidget.tsx, /src/core/ui/widgets/ProgressBarWidget.tsx, /src/core/ui/widgets/ButtonWidget.tsx, /src/core/ui/widgets/CreateTaskFormWidget.tsx, /src/core/ui/widgets/LabelWidget.tsx, /src/core/ui/widgets/ClickCounterWidget.tsx, /src/core/ui/widgets/DisplayNodeValueWidget.tsx, /src/core/ui/widgets/TaskListWidget.tsx, /src/core/ui/layout/Column.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/core/services/WindowDefinitionService.ts[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/core/services/widgetStyleService.ts[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/inputs/NodeSelector.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/core/services/logicgraph/LogicGraphConnectionValidator.ts[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/LibraryPanel.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/RightSidebar.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/ProjectLoadModal.tsx[22m
+[2m15:37:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/core/ui/ResizablePanels.tsx[22m

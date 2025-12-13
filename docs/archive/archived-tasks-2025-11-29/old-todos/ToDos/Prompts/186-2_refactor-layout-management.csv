@@ -1,0 +1,2 @@
+"step","prompt"
+"refactor-layout","Refaktoriere die `onLayoutChange`-Logik in `index.tsx`. Anstatt den Zustand nur lokal zu halten, soll jede Änderung am Layout (z.B. Hinzufügen einer Sektion) einen Aufruf an `dataService.update('projects', ...)` auslösen, um das `uiState` des aktuellen Projekts zu aktualisieren."

@@ -1,0 +1,273 @@
+/* StatDisplayWidget.module.css */
+
+.statDisplayWidget {
+    display: inline-block;
+    font-family: var(--font-main, 'Inter', sans-serif);
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+
+.statDisplayWidget.disconnected {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+/* Size Variants */
+.small {
+    font-size: 0.8rem;
+}
+
+.medium {
+    font-size: 1rem;
+}
+
+.large {
+    font-size: 1.2rem;
+}
+
+/* === TEXT DISPLAY FORMAT === */
+.textDisplay {
+    text-align: center;
+    padding: 8px;
+}
+
+.textDisplay .label {
+    font-weight: 500;
+    color: var(--color-text-secondary, #666);
+    margin-bottom: 4px;
+}
+
+.textDisplay .valueText {
+    font-weight: bold;
+    font-size: 1.4em;
+    margin-bottom: 2px;
+}
+
+.textDisplay .percentage {
+    font-size: 0.9em;
+    color: var(--color-text-muted, #888);
+}
+
+.textDisplay.small .valueText {
+    font-size: 1.2em;
+}
+
+.textDisplay.large .valueText {
+    font-size: 1.6em;
+}
+
+/* === BAR DISPLAY FORMAT === */
+.barDisplay {
+    padding: 8px;
+    min-width: 120px;
+}
+
+.barHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.barHeader .label {
+    font-weight: 500;
+    color: var(--color-text-secondary, #666);
+}
+
+.barHeader .values {
+    font-weight: bold;
+    color: var(--color-text-primary, #333);
+}
+
+.progressBar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--color-bg-secondary, #e0e0e0);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progressFill {
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+.barDisplay.small .progressBar {
+    height: 6px;
+}
+
+.barDisplay.large .progressBar {
+    height: 12px;
+}
+
+/* === CIRCLE DISPLAY FORMAT === */
+.circleDisplay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+}
+
+.circleContainer {
+    position: relative;
+    display: inline-block;
+}
+
+.circleBackground {
+    fill: none;
+    stroke: var(--color-bg-secondary, #e0e0e0);
+}
+
+.circleProgress {
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s ease;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.circleText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.circleValue {
+    font-weight: bold;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.circleMax {
+    font-size: 0.8em;
+    color: var(--color-text-muted, #888);
+    line-height: 1;
+}
+
+.circleLabel {
+    margin-top: 8px;
+    font-weight: 500;
+    color: var(--color-text-secondary, #666);
+    text-align: center;
+}
+
+.circleDisplay.small .circleValue {
+    font-size: 1em;
+}
+
+.circleDisplay.large .circleValue {
+    font-size: 1.4em;
+}
+
+/* === BADGE DISPLAY FORMAT === */
+.badgeDisplay {
+    display: inline-block;
+    padding: 4px;
+}
+
+.badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: white;
+    min-width: 80px;
+}
+
+.badgeLabel {
+    font-size: 0.8em;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 2px;
+}
+
+.badgeValue {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.badgeDisplay.small .badge {
+    padding: 6px 10px;
+    min-width: 60px;
+}
+
+.badgeDisplay.small .badgeValue {
+    font-size: 1em;
+}
+
+.badgeDisplay.large .badge {
+    padding: 10px 16px;
+    min-width: 100px;
+}
+
+.badgeDisplay.large .badgeValue {
+    font-size: 1.3em;
+}
+
+/* === DEBUG INFO === */
+.debugInfo {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 10px;
+    padding: 4px;
+    border-radius: 4px 0 0 0;
+    font-family: monospace;
+    line-height: 1.2;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.debugInfo div {
+    white-space: nowrap;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 768px) {
+    .barDisplay {
+        min-width: 100px;
+    }
+    
+    .textDisplay.large {
+        font-size: 1rem;
+    }
+    
+    .circleDisplay.large .circleValue {
+        font-size: 1.2em;
+    }
+}
+
+/* === WIDGET INSPECTOR INTEGRATION === */
+.statDisplayWidget[data-selected="true"] {
+    outline: 2px solid var(--color-primary, #2196F3);
+    outline-offset: 2px;
+}
+
+/* === ACCESSIBILITY === */
+@media (prefers-reduced-motion: reduce) {
+    .statDisplayWidget,
+    .progressFill,
+    .circleProgress {
+        transition: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .progressBar {
+        background-color: #000;
+        border: 1px solid #fff;
+    }
+    
+    .circleBackground {
+        stroke: #000;
+        stroke-width: 2;
+    }
+}

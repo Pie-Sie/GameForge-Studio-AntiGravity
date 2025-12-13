@@ -1,0 +1,1 @@
+(Moved) Label Widget Browser Test - moved to docs/widgets.

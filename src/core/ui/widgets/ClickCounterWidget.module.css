@@ -1,0 +1,250 @@
+/* ClickCounterWidget Styles */
+
+.container {
+    /* CSS Variables for customization */
+    --counter-bg: var(--widget-bg, #2a2a2a);
+    --counter-border: var(--widget-border, #444);
+    --counter-border-radius: var(--widget-border-radius, 8px);
+    --counter-padding: var(--widget-padding, 16px);
+    --counter-gap: var(--widget-gap, 12px);
+    
+    --label-color: var(--widget-label-color, #aaa);
+    --label-size: var(--widget-label-size, 14px);
+    
+    --count-color: var(--widget-count-color, #4CAF50);
+    --count-size: var(--widget-count-size, 48px);
+    --count-font: var(--widget-count-font, 'Courier New', monospace);
+    
+    --button-size: var(--widget-button-size, 24px);
+    --button-padding: var(--widget-button-padding, 12px 24px);
+    --button-border-radius: var(--widget-button-border-radius, 6px);
+    
+    /* Container Layout */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--counter-gap);
+    padding: var(--counter-padding);
+    background: var(--counter-bg);
+    border: 1px solid var(--counter-border);
+    border-radius: var(--counter-border-radius);
+    min-width: 200px;
+    box-sizing: border-box;
+}
+
+/* Size variants */
+.small {
+    --counter-padding: 12px;
+    --counter-gap: 8px;
+    --label-size: 12px;
+    --count-size: 32px;
+    --button-size: 18px;
+    --button-padding: 8px 16px;
+    min-width: 150px;
+}
+
+.medium {
+    /* Default size - using base variables */
+    min-width: 200px;
+}
+
+.large {
+    --counter-padding: 24px;
+    --counter-gap: 16px;
+    --label-size: 16px;
+    --count-size: 64px;
+    --button-size: 32px;
+    --button-padding: 16px 32px;
+    min-width: 250px;
+}
+
+/* Label */
+.label {
+    font-size: var(--label-size);
+    color: var(--label-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* Count Display */
+.countDisplay {
+    font-size: var(--count-size);
+    font-weight: bold;
+    color: var(--count-color);
+    font-family: var(--count-font);
+    line-height: 1;
+    min-height: var(--count-size);
+    display: flex;
+    align-items: center;
+}
+
+/* Button Group */
+.buttonGroup {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Base Button */
+.button {
+    padding: var(--button-padding);
+    font-size: var(--button-size);
+    font-weight: bold;
+    border: none;
+    border-radius: var(--button-border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px; /* Touch-friendly minimum */
+    
+    &:hover {
+        transform: scale(1.05);
+    }
+    
+    &:active {
+        transform: scale(0.95);
+    }
+
+    &:focus {
+        outline: 2px solid var(--color-primary, #4CAF50);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+/* Button Variants */
+.incrementButton {
+    background: var(--color-success, #4CAF50);
+    color: white;
+}
+
+.incrementButton:hover:not(:disabled) {
+    background: var(--color-success-hover, #45a049);
+}
+
+.decrementButton {
+    background: var(--color-warning, #ff9800);
+    color: white;
+}
+
+.decrementButton:hover:not(:disabled) {
+    background: var(--color-warning-hover, #f57c00);
+}
+
+.resetButton {
+    background: var(--color-danger, #f44336);
+    color: white;
+}
+
+.resetButton:hover:not(:disabled) {
+    background: var(--color-danger-hover, #da190b);
+}
+
+/* Status Indicator */
+.status {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.connected {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+}
+
+.disconnected {
+    background: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+}
+
+/* Warning */
+.warning {
+    background: rgba(255, 152, 0, 0.1);
+    color: #ff9800;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        min-width: auto;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .buttonGroup {
+        width: 100%;
+    }
+    
+    .button {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .container {
+        border-width: 2px;
+    }
+    
+    .button {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+    
+    .button:hover {
+        transform: none;
+    }
+    
+    .button:active {
+        transform: none;
+    }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    .container {
+        --counter-bg: #1a1a1a;
+        --counter-border: #333;
+        --label-color: #ccc;
+    }
+}
+
+/* Light Theme Support */
+@media (prefers-color-scheme: light) {
+    .container {
+        --counter-bg: #ffffff;
+        --counter-border: #ddd;
+        --label-color: #666;
+        --count-color: #2e7d32;
+    }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameForge Studio - Local Development Setup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-300 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-gray-800 rounded-lg shadow-2xl w-full max-w-3xl border border-gray-700">
+        <div class="p-6 border-b border-gray-700">
+            <h1 class="text-2xl font-bold text-white">Lokale Entwicklungsumgebung starten</h1>
+            <p class="text-gray-400 mt-1">Anleitung zum Ausführen der GameForge Studio App in Visual Studio Code.</p>
+        </div>
+
+        <div class="p-8 space-y-8">
+            <div>
+                <h2 class="text-xl font-semibold text-white mb-4">Übersicht</h2>
+                <p>Diese Anleitung führt Sie durch die notwendigen Schritte, um die Frontend-Anwendung auf Ihrem eigenen Computer zu starten. Dies ermöglicht Ihnen, den Code direkt in VS Code zu bearbeiten und die Änderungen sofort in Ihrem Browser zu sehen.</p>
+                <h3 class="font-semibold text-gray-200 mt-6 mb-2">Voraussetzungen:</h3>
+                <ul class="list-disc ml-6 text-gray-400 space-y-2">
+                    <li><a href="https://nodejs.org/" target="_blank" class="text-blue-400 hover:underline">Node.js</a> und npm sind auf Ihrem System installiert.</li>
+                    <li>Sie haben das Projektverzeichnis in Visual Studio Code geöffnet.</li>
+                    <li>Sie haben die Appwrite-Datenbank bereits mit der <code class="bg-gray-700 p-1 rounded">setup.html</code> konfiguriert und das Schema-Skript ausgeführt.</li>
+                </ul>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8">
+                <h2 class="text-xl font-semibold text-white mb-4">Schritt 1: Abhängigkeiten installieren</h2>
+                <p class="mb-4 text-gray-400">Öffnen Sie das integrierte Terminal in Visual Studio Code (Ansicht > Terminal) und führen Sie den folgenden Befehl aus. Dieser lädt alle für das Projekt notwendigen Bibliotheken herunter.</p>
+                <pre class="bg-black text-white p-4 rounded-md text-sm">npm install</pre>
+                <p class="mt-2 text-xs text-gray-500">Diesen Schritt müssen Sie nur einmal ausführen oder wenn neue Abhängigkeiten zum Projekt hinzugefügt werden.</p>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8">
+                <h2 class="text-xl font-semibold text-white mb-4">Schritt 2: Development-Server starten</h2>
+                <p class="mb-4 text-gray-400">Nachdem die Installation abgeschlossen ist, starten Sie den lokalen Entwicklungsserver mit diesem Befehl. Der Server beobachtet Ihre Dateien auf Änderungen und lädt die Anwendung im Browser automatisch neu.</p>
+                <pre class="bg-black text-white p-4 rounded-md text-sm">npm start</pre>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8">
+                <h2 class="text-xl font-semibold text-white mb-4">Schritt 3: Anwendung im Browser öffnen</h2>
+                <p class="mb-4 text-gray-400">Nachdem der Server gestartet ist, sehen Sie im Terminal eine Ausgabe, die Ihnen die lokale Adresse anzeigt. Öffnen Sie diese URL in Ihrem Webbrowser.</p>
+                <p class="text-center bg-gray-900 border border-gray-700 rounded-md p-4">
+                    <span class="text-gray-400">Die Anwendung ist in der Regel erreichbar unter:</span><br>
+                    <a href="http://localhost:8080" target="_blank" class="text-2xl font-mono text-blue-400 hover:underline">http://localhost:8080</a>
+                </p>
+                <p class="mt-2 text-xs text-center text-gray-500">Der Port kann variieren. Prüfen Sie die Ausgabe im Terminal, falls der Link nicht funktioniert.</p>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8">
+                 <div class="bg-green-900/50 border border-green-500 text-green-300 p-4 rounded-lg text-center">
+                    <p class="font-bold text-lg">🚀 Sie sind startklar! 🚀</p>
+                    <p class="mt-2">Sie können nun Änderungen am Code in VS Code vornehmen. Diese werden automatisch im Browser sichtbar.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

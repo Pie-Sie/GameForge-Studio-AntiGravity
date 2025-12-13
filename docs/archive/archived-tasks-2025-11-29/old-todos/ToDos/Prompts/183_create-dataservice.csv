@@ -1,0 +1,2 @@
+"step","prompt"
+"create-service","Erstelle die Datei `src/core/data/dataService.ts`. Implementiere eine `DataService`-Klasse als Singleton. Füge private Hilfsmethoden für den Zugriff auf `LocalStorage` hinzu (`safeGet`, `safeSet`). Implementiere eine `request`-Methode, die eine Latenz mit `setTimeout` simuliert, bevor sie eine Aktion ausführt."

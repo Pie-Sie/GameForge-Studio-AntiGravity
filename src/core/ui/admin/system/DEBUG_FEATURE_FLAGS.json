@@ -1,0 +1,15 @@
+{
+    "features": {
+        "asset-manager": true,
+        "logic-graph": true,
+        "ui-editor": true,
+        "admin-panel": true
+    },
+    "logging": {
+        "level": "verbose",
+        "modules": [
+            "asset-manager",
+            "dataflow"
+        ]
+    }
+}

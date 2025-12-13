@@ -1,0 +1,10 @@
+{
+    "triggers": [
+        {
+            "id": "validate-assets",
+            "service": "asset-manager",
+            "action": "validate",
+            "interval": 60000
+        }
+    ]
+}

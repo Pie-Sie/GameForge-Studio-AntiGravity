@@ -1,0 +1,662 @@
+{
+    "projects": [
+        {
+            "id": "project-dungeon-crawler",
+            "metadata": {
+                "projectName": "Dungeon Crawler",
+                "version": "1.0.0",
+                "activeLayoutKey": "default",
+                "isLive": false
+            },
+            "layouts": {
+                "default": {
+                    "ecsState": {
+                        "entities": [],
+                        "components": {}
+                    },
+                    "uiState": []
+                }
+            },
+            "logicGraphState": {
+                "nodes": [],
+                "connections": []
+            },
+            "windowDesigns": {}
+        },
+        {
+            "id": "project-space-shooter",
+            "metadata": {
+                "projectName": "Space Shooter",
+                "version": "1.0.0",
+                "activeLayoutKey": "default",
+                "isLive": true
+            },
+            "layouts": {
+                "default": {
+                    "ecsState": {
+                        "entities": [],
+                        "components": {}
+                    },
+                    "uiState": []
+                }
+            },
+            "logicGraphState": {
+                "nodes": [],
+                "connections": []
+            },
+            "windowDesigns": {}
+        }
+    ],
+    "widgets": [
+        {
+            "id": "layout-section",
+            "name": "Section",
+            "description": "A layout container for columns.",
+            "category": "Layout"
+        },
+        {
+            "id": "spacer",
+            "name": "Spacer",
+            "description": "Adds vertical space.",
+            "category": "Layout",
+            "config": "{\"properties\":[{\"name\":\"height\",\"type\":\"number\",\"label\":\"Height (px)\",\"defaultValue\":20,\"description\":\"The vertical height of the spacer in pixels.\"}]}"
+        },
+        
+        {
+            "id": "heading",
+            "name": "Heading",
+            "description": "A text heading (h1, h2, etc.).",
+            "category": "Content",
+            "config": "{\"properties\":[{\"name\":\"text\",\"type\":\"string\",\"label\":\"Text\",\"defaultValue\":\"Hello World\",\"description\":\"The content of the heading.\"},{\"name\":\"level\",\"type\":\"number\",\"label\":\"Level (1-6)\",\"defaultValue\":1,\"description\":\"The HTML heading level (e.g., 1 for <h1>, 2 for <h2>).\"}],\"styles\":{\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"auto\",\"description\":\"The width of the widget container. Use CSS units (e.g., '100%', '150px', 'auto').\"},{\"name\":\"height\",\"type\":\"string\",\"label\":\"Height\",\"defaultValue\":\"auto\",\"description\":\"The explicit height of the widget container. Use CSS units like '150px', '50%', or 'auto'.\"}],\"alignment\":[{\"name\":\"textAlign\",\"type\":\"select\",\"label\":\"Horizontal\",\"defaultValue\":\"left\",\"options\":[\"left\",\"center\",\"right\",\"justify\"],\"description\":\"The horizontal alignment of the text.\"},{\"name\":\"justifyContent\",\"type\":\"select\",\"label\":\"Vertical\",\"defaultValue\":\"center\",\"options\":[\"flex-start\",\"center\",\"flex-end\"],\"optionLabels\":[\"Top\",\"Center\",\"Bottom\"],\"description\":\"Aligns content vertically. Requires the widget to have a height taller than the text.\"}],\"typography\":[{\"name\":\"color\",\"type\":\"color\",\"label\":\"Color\",\"defaultValue\":\"#eeeeee\",\"description\":\"The text color of the heading.\"},{\"name\":\"fontSize\",\"type\":\"number\",\"label\":\"Font Size (px)\",\"defaultValue\":24,\"description\":\"The size of the font in pixels.\"},{\"name\":\"fontWeight\",\"type\":\"select\",\"label\":\"Font Weight\",\"defaultValue\":\"bold\",\"options\":[\"normal\",\"bold\",\"lighter\",\"100\",\"200\",\"300\",\"400\",\"500\",\"600\",\"700\",\"800\",\"900\"],\"description\":\"The thickness of the font characters.\"}],\"spacing\":[{\"name\":\"padding\",\"type\":\"string\",\"label\":\"Padding\",\"defaultValue\":\"0px\",\"description\":\"Space inside the element's border. Units are required (e.g., '10px' or '10px 20px').\"},{\"name\":\"margin\",\"type\":\"string\",\"label\":\"Margin\",\"defaultValue\":\"0px\",\"description\":\"Space outside the element's border. Units are required (e.g., '10px' or '0 auto').\"}],\"background\":[{\"name\":\"backgroundColor\",\"type\":\"color\",\"label\":\"Background Color\",\"defaultValue\":\"transparent\",\"description\":\"The background color of the heading's container.\"}],\"border\":[{\"name\":\"borderWidth\",\"type\":\"number\",\"label\":\"Border Width (px)\",\"defaultValue\":0,\"description\":\"The width of the border in pixels.\"},{\"name\":\"borderStyle\",\"type\":\"select\",\"label\":\"Border Style\",\"defaultValue\":\"solid\",\"options\":[\"none\",\"solid\",\"dashed\",\"dotted\"],\"description\":\"The style of the border line.\"},{\"name\":\"borderColor\",\"type\":\"color\",\"label\":\"Border Color\",\"defaultValue\":\"#ffffff\",\"description\":\"The color of the border.\"},{\"name\":\"borderRadius\",\"type\":\"number\",\"label\":\"Border Radius (px)\",\"defaultValue\":0,\"description\":\"Rounds the corners of the border in pixels.\"}]}}"
+        },
+        {
+            "id": "image",
+            "name": "Image",
+            "description": "Displays an image from a URL.",
+            "category": "Content",
+            "config": "{\"properties\":[{\"name\":\"src\",\"type\":\"string\",\"label\":\"Image URL (src)\",\"defaultValue\":\"https://picsum.photos/200/300\",\"description\":\"The web address (URL) of the image to display.\"},{\"name\":\"alt\",\"type\":\"string\",\"label\":\"Alt Text\",\"defaultValue\":\"Placeholder image\",\"description\":\"Descriptive text for screen readers if the image cannot be loaded.\"},{\"name\":\"objectFit\",\"type\":\"select\",\"label\":\"Fit\",\"defaultValue\":\"cover\",\"options\":[\"fill\",\"contain\",\"cover\",\"none\",\"scale-down\"],\"description\":\"How the image should be resized to fit its container.\"}],\"styles\":{\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"100%\",\"description\":\"The width of the image container. Use CSS units (e.g., '100%', '150px', 'auto').\"},{\"name\":\"height\",\"type\":\"string\",\"label\":\"Height\",\"defaultValue\":\"150px\",\"description\":\"The explicit height of the image container. Use CSS units like '150px' or 'auto'.\"}],\"spacing\":[{\"name\":\"padding\",\"type\":\"string\",\"label\":\"Padding\",\"defaultValue\":\"0px\",\"description\":\"Space inside the element's border. Units are required (e.g., '10px' or '10px 20px').\"},{\"name\":\"margin\",\"type\":\"string\",\"label\":\"Margin\",\"defaultValue\":\"0px\",\"description\":\"Space outside the element's border. Units are required (e.g., '10px' or '0 auto').\"}],\"border\":[{\"name\":\"borderWidth\",\"type\":\"number\",\"label\":\"Border Width (px)\",\"defaultValue\":0,\"description\":\"The width of the border in pixels.\"},{\"name\":\"borderStyle\",\"type\":\"select\",\"label\":\"Border Style\",\"defaultValue\":\"solid\",\"options\":[\"none\",\"solid\",\"dashed\",\"dotted\"],\"description\":\"The style of the border line.\"},{\"name\":\"borderColor\",\"type\":\"color\",\"label\":\"Border Color\",\"defaultValue\":\"#ffffff\",\"description\":\"The color of the border.\"},{\"name\":\"borderRadius\",\"type\":\"number\",\"label\":\"Border Radius (px)\",\"defaultValue\":0,\"description\":\"Rounds the corners of the border and clips the image in pixels.\"}]}}"
+        },
+        {
+            "id": "template-display-functional",
+            "name": "Template Display (Data)",
+            "description": "Provides template data via context (logic-only, no DOM).",
+            "category": "widgets",
+            "config": "{\"properties\":[{\"name\":\"selectedTemplateId\",\"type\":\"string\",\"defaultValue\":\"\",\"description\":\"Explicit template ID to display (empty if randomMode active).\"},{\"name\":\"randomMode\",\"type\":\"boolean\",\"defaultValue\":false,\"description\":\"Enable random template rotation.\"},{\"name\":\"rotationInterval\",\"type\":\"number\",\"defaultValue\":10,\"description\":\"Seconds between auto-rotation when randomMode is enabled.\"}],\"styles\":{}}"
+        },
+        {
+            "id": "template-display-visual",
+            "name": "Template Display (Visual)",
+            "description": "Visual representation of a template (image, title, description).",
+            "category": "widgets",
+            "config": "{\"properties\":[{\"name\":\"showImage\",\"type\":\"boolean\",\"defaultValue\":true,\"description\":\"Show launcher image if available.\"},{\"name\":\"showDescription\",\"type\":\"boolean\",\"defaultValue\":true,\"description\":\"Show template description text.\"}],\"styles\":{\"layout\":[{\"name\":\"width\",\"type\":\"string\",\"defaultValue\":\"280px\",\"description\":\"Widget width.\"},{\"name\":\"height\",\"type\":\"string\",\"defaultValue\":\"auto\",\"description\":\"Widget height.\"},{\"name\":\"padding\",\"type\":\"string\",\"defaultValue\":\"12px\",\"description\":\"Inner spacing.\"}],\"appearance\":[{\"name\":\"backgroundColor\",\"type\":\"color\",\"defaultValue\":\"#1e1e1e\",\"description\":\"Background color.\"},{\"name\":\"borderRadius\",\"type\":\"number\",\"defaultValue\":6,\"description\":\"Corner radius (px).\"},{\"name\":\"borderWidth\",\"type\":\"number\",\"defaultValue\":1,\"description\":\"Border width (px).\"},{\"name\":\"borderColor\",\"type\":\"color\",\"defaultValue\":\"#333333\",\"description\":\"Border color.\"}],\"typography\":[{\"name\":\"titleColor\",\"type\":\"color\",\"defaultValue\":\"#ffffff\",\"description\":\"Color of the title text.\"},{\"name\":\"descriptionColor\",\"type\":\"color\",\"defaultValue\":\"#cccccc\",\"description\":\"Color of the description text.\"},{\"name\":\"fontSize\",\"type\":\"number\",\"defaultValue\":14,\"description\":\"Base font size (px).\"}]}}"
+        },
+        {
+            "id": "task-list",
+            "name": "Task List",
+            "description": "Displays a table of all tasks.",
+            "category": "Forms",
+            "asset": "Selforganisation",
+            "config": "{\"properties\":[{\"name\":\"title\",\"type\":\"string\",\"label\":\"Title\",\"defaultValue\":\"Task List\"}],\"styles\":{\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"auto\",\"description\":\"The width of the widget container. Use CSS units (e.g., '100%', '150px', 'auto').\"},{\"name\":\"height\",\"type\":\"string\",\"label\":\"Height\",\"defaultValue\":\"auto\",\"description\":\"The explicit height of the widget container. Use CSS units like '150px', '50%', or 'auto'.\"}],\"typography\":[{\"name\":\"color\",\"type\":\"color\",\"label\":\"Title Color\",\"defaultValue\":\"#eeeeee\"},{\"name\":\"fontSize\",\"type\":\"number\",\"label\":\"Title Size (px)\",\"defaultValue\":18},{\"name\":\"fontWeight\",\"type\":\"select\",\"label\":\"Title Weight\",\"defaultValue\":\"bold\",\"options\":[\"normal\",\"bold\"]}]}}"
+        },
+        {
+            "id": "create-task-form",
+            "name": "Create Task Form",
+            "description": "A form to add new tasks.",
+            "category": "Forms",
+            "asset": "Selforganisation",
+            "config": "{\"properties\":[{\"name\":\"buttonText\",\"type\":\"string\",\"label\":\"Button Label\",\"defaultValue\":\"Create Task\"}],\"styles\":{\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"auto\",\"description\":\"The width of the widget container. Use CSS units (e.g., '100%', '150px', 'auto').\"},{\"name\":\"height\",\"type\":\"string\",\"label\":\"Height\",\"defaultValue\":\"auto\",\"description\":\"The explicit height of the widget container. Use CSS units like '150px', '50%', or 'auto'.\"}]}}"
+        },
+        {
+            "id": "button",
+            "name": "Button",
+            "description": "Generic customizable button with image and target (Node/Window/Popup).",
+            "category": "widgets",
+            "config": "{\"properties\":[{\"name\":\"label\",\"type\":\"string\",\"label\":\"Label\",\"defaultValue\":\"Button\"},{\"name\":\"imageUrl\",\"type\":\"string\",\"label\":\"Image URL\",\"defaultValue\":\"\"},{\"name\":\"imagePosition\",\"type\":\"select\",\"label\":\"Image Position\",\"defaultValue\":\"left\",\"options\":[\"left\",\"right\",\"top\",\"bottom\"]},{\"name\":\"buttonStyle\",\"type\":\"select\",\"label\":\"Button Style\",\"defaultValue\":\"primary\",\"options\":[\"primary\",\"secondary\",\"success\",\"danger\",\"warning\"]},{\"name\":\"size\",\"type\":\"select\",\"label\":\"Size\",\"defaultValue\":\"medium\",\"options\":[\"small\",\"medium\",\"large\"]},{\"name\":\"disabled\",\"type\":\"boolean\",\"label\":\"Disabled\",\"defaultValue\":false},{\"name\":\"targetType\",\"type\":\"select\",\"label\":\"Ansteuern (Target Type)\",\"defaultValue\":\"none\",\"options\":[\"none\",\"node\",\"window\",\"popup\"]},{\"name\":\"targetId\",\"type\":\"string\",\"label\":\"Target ID\",\"defaultValue\":\"\"}],\"styles\":{}}"
+        },
+        {
+            "id": "click-counter",
+            "name": "Click Counter",
+            "description": "Interactive counter widget that communicates with CounterNode via EventBus.",
+            "category": "widgets",
+            "config": "{\"properties\":[{\"name\":\"nodeId\",\"type\":\"string\",\"label\":\"Counter Node ID\",\"defaultValue\":\"\"},{\"name\":\"label\",\"type\":\"string\",\"label\":\"Counter Label\",\"defaultValue\":\"Counter\"},{\"name\":\"showDecrement\",\"type\":\"boolean\",\"label\":\"Show Decrement Button\",\"defaultValue\":true},{\"name\":\"showReset\",\"type\":\"boolean\",\"label\":\"Show Reset Button\",\"defaultValue\":true},{\"name\":\"size\",\"type\":\"select\",\"label\":\"Size\",\"defaultValue\":\"medium\",\"options\":[\"small\",\"medium\",\"large\"]}],\"styles\":{}}"
+        },
+        {
+            "id": "progress-bar",
+            "name": "Progress Bar",
+            "description": "A visual progress bar with flexible node integration (combined, separate, or manual).",
+            "category": "Datengesteuerte Widgets",
+            "config": "{\"properties\":[{\"name\":\"nodeMode\",\"type\":\"select\",\"label\":\"Node Mode\",\"defaultValue\":\"manual\",\"options\":[\"manual\",\"combined\",\"separate\"],\"optionLabels\":[\"Manual (Static)\",\"Combined Node\",\"Separate Nodes\"],\"description\":\"How the progress bar connects to Logic Graph nodes.\"},{\"name\":\"combinedNodeId\",\"type\":\"string\",\"label\":\"Combined Node ID\",\"defaultValue\":\"\",\"description\":\"ID of a CalculateStatNode that provides both current and max values.\"},{\"name\":\"currentValueNodeId\",\"type\":\"string\",\"label\":\"Current Value Node ID\",\"defaultValue\":\"\",\"description\":\"ID of a node that provides the current value (for separate mode).\"},{\"name\":\"maxValueNodeId\",\"type\":\"string\",\"label\":\"Max Value Node ID\",\"defaultValue\":\"\",\"description\":\"ID of a node that provides the max value (for separate mode).\"},{\"name\":\"calculationMethod\",\"type\":\"select\",\"label\":\"Calculation Method\",\"defaultValue\":\"percentage\",\"options\":[\"percentage\",\"division\",\"ratio\"],\"optionLabels\":[\"Percentage (0-100)\",\"Division (*100)\",\"Ratio (0-1)\"],\"description\":\"How to calculate the progress from current and max values (separate mode only).\"},{\"name\":\"currentValue\",\"type\":\"number\",\"label\":\"Current Value\",\"defaultValue\":50,\"description\":\"Static current value (manual mode only).\"},{\"name\":\"minValue\",\"type\":\"number\",\"label\":\"Min Value\",\"defaultValue\":0,\"description\":\"Minimum value for the progress range.\"},{\"name\":\"maxValue\",\"type\":\"number\",\"label\":\"Max Value\",\"defaultValue\":100,\"description\":\"Maximum value for the progress range (manual mode only).\"},{\"name\":\"label\",\"type\":\"string\",\"label\":\"Label\",\"defaultValue\":\"\",\"description\":\"Optional text label displayed on the progress bar.\"},{\"name\":\"showPercentage\",\"type\":\"boolean\",\"label\":\"Show Percentage\",\"defaultValue\":true,\"description\":\"Display the percentage value on the bar.\"}],\"styles\":{\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"100%\",\"description\":\"The width of the progress bar.\"},{\"name\":\"height\",\"type\":\"string\",\"label\":\"Height\",\"defaultValue\":\"30px\",\"description\":\"The height of the progress bar.\"}],\"colors\":[{\"name\":\"barColor\",\"type\":\"color\",\"label\":\"Bar Color\",\"defaultValue\":\"#4caf50\",\"description\":\"The color of the filled portion.\"},{\"name\":\"backgroundColor\",\"type\":\"color\",\"label\":\"Background Color\",\"defaultValue\":\"#2a2a2a\",\"description\":\"The color of the empty portion.\"},{\"name\":\"textColor\",\"type\":\"color\",\"label\":\"Text Color\",\"defaultValue\":\"#ffffff\",\"description\":\"The color of the label and percentage text.\"}],\"spacing\":[{\"name\":\"padding\",\"type\":\"string\",\"label\":\"Padding\",\"defaultValue\":\"0px\",\"description\":\"Space inside the progress bar border.\"},{\"name\":\"margin\",\"type\":\"string\",\"label\":\"Margin\",\"defaultValue\":\"0px\",\"description\":\"Space outside the progress bar border.\"}],\"borders\":[{\"name\":\"borderRadius\",\"type\":\"string\",\"label\":\"Border Radius\",\"defaultValue\":\"4px\",\"description\":\"Rounding of the corners.\"},{\"name\":\"border\",\"type\":\"string\",\"label\":\"Border\",\"defaultValue\":\"1px solid #444\",\"description\":\"Border style.\"}]}}"
+        },
+        {
+            "id": "percentage-display",
+            "name": "Percentage Display",
+            "description": "Displays a percentage value without the visual bar - perfect for flexible layouts.",
+            "category": "Datengesteuerte Widgets",
+            "config": "{\"properties\":[{\"name\":\"nodeMode\",\"type\":\"select\",\"label\":\"Node Mode\",\"defaultValue\":\"manual\",\"options\":[\"manual\",\"combined\",\"separate\"],\"optionLabels\":[\"Manual (Static)\",\"Combined Node\",\"Separate Nodes\"],\"description\":\"How the percentage is calculated from nodes.\"},{\"name\":\"combinedNodeId\",\"type\":\"string\",\"label\":\"Combined Node ID\",\"defaultValue\":\"\",\"description\":\"ID of a CalculateStatNode (DOUBLE_VALUE category).\"},{\"name\":\"currentValueNodeId\",\"type\":\"string\",\"label\":\"Current Value Node ID\",\"defaultValue\":\"\",\"description\":\"ID of a SINGLE_VALUE node for current value.\"},{\"name\":\"maxValueNodeId\",\"type\":\"string\",\"label\":\"Max Value Node ID\",\"defaultValue\":\"\",\"description\":\"ID of a SINGLE_VALUE node for max value.\"},{\"name\":\"calculationMethod\",\"type\":\"select\",\"label\":\"Calculation Method\",\"defaultValue\":\"percentage\",\"options\":[\"percentage\",\"division\",\"ratio\"],\"optionLabels\":[\"Percentage (0-100)\",\"Division (*100)\",\"Ratio (0-1)\"],\"description\":\"How to calculate the percentage.\"},{\"name\":\"currentValue\",\"type\":\"number\",\"label\":\"Current Value\",\"defaultValue\":50,\"description\":\"Static current value (manual mode).\"},{\"name\":\"minValue\",\"type\":\"number\",\"label\":\"Min Value\",\"defaultValue\":0,\"description\":\"Minimum value for range.\"},{\"name\":\"maxValue\",\"type\":\"number\",\"label\":\"Max Value\",\"defaultValue\":100,\"description\":\"Maximum value (manual mode).\"},{\"name\":\"prefix\",\"type\":\"string\",\"label\":\"Prefix\",\"defaultValue\":\"\",\"description\":\"Text before the percentage (e.g., 'HP: ').\"},{\"name\":\"suffix\",\"type\":\"string\",\"label\":\"Suffix\",\"defaultValue\":\"%\",\"description\":\"Text after the percentage (e.g., '%').\"},{\"name\":\"decimals\",\"type\":\"number\",\"label\":\"Decimal Places\",\"defaultValue\":0,\"description\":\"Number of decimal places (0-2).\"}],\"styles\":{\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"auto\",\"description\":\"Container width.\"},{\"name\":\"height\",\"type\":\"string\",\"label\":\"Height\",\"defaultValue\":\"auto\",\"description\":\"Container height.\"}],\"typography\":[{\"name\":\"fontSize\",\"type\":\"number\",\"label\":\"Font Size (px)\",\"defaultValue\":16,\"description\":\"Size of the percentage text.\"},{\"name\":\"fontWeight\",\"type\":\"select\",\"label\":\"Font Weight\",\"defaultValue\":\"normal\",\"options\":[\"normal\",\"bold\",\"lighter\"],\"description\":\"Text thickness.\"},{\"name\":\"color\",\"type\":\"color\",\"label\":\"Text Color\",\"defaultValue\":\"#ffffff\",\"description\":\"Color of the percentage text.\"}],\"alignment\":[{\"name\":\"textAlign\",\"type\":\"select\",\"label\":\"Alignment\",\"defaultValue\":\"left\",\"options\":[\"left\",\"center\",\"right\"],\"description\":\"Horizontal text alignment.\"}],\"spacing\":[{\"name\":\"padding\",\"type\":\"string\",\"label\":\"Padding\",\"defaultValue\":\"4px 8px\",\"description\":\"Space inside the container.\"},{\"name\":\"margin\",\"type\":\"string\",\"label\":\"Margin\",\"defaultValue\":\"0px\",\"description\":\"Space outside the container.\"}],\"background\":[{\"name\":\"backgroundColor\",\"type\":\"color\",\"label\":\"Background Color\",\"defaultValue\":\"transparent\",\"description\":\"Background color of the container.\"}],\"borders\":[{\"name\":\"borderRadius\",\"type\":\"string\",\"label\":\"Border Radius\",\"defaultValue\":\"0px\",\"description\":\"Rounding of corners.\"},{\"name\":\"border\",\"type\":\"string\",\"label\":\"Border\",\"defaultValue\":\"none\",\"description\":\"Border style.\"}]}}"
+        },
+        {
+            "id": "display-node-value",
+            "name": "Display Node Value",
+            "description": "Generic widget to display ANY numeric or string value from Logic Graph nodes. Use for stats, calculations, timers, quest progress, or any node output.",
+            "category": "Datengesteuerte Widgets",
+            "config": "{\"properties\":[{\"name\":\"nodeId\",\"type\":\"string\",\"label\":\"Node ID\",\"defaultValue\":\"\",\"description\":\"ID of the Logic Graph node providing the value to display.\"},{\"name\":\"label\",\"type\":\"string\",\"label\":\"Label\",\"defaultValue\":\"Value\",\"description\":\"Label text displayed above the value (e.g., \\\"Health\\\", \\\"Gold\\\", \\\"Progress\\\").\"},{\"name\":\"unit\",\"type\":\"string\",\"label\":\"Unit\",\"defaultValue\":\"\",\"description\":\"Unit displayed after the value (e.g., \\\"HP\\\", \\\"%\\\", \\\"Gold\\\", \\\"sec\\\").\"},{\"name\":\"showLabel\",\"type\":\"boolean\",\"label\":\"Show Label\",\"defaultValue\":true,\"description\":\"Display the label text above the value.\"},{\"name\":\"showUnit\",\"type\":\"boolean\",\"label\":\"Show Unit\",\"defaultValue\":false,\"description\":\"Display the unit text after the value.\"},{\"name\":\"decimalPlaces\",\"type\":\"number\",\"label\":\"Decimal Places\",\"defaultValue\":0,\"description\":\"Number of decimal places for numeric values (0 = integers only).\"}],\"styles\":{\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"auto\",\"description\":\"The width of the display container.\"},{\"name\":\"minWidth\",\"type\":\"string\",\"label\":\"Min Width\",\"defaultValue\":\"120px\",\"description\":\"Minimum width of the container.\"}],\"colors\":[{\"name\":\"backgroundColor\",\"type\":\"color\",\"label\":\"Background Color\",\"defaultValue\":\"#252526\",\"description\":\"Background color of the container.\"},{\"name\":\"textColor\",\"type\":\"color\",\"label\":\"Text Color\",\"defaultValue\":\"#eeeeee\",\"description\":\"Color of the value text.\"},{\"name\":\"labelColor\",\"type\":\"color\",\"label\":\"Label Color\",\"defaultValue\":\"#aaaaaa\",\"description\":\"Color of the label text.\"}],\"typography\":[{\"name\":\"fontSize\",\"type\":\"number\",\"label\":\"Value Font Size (px)\",\"defaultValue\":24,\"description\":\"Font size of the value.\"},{\"name\":\"fontWeight\",\"type\":\"select\",\"label\":\"Value Font Weight\",\"defaultValue\":\"bold\",\"options\":[\"normal\",\"bold\",\"600\",\"700\",\"800\"],\"description\":\"Font weight of the value.\"},{\"name\":\"labelFontSize\",\"type\":\"number\",\"label\":\"Label Font Size (px)\",\"defaultValue\":14,\"description\":\"Font size of the label.\"}],\"spacing\":[{\"name\":\"padding\",\"type\":\"string\",\"label\":\"Padding\",\"defaultValue\":\"0.75rem\",\"description\":\"Inner spacing of the container.\"},{\"name\":\"margin\",\"type\":\"string\",\"label\":\"Margin\",\"defaultValue\":\"0px\",\"description\":\"Outer spacing of the container.\"},{\"name\":\"gap\",\"type\":\"string\",\"label\":\"Gap\",\"defaultValue\":\"0.5rem\",\"description\":\"Space between label and value.\"}],\"borders\":[{\"name\":\"borderRadius\",\"type\":\"string\",\"label\":\"Border Radius\",\"defaultValue\":\"4px\",\"description\":\"Rounding of the corners.\"},{\"name\":\"border\",\"type\":\"string\",\"label\":\"Border\",\"defaultValue\":\"1px solid #444\",\"description\":\"Border style of the container.\"}]}}"
+        },
+        {
+            "id": "health-bar-example",
+            "name": "Health Bar (Example)",
+            "description": "Simple health bar widget demonstrating Property-Template-Services and Node Integration (3-Mode System). Gaming-specific widget for RPG character screens.",
+            "category": "Functional",
+            "config": "{\"properties\":[{\"name\":\"nodeMode\",\"type\":\"select\",\"label\":\"Node Integration Mode\",\"defaultValue\":\"manual\",\"options\":[{\"value\":\"manual\",\"label\":\"No Database\"},{\"value\":\"combined\",\"label\":\"Combined Node\"},{\"value\":\"separate\",\"label\":\"Separate Nodes\"}],\"category\":\"Node Integration\"},{\"name\":\"combinedNodeId\",\"type\":\"string\",\"label\":\"Combined Node ID\",\"defaultValue\":\"\",\"placeholder\":\"node-id-123\",\"category\":\"Node Integration\",\"visibleWhen\":{\"nodeMode\":\"combined\"}},{\"name\":\"currentHealthNodeId\",\"type\":\"string\",\"label\":\"CurrentHealth Node ID\",\"defaultValue\":\"\",\"placeholder\":\"currentHealth-node-id\",\"category\":\"Node Integration\",\"visibleWhen\":{\"nodeMode\":\"separate\"}},{\"name\":\"maxHealthNodeId\",\"type\":\"string\",\"label\":\"MaxHealth Node ID\",\"defaultValue\":\"\",\"placeholder\":\"maxHealth-node-id\",\"category\":\"Node Integration\",\"visibleWhen\":{\"nodeMode\":\"separate\"}},{\"name\":\"currentHealth\",\"type\":\"number\",\"label\":\"Current Health\",\"defaultValue\":50,\"description\":\"Current health value. Editable when nodeMode = manual.\"},{\"name\":\"maxHealth\",\"type\":\"number\",\"label\":\"Max Health\",\"defaultValue\":100,\"description\":\"Maximum health value. Editable when nodeMode = manual.\"},{\"name\":\"label\",\"type\":\"string\",\"label\":\"Label Text\",\"defaultValue\":\"Health:\"},{\"name\":\"showPercentage\",\"type\":\"boolean\",\"label\":\"Show Percentage\",\"defaultValue\":true}],\"styles\":{\"colors\":[{\"name\":\"barColor\",\"type\":\"color\",\"label\":\"Bar Color\",\"defaultValue\":\"#28a745\",\"description\":\"Color of the health bar fill.\"},{\"name\":\"bgColor\",\"type\":\"color\",\"label\":\"Background Color\",\"defaultValue\":\"#2a2a2a\",\"description\":\"Background color of the bar container.\"},{\"name\":\"borderRadius\",\"type\":\"string\",\"label\":\"Border Radius\",\"defaultValue\":\"4px\",\"description\":\"Border radius of the bar.\"}],\"typography\":[{\"name\":\"fontSize\",\"type\":\"string\",\"label\":\"Font Size\",\"defaultValue\":\"12px\",\"description\":\"Font size for label text.\"},{\"name\":\"fontWeight\",\"type\":\"string\",\"label\":\"Font Weight\",\"defaultValue\":\"normal\",\"description\":\"Font weight (normal, bold, etc).\"},{\"name\":\"textColor\",\"type\":\"color\",\"label\":\"Text Color\",\"defaultValue\":\"#e0e0e0\",\"description\":\"Color of label text.\"}],\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"200px\",\"description\":\"Width of the health bar.\"},{\"name\":\"height\",\"type\":\"string\",\"label\":\"Height\",\"defaultValue\":\"24px\",\"description\":\"Height of the health bar.\"}]}}"
+        },
+        {
+            "id": "profile-widget",
+            "name": "Profile Widget (Character Stats)",
+            "description": "Complete RPG character profile with HP, STR, AGILITY, INTELLIGENCE, MANA, LUCK, STAMINA, Profile Image, Experience, Level. Multi-Node Integration for dynamic stat updates.",
+            "category": "Functional",
+            "config": "{\"properties\":[{\"name\":\"characterName\",\"type\":\"string\",\"label\":\"Character Name\",\"defaultValue\":\"Hero\"},{\"name\":\"profileImageUrl\",\"type\":\"string\",\"label\":\"Profile Image URL\",\"defaultValue\":\"\"},{\"name\":\"level\",\"type\":\"number\",\"label\":\"Level\",\"defaultValue\":1},{\"name\":\"experience\",\"type\":\"number\",\"label\":\"Current XP\",\"defaultValue\":0},{\"name\":\"experienceMax\",\"type\":\"number\",\"label\":\"Max XP\",\"defaultValue\":100},{\"name\":\"hp\",\"type\":\"number\",\"label\":\"HP\",\"defaultValue\":100},{\"name\":\"str\",\"type\":\"number\",\"label\":\"Strength\",\"defaultValue\":10},{\"name\":\"agility\",\"type\":\"number\",\"label\":\"Agility\",\"defaultValue\":10},{\"name\":\"intelligence\",\"type\":\"number\",\"label\":\"Intelligence\",\"defaultValue\":10},{\"name\":\"mana\",\"type\":\"number\",\"label\":\"Mana\",\"defaultValue\":50},{\"name\":\"luck\",\"type\":\"number\",\"label\":\"Luck\",\"defaultValue\":5},{\"name\":\"stamina\",\"type\":\"number\",\"label\":\"Stamina\",\"defaultValue\":100},{\"name\":\"nodeMode\",\"type\":\"select\",\"label\":\"Node Mode\",\"defaultValue\":\"manual\",\"options\":[\"manual\",\"nodes\"],\"optionLabels\":[\"Manual (Static)\",\"Node Integration\"]},{\"name\":\"hpNodeId\",\"type\":\"string\",\"label\":\"HP Node ID\",\"defaultValue\":\"\"},{\"name\":\"strNodeId\",\"type\":\"string\",\"label\":\"STR Node ID\",\"defaultValue\":\"\"},{\"name\":\"agilityNodeId\",\"type\":\"string\",\"label\":\"AGI Node ID\",\"defaultValue\":\"\"},{\"name\":\"intelligenceNodeId\",\"type\":\"string\",\"label\":\"INT Node ID\",\"defaultValue\":\"\"},{\"name\":\"manaNodeId\",\"type\":\"string\",\"label\":\"MANA Node ID\",\"defaultValue\":\"\"},{\"name\":\"luckNodeId\",\"type\":\"string\",\"label\":\"LUCK Node ID\",\"defaultValue\":\"\"},{\"name\":\"staminaNodeId\",\"type\":\"string\",\"label\":\"STA Node ID\",\"defaultValue\":\"\"},{\"name\":\"levelNodeId\",\"type\":\"string\",\"label\":\"Level Node ID\",\"defaultValue\":\"\"},{\"name\":\"experienceNodeId\",\"type\":\"string\",\"label\":\"Experience Node ID\",\"defaultValue\":\"\"},{\"name\":\"showProfileImage\",\"type\":\"boolean\",\"label\":\"Show Profile Image\",\"defaultValue\":true},{\"name\":\"showExperience\",\"type\":\"boolean\",\"label\":\"Show Experience Bar\",\"defaultValue\":true},{\"name\":\"showLevel\",\"type\":\"boolean\",\"label\":\"Show Level\",\"defaultValue\":true},{\"name\":\"statLayout\",\"type\":\"select\",\"label\":\"Stat Layout\",\"defaultValue\":\"grid\",\"options\":[\"grid\",\"list\"],\"optionLabels\":[\"Grid (2 columns)\",\"List (vertical)\"]}],\"styles\":{\"colors\":[{\"name\":\"backgroundColor\",\"type\":\"color\",\"label\":\"Background Color\",\"defaultValue\":\"#1a1a1a\",\"description\":\"Container background.\"},{\"name\":\"borderRadius\",\"type\":\"string\",\"label\":\"Border Radius\",\"defaultValue\":\"8px\",\"description\":\"Corner rounding.\"},{\"name\":\"textColor\",\"type\":\"color\",\"label\":\"Text Color\",\"defaultValue\":\"#e0e0e0\",\"description\":\"Main text color.\"},{\"name\":\"labelColor\",\"type\":\"color\",\"label\":\"Label Color\",\"defaultValue\":\"#aaa\",\"description\":\"Label text color.\"}],\"typography\":[{\"name\":\"fontSize\",\"type\":\"string\",\"label\":\"Font Size\",\"defaultValue\":\"14px\",\"description\":\"Base font size.\"},{\"name\":\"headingSize\",\"type\":\"string\",\"label\":\"Heading Size\",\"defaultValue\":\"18px\",\"description\":\"Character name and stat values.\"}],\"sizing\":[{\"name\":\"width\",\"type\":\"string\",\"label\":\"Width\",\"defaultValue\":\"320px\",\"description\":\"Container width.\"}],\"spacing\":[{\"name\":\"padding\",\"type\":\"string\",\"label\":\"Padding\",\"defaultValue\":\"16px\",\"description\":\"Inner spacing.\"}]}}"
+        }
+    ],
+    "entityTemplates": [
+        {
+            "id": "player",
+            "name": "Player",
+            "description": "A player-controlled character with health and physics."
+        },
+        {
+            "id": "enemy",
+            "name": "Enemy",
+            "description": "An AI-controlled enemy with basic patrol behavior."
+        },
+        {
+            "id": "obstacle",
+            "name": "Obstacle",
+            "description": "A static, collidable object."
+        },
+        {
+            "id": "pickup",
+            "name": "Pickup",
+            "description": "A collectible item that can provide a score."
+        }
+    ],
+    "nodes": [
+        {
+            "type": "OnCollisionEventNode",
+            "name": "On Collision",
+            "category": "Event",
+            "description": "Triggers when two entities collide.",
+            "filePath": "src/core/graph/nodes/OnCollisionEventNode.ts",
+            "config": "{\"ports\":{\"inputs\":[],\"outputs\":[{\"id\":\"flow_out\",\"name\":\"On Collision\",\"dataType\":\"flow\"},{\"id\":\"entityA_out\",\"name\":\"Entity A\",\"dataType\":\"any\"},{\"id\":\"entityB_out\",\"name\":\"Entity B\",\"dataType\":\"any\"}]}}"
+        },
+        {
+            "type": "OnKeyPressEventNode",
+            "name": "On Key Press",
+            "category": "Event",
+            "description": "Triggers when a specific key is pressed.",
+            "filePath": "src/core/graph/nodes/OnKeyPressEventNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"key_in\",\"name\":\"Key\",\"dataType\":\"string\"}],\"outputs\":[{\"id\":\"flow_out\",\"name\":\"On Press\",\"dataType\":\"flow\"}]}}"
+        },
+        {
+            "type": "ModifyHealthActionNode",
+            "name": "Modify Health",
+            "category": "Action",
+            "description": "Changes the health of an entity.",
+            "filePath": "src/core/graph/nodes/ModifyHealthActionNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"flow_in\",\"name\":\"Execute\",\"dataType\":\"flow\"},{\"id\":\"entity_in\",\"name\":\"Target Entity\",\"dataType\":\"any\"},{\"id\":\"amount_in\",\"name\":\"Amount\",\"dataType\":\"number\"}],\"outputs\":[{\"id\":\"flow_out\",\"name\":\"Next\",\"dataType\":\"flow\"}]}}"
+        },
+        {
+            "type": "CreateEntityActionNode",
+            "name": "Create Entity",
+            "category": "Action",
+            "description": "Creates a new entity from a template.",
+            "filePath": "src/core/graph/nodes/CreateEntityActionNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"flow_in\",\"name\":\"Execute\",\"dataType\":\"flow\"},{\"id\":\"template_in\",\"name\":\"Template Name\",\"dataType\":\"string\"},{\"id\":\"position_in\",\"name\":\"Position\",\"dataType\":\"any\"}],\"outputs\":[{\"id\":\"flow_out\",\"name\":\"Next\",\"dataType\":\"flow\"},{\"id\":\"entity_out\",\"name\":\"New Entity\",\"dataType\":\"any\"}]}}"
+        },
+        {
+            "type": "DestroyEntityActionNode",
+            "name": "Destroy Entity",
+            "category": "Action",
+            "description": "Removes an entity from the world.",
+            "filePath": "src/core/graph/nodes/DestroyEntityActionNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"flow_in\",\"name\":\"Execute\",\"dataType\":\"flow\"},{\"id\":\"entity_in\",\"name\":\"Target Entity\",\"dataType\":\"any\"}],\"outputs\":[{\"id\":\"flow_out\",\"name\":\"Next\",\"dataType\":\"flow\"}]}}"
+        },
+        {
+            "type": "GetComponentValueNode",
+            "name": "Get Component Value",
+            "category": "Data",
+            "description": "Reads a property value from a component.",
+            "filePath": "src/core/graph/nodes/GetComponentValueNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"entity_in\",\"name\":\"Entity\",\"dataType\":\"any\"},{\"id\":\"component_in\",\"name\":\"Component\",\"dataType\":\"string\"},{\"id\":\"property_in\",\"name\":\"Property\",\"dataType\":\"string\"}],\"outputs\":[{\"id\":\"value_out\",\"name\":\"Value\",\"dataType\":\"any\"}]}}"
+        },
+        {
+            "type": "SetComponentValueNode",
+            "name": "Set Component Value",
+            "category": "Data",
+            "description": "Writes a property value to a component.",
+            "filePath": "src/core/graph/nodes/SetComponentValueNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"flow_in\",\"name\":\"Execute\",\"dataType\":\"flow\"},{\"id\":\"entity_in\",\"name\":\"Entity\",\"dataType\":\"any\"},{\"id\":\"component_in\",\"name\":\"Component\",\"dataType\":\"string\"},{\"id\":\"property_in\",\"name\":\"Property\",\"dataType\":\"string\"},{\"id\":\"value_in\",\"name\":\"Value\",\"dataType\":\"any\"}],\"outputs\":[{\"id\":\"flow_out\",\"name\":\"Next\",\"dataType\":\"flow\"}]}}"
+        },
+        {
+            "type": "IfElseNode",
+            "name": "If/Else Branch",
+            "category": "Flow Control",
+            "description": "Splits execution based on a condition.",
+            "filePath": "src/core/graph/nodes/IfElseNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"flow_in\",\"name\":\"Execute\",\"dataType\":\"flow\"},{\"id\":\"condition_in\",\"name\":\"Condition\",\"dataType\":\"boolean\"}],\"outputs\":[{\"id\":\"flow_true_out\",\"name\":\"True\",\"dataType\":\"flow\"},{\"id\":\"flow_false_out\",\"name\":\"False\",\"dataType\":\"flow\"}]}}"
+        },
+        {
+            "type": "AddNode",
+            "name": "Add",
+            "category": "Math",
+            "description": "Adds two numbers together.",
+            "filePath": "src/core/graph/nodes/AddNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"a_in\",\"name\":\"A\",\"dataType\":\"number\"},{\"id\":\"b_in\",\"name\":\"B\",\"dataType\":\"number\"}],\"outputs\":[{\"id\":\"result_out\",\"name\":\"Result\",\"dataType\":\"number\"}]}}"
+        },
+        {
+            "type": "CalculateStatNode",
+            "name": "Calculate Stat",
+            "category": "Game Logic",
+            "description": "Calculates current value, max value and percentage for a stat (HP, Mana, etc.).",
+            "filePath": "src/core/graph/nodes/CalculateStatNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"entityId\",\"name\":\"Entity ID\",\"dataType\":\"string\"},{\"id\":\"statName\",\"name\":\"Stat Name\",\"dataType\":\"string\"},{\"id\":\"baseValue\",\"name\":\"Base Value\",\"dataType\":\"number\"},{\"id\":\"modifiers\",\"name\":\"Modifiers\",\"dataType\":\"array\"}],\"outputs\":[{\"id\":\"currentValue\",\"name\":\"Current Value\",\"dataType\":\"number\"},{\"id\":\"maxValue\",\"name\":\"Max Value\",\"dataType\":\"number\"},{\"id\":\"percentage\",\"name\":\"Percentage\",\"dataType\":\"number\"}]}}"
+        },
+        {
+            "type": "SingleValueNode",
+            "name": "Single Value",
+            "category": "Data",
+            "description": "Holt einen einzelnen Stat-Wert aus der Database. Aktualisiert automatisch bei Änderungen. Properties: modId, entityId, statKey.",
+            "filePath": "src/core/graph/nodes/value/SingleValueNode.ts",
+            "config": "{\"ports\":{\"inputs\":[],\"outputs\":[{\"id\":\"value\",\"name\":\"Value\",\"dataType\":\"number\"}]}}"
+        },
+        {
+            "type": "MultiValueNode",
+            "name": "Multi Value",
+            "category": "Data",
+            "description": "Holt mehrere Stat-Werte aus der Database. Dynamic output ports (1 port per stat key). Properties: modId, entityId, statKeys[].",
+            "filePath": "src/core/graph/nodes/value/MultiValueNode.ts",
+            "config": "{\"ports\":{\"inputs\":[],\"outputs\":[]}}"
+        },
+        {
+            "type": "SetStatNode",
+            "name": "Set Stat",
+            "category": "Data",
+            "description": "Schreibt einen Stat-Wert in die Database. Triggert stat:changed Event. Properties: modId, entityId, statKey.",
+            "filePath": "src/core/graph/nodes/value/SetStatNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"exec_in\",\"name\":\"Execute\",\"dataType\":\"execution\"},{\"id\":\"value\",\"name\":\"Value\",\"dataType\":\"number\"}],\"outputs\":[{\"id\":\"exec_out\",\"name\":\"Next\",\"dataType\":\"execution\"}]}}"
+        },
+        {
+            "type": "GetCurrentHealthNode",
+            "name": "Get Current Health",
+            "category": "Data",
+            "description": "Returns the current HP value of an entity.",
+            "filePath": "src/core/logic/nodes/data/GetCurrentHealthNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"entityId\",\"name\":\"Entity ID\",\"dataType\":\"string\"}],\"outputs\":[{\"id\":\"value\",\"name\":\"Value\",\"dataType\":\"number\"}]}}"
+        },
+        {
+            "type": "GetMaxHealthNode",
+            "name": "Get Max Health",
+            "category": "Data",
+            "description": "Returns the maximum HP value (base + modifiers) of an entity.",
+            "filePath": "src/core/logic/nodes/data/GetMaxHealthNode.ts",
+            "config": "{\"ports\":{\"inputs\":[{\"id\":\"entityId\",\"name\":\"Entity ID\",\"dataType\":\"string\"}],\"outputs\":[{\"id\":\"value\",\"name\":\"Value\",\"dataType\":\"number\"}]}}"
+        }
+    ],
+    "components": [
+        {
+            "name": "PositionComponent",
+            "description": "Defines the entity's position in 2D/3D space.",
+            "properties": [
+                {
+                    "name": "x",
+                    "type": "number",
+                    "description": "X-coordinate",
+                    "defaultValue": 0
+                },
+                {
+                    "name": "y",
+                    "type": "number",
+                    "description": "Y-coordinate",
+                    "defaultValue": 0
+                },
+                {
+                    "name": "z",
+                    "type": "number",
+                    "description": "Z-coordinate (for layering)",
+                    "defaultValue": 0
+                }
+            ]
+        },
+        {
+            "name": "VelocityComponent",
+            "description": "Defines the entity's movement speed.",
+            "properties": [
+                {
+                    "name": "vx",
+                    "type": "number",
+                    "description": "Velocity on the X-axis",
+                    "defaultValue": 0
+                },
+                {
+                    "name": "vy",
+                    "type": "number",
+                    "description": "Velocity on the Y-axis",
+                    "defaultValue": 0
+                }
+            ]
+        },
+        {
+            "name": "SpriteComponent",
+            "description": "Defines the visual representation of the entity.",
+            "properties": [
+                {
+                    "name": "texture",
+                    "type": "string",
+                    "description": "Path or ID of the image texture",
+                    "defaultValue": ""
+                },
+                {
+                    "name": "width",
+                    "type": "number",
+                    "description": "Width of the sprite",
+                    "defaultValue": 0
+                },
+                {
+                    "name": "height",
+                    "type": "number",
+                    "description": "Height of the sprite",
+                    "defaultValue": 0
+                }
+            ]
+        },
+        {
+            "name": "HealthComponent",
+            "description": "Manages the health points of an entity.",
+            "properties": [
+                {
+                    "name": "maxHealth",
+                    "type": "number",
+                    "description": "Maximum health points",
+                    "defaultValue": 100
+                },
+                {
+                    "name": "currentHealth",
+                    "type": "number",
+                    "description": "Current health points",
+                    "defaultValue": 100
+                }
+            ]
+        },
+        {
+            "name": "PlayerInputComponent",
+            "description": "Maps keyboard inputs to player actions.",
+            "properties": [
+                {
+                    "name": "keyBindings",
+                    "type": "map",
+                    "description": "Map of keys to actions",
+                    "defaultValue": {}
+                }
+            ]
+        },
+        {
+            "name": "PhysicsBodyComponent",
+            "description": "Defines physical properties like mass and friction.",
+            "properties": [
+                {
+                    "name": "mass",
+                    "type": "number",
+                    "description": "Mass of the object",
+                    "defaultValue": 1
+                },
+                {
+                    "name": "friction",
+                    "type": "number",
+                    "description": "Friction coefficient",
+                    "defaultValue": 0.1
+                }
+            ]
+        },
+        {
+            "name": "ColliderComponent",
+            "description": "Defines the collision shape and size.",
+            "properties": [
+                {
+                    "name": "shape",
+                    "type": "string",
+                    "description": "Shape of the collider (e.g., 'box')",
+                    "defaultValue": "box"
+                },
+                {
+                    "name": "size",
+                    "type": "object",
+                    "description": "Dimensions of the collider",
+                    "defaultValue": {
+                        "width": 10,
+                        "height": 10
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ScoreComponent",
+            "description": "Stores points value for an entity.",
+            "properties": [
+                {
+                    "name": "points",
+                    "type": "number",
+                    "description": "Number of points",
+                    "defaultValue": 0
+                }
+            ]
+        },
+        {
+            "name": "AIPatrolComponent",
+            "description": "Defines a patrol path for an AI entity.",
+            "properties": [
+                {
+                    "name": "waypoints",
+                    "type": "array",
+                    "description": "List of {x, y} waypoints",
+                    "defaultValue": []
+                },
+                {
+                    "name": "speed",
+                    "type": "number",
+                    "description": "Movement speed",
+                    "defaultValue": 1
+                },
+                {
+                    "name": "currentWaypointIndex",
+                    "type": "number",
+                    "description": "Internal state for current target",
+                    "defaultValue": 0
+                }
+            ]
+        }
+    ],
+    "layouts": [],
+    "windowDesigns": [],
+    "popups": [],
+    "forms": [],
+    "users": [
+        {
+            "id": 1,
+            "email": "admin@gameforge.com",
+            "password": "admin_password",
+            "roles": [
+                "ADMIN"
+            ]
+        },
+        {
+            "id": 2,
+            "email": "user@gameforge.com",
+            "password": "user_password",
+            "roles": [
+                "USER"
+            ]
+        },
+        {
+            "id": 3,
+            "email": "superadmin@gameforge.com",
+            "password": "superadmin_password",
+            "roles": [
+                "ADMIN",
+                "SUPER_ADMIN"
+            ]
+        }
+    ],
+    "roles": [
+        {
+            "id": 1,
+            "name": "ADMIN",
+            "permissions": [
+                "manage_users",
+                "manage_roles"
+            ]
+        },
+        {
+            "id": 2,
+            "name": "USER",
+            "permissions": [
+                "view_content"
+            ]
+        },
+        {
+            "id": 3,
+            "name": "SUPER_ADMIN",
+            "permissions": [
+                "manage_modules"
+            ]
+        }
+    ],
+    "modules": [
+        {
+            "id": "module-self-organisation",
+            "name": "Selforganisation",
+            "version": "1.0.0",
+            "description": "Provides task management and productivity tools.",
+            "isActive": true,
+            "entryPoint": "src/core/assets/SelfOrganisationModule.ts",
+            "configSchema": {
+                "defaultView": "list",
+                "enableGantt": false
+            },
+            "providedServices": [
+                {
+                    "name": "TasksService",
+                    "filePath": "src/core/auth/TasksService.ts",
+                    "methods": [
+                        "getAllTasks",
+                        "createTask",
+                        "deleteTask"
+                    ]
+                }
+            ],
+            "providedWidgets": [
+                "task-list",
+                "create-task-form"
+            ]
+        }
+    ],
+    "tasks": [],
+    "settingsProfiles": [],
+    "functions": [
+        {
+            "id": "task-list",
+            "name": "Task List",
+            "description": "Displays a table of all tasks.",
+            "category": "Tasks",
+            "nodes": [
+                {
+                    "type": "GetAllTasksNode",
+                    "name": "Get All Tasks",
+                    "category": "Data"
+                },
+                {
+                    "type": "RenderTableNode",
+                    "name": "Render Table",
+                    "category": "UI"
+                }
+            ],
+            "assetId": "selforganisation",
+            "styles": {
+                "sizing": [
+                    {
+                        "name": "width",
+                        "type": "string",
+                        "label": "Width",
+                        "defaultValue": "100%"
+                    },
+                    {
+                        "name": "height",
+                        "type": "string",
+                        "label": "Height",
+                        "defaultValue": "auto"
+                    }
+                ],
+                "typography": [
+                    {
+                        "name": "color",
+                        "type": "color",
+                        "label": "Text Color",
+                        "defaultValue": "#222"
+                    },
+                    {
+                        "name": "fontSize",
+                        "type": "number",
+                        "label": "Font Size",
+                        "defaultValue": 16
+                    }
+                ]
+            }
+        },
+        {
+            "id": "create-task-form",
+            "name": "Create Task Form",
+            "description": "A form to add new tasks.",
+            "category": "Tasks",
+            "nodes": [
+                {
+                    "type": "CreateTaskNode",
+                    "name": "Create Task",
+                    "category": "Data"
+                },
+                {
+                    "type": "RenderFormNode",
+                    "name": "Render Form",
+                    "category": "UI"
+                }
+            ],
+            "assetId": "selforganisation",
+            "styles": {
+                "sizing": [
+                    {
+                        "name": "width",
+                        "type": "string",
+                        "label": "Width",
+                        "defaultValue": "400px"
+                    },
+                    {
+                        "name": "height",
+                        "type": "string",
+                        "label": "Height",
+                        "defaultValue": "auto"
+                    }
+                ],
+                "typography": [
+                    {
+                        "name": "color",
+                        "type": "color",
+                        "label": "Text Color",
+                        "defaultValue": "#333"
+                    },
+                    {
+                        "name": "fontSize",
+                        "type": "number",
+                        "label": "Font Size",
+                        "defaultValue": 14
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,238 @@
+{
+  "plan_name": "GAMEFORGE_COMPLETION",
+  "status": "PLANNING_COMPLETE",
+  "current_phase": 0,
+  "total_phases": 8,
+  "created_at": "2025-11-29T12:00:00Z",
+  "analysis_completed_at": "2025-11-29T13:00:00Z",
+  "estimated_total_hours": 42,
+  "phases": [
+    {
+      "id": 0,
+      "name": "Infrastruktur & Kontext-Dateien",
+      "status": "READY",
+      "estimated_hours": 2,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "deliverables": [
+        "ARCH_MANIFEST.json",
+        "DATA_FLOW_MAP.md",
+        "INTERFACE_CONTRACTS.d.ts",
+        "DEBUG_TRIGGER_REGISTRY.json",
+        "EVENT_CATALOG.md"
+      ],
+      "architect_requirements": {
+        "debug_registry": "Setup global GameForgeDebug",
+        "error_boundary": false,
+        "data_testid": false
+      }
+    },
+    {
+      "id": 1,
+      "name": "Kritische Bugs beheben",
+      "status": "PLANNED",
+      "estimated_hours": 5,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 2,
+      "blocking_bugs": ["BUG-001", "BUG-002"],
+      "quick_wins": ["OPP-007"],
+      "mitigations": ["KRIT-004"],
+      "deliverables": [
+        "Widget Drop fixed",
+        "Asset Registry Sync implemented",
+        "RMB Context Menu fixed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Drop & Reward System",
+      "status": "PLANNED",
+      "estimated_hours": 8,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "quick_wins": ["OPP-001"],
+      "mitigations": ["KRIT-001", "KRIT-003"],
+      "deliverables": [
+        "DropManager.ts",
+        "DROP_TABLES Collection",
+        "CreateDropTableNode.ts",
+        "RollDropNode.ts",
+        "SendRewardToLauncherNode.ts",
+        "DropTableEditorWidget.tsx",
+        "window.DropDebug"
+      ],
+      "architect_requirements": {
+        "debug_registry": "window.DropDebug",
+        "error_boundary": true,
+        "data_testid": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "Progression & Achievement System",
+      "status": "PLANNED",
+      "estimated_hours": 5,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "quick_wins": ["OPP-002", "OPP-003"],
+      "mitigations": ["KRIT-007"],
+      "deliverables": [
+        "ProgressionManager.ts",
+        "AchievementManager.ts",
+        "AddXPNode.ts",
+        "CheckLevelNode.ts",
+        "UnlockAchievementNode.ts",
+        "OnLevelUpNode.ts",
+        "XPBarWidget.tsx (wraps ProgressBar)",
+        "LevelDisplayWidget.tsx",
+        "AchievementBadgeWidget.tsx",
+        "window.ProgressionDebug"
+      ],
+      "architect_requirements": {
+        "debug_registry": "window.ProgressionDebug",
+        "error_boundary": true,
+        "data_testid": true
+      }
+    },
+    {
+      "id": 4,
+      "name": "Mod-Export System (MVP)",
+      "status": "PLANNED",
+      "estimated_hours": 6,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "quick_wins": ["OPP-006"],
+      "mitigations": ["KRIT-002"],
+      "deliverables": [
+        "ModPackagerService.ts",
+        "gameforge-mod.json Format",
+        "Export UI",
+        "window.ModDebug"
+      ],
+      "architect_requirements": {
+        "debug_registry": "window.ModDebug",
+        "error_boundary": true,
+        "data_testid": true
+      },
+      "notes": "MVP: JSON statt .gfmod ZIP"
+    },
+    {
+      "id": 5,
+      "name": "Mod-Store UI (Local-Only MVP)",
+      "status": "PLANNED",
+      "estimated_hours": 5,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "quick_wins": ["OPP-004"],
+      "mitigations": ["KRIT-005"],
+      "deliverables": [
+        "ModStorePage.tsx",
+        "ModInstallerService.ts (local)",
+        "InstalledModsManager.tsx"
+      ],
+      "architect_requirements": {
+        "debug_registry": false,
+        "error_boundary": true,
+        "data_testid": true
+      },
+      "notes": "Local-Only MVP, Online Store = Coming Soon"
+    },
+    {
+      "id": 6,
+      "name": "Node-Reuse-Check-System",
+      "status": "PLANNED",
+      "estimated_hours": 4,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "quick_wins": ["OPP-005"],
+      "deliverables": [
+        "NodeSimilarityService.ts",
+        "Similarity Warning UI",
+        "window.SimilarityDebug"
+      ],
+      "architect_requirements": {
+        "debug_registry": "window.SimilarityDebug",
+        "error_boundary": false,
+        "data_testid": false
+      },
+      "notes": "Nice-to-Have, nach hinten verschoben (KRIT-008)"
+    },
+    {
+      "id": 7,
+      "name": "Mittlere Bugs & Polish",
+      "status": "PLANNED",
+      "estimated_hours": 4,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 5,
+      "blocking_bugs": [],
+      "deferred_bugs": ["BUG-003", "BUG-004", "BUG-005", "BUG-006", "BUG-008"],
+      "deliverables": [
+        "5 Bugs fixed",
+        "data-testid nachträglich",
+        "Performance Polish"
+      ],
+      "notes": "BUG-007 wurde in Phase 1 vorgezogen"
+    },
+    {
+      "id": 8,
+      "name": "Dokumentation & Abschluss",
+      "status": "PLANNED",
+      "estimated_hours": 3,
+      "started_at": null,
+      "completed_at": null,
+      "bugs_found": 0,
+      "blocking_bugs": [],
+      "deliverables": [
+        "DROP_SYSTEM.md",
+        "PROGRESSION_SYSTEM.md",
+        "MOD_PUBLISHING.md",
+        "MASTERPLAN-TODO.md 100%",
+        "TODO.md Cleanup",
+        "Kontext-Dateien finalisiert"
+      ]
+    }
+  ],
+  "bugs": {
+    "total": 8,
+    "sofort": 2,
+    "spaeter": 0,
+    "ende": 5,
+    "vorgezogen": 1
+  },
+  "analysis_results": {
+    "critic_findings": 8,
+    "opportunist_quickwins": 7,
+    "architect_requirements": 4,
+    "time_saved_hours": 5,
+    "original_estimate": 47,
+    "optimized_estimate": 42
+  },
+  "context_files_status": {
+    "ARCH_MANIFEST": "pending",
+    "DATA_FLOW_MAP": "pending",
+    "INTERFACE_CONTRACTS": "pending",
+    "DEBUG_TRIGGER_REGISTRY": "pending",
+    "EVENT_CATALOG": "pending"
+  },
+  "masterplan_sections_affected": [
+    "1.9: Drop & Reward System",
+    "1.10: Progression & Achievement System",
+    "2.3: Node-Reuse-Check-System",
+    "3.1: Mod-Export System",
+    "3.2: Mod-Store"
+  ]
+}

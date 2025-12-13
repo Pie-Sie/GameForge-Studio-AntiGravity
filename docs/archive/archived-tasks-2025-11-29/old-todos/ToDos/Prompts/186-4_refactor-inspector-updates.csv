@@ -1,0 +1,2 @@
+"step","prompt"
+"refactor-inspector","Refaktoriere die Event-Handler für Property-Änderungen im Inspector (`ui-section:update-prop`, `ui-widget:update-prop`, etc.) in `index.tsx`. Anstatt nur den React-State zu aktualisieren, sollen diese Handler den `DataService` aufrufen, um die Änderungen im Projekt-Zustand im LocalStorage zu speichern."

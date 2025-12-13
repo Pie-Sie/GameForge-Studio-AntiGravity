@@ -1,0 +1,1 @@
+(Moved) Manual Mode Test Guide - moved to docs/tests for organization.

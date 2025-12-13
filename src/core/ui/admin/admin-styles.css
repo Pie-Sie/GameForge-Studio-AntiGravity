@@ -1,0 +1,904 @@
+/* ========================================
+   ADMIN PANEL - GLOBAL STYLES
+   ======================================== */
+
+/* Font-Familie und Basis-Typografie */
+.admin-panel,
+.admin-panel *,
+#admin-dashboard-root,
+#admin-dashboard-root * {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Farb-Schema für Admin-Bereich */
+:root {
+    --admin-bg-primary: #1e1e1e;
+    --admin-bg-secondary: #2a2a2a;
+    --admin-bg-tertiary: #333;
+    --admin-bg-hover: #3a3a3a;
+    
+    --admin-text-primary: #e0e0e0;
+    --admin-text-secondary: #aaa;
+    --admin-text-muted: #888;
+    
+    --admin-accent-primary: #007acc;
+    --admin-accent-hover: #005a9e;
+    --admin-accent-active: #004578;
+    
+    --admin-border-color: #444;
+    --admin-border-radius: 4px;
+    
+    --admin-success: #4caf50;
+    --admin-warning: #ff9800;
+    --admin-error: #f44336;
+    --admin-info: #2196f3;
+    
+    --admin-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --admin-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ========================================
+   ADMIN DASHBOARD - ROOT
+   ======================================== */
+#admin-dashboard-root {
+    background-color: var(--admin-bg-primary);
+    color: var(--admin-text-primary);
+    box-shadow: var(--admin-shadow-lg);
+    border-radius: var(--admin-border-radius);
+}
+
+/* Titel-Leiste */
+#admin-dashboard-titlebar {
+    background-color: var(--admin-bg-secondary);
+    border-bottom: 1px solid var(--admin-border-color);
+    padding: 0.5rem 1rem;
+    z-index: 101;
+}
+
+#admin-dashboard-title {
+    color: var(--admin-text-primary);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+#admin-dashboard-drag-handle {
+    cursor: move;
+    user-select: none;
+}
+
+#admin-dashboard-close-btn {
+    background: none;
+    border: none;
+    color: var(--admin-text-secondary);
+    cursor: pointer;
+    font-size: 2rem;
+    line-height: 1;
+    padding: 0 0.5rem;
+    transition: color 0.2s;
+}
+
+#admin-dashboard-close-btn:hover {
+    color: var(--admin-text-primary);
+}
+
+/* Tab Header - direkt unter TitleBar */
+#tab-system-header {
+    display: flex;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--admin-border-color);
+    background-color: var(--admin-bg-secondary);
+}
+
+#tab-system-header button[role="tab"] {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--admin-text-secondary);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+#tab-system-header button[role="tab"]:hover {
+    color: var(--admin-text-primary);
+    border-bottom-color: var(--admin-border-color);
+}
+
+#tab-system-header button[role="tab"][aria-selected="true"] {
+    color: var(--admin-accent-primary);
+    border-bottom-color: var(--admin-accent-primary);
+}
+
+/* Content */
+#admin-dashboard-content {
+    background-color: var(--admin-bg-primary);
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#tab-system-content {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+}
+
+/* Resize Handle */
+#admin-dashboard-resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--admin-border-color) 50%);
+}
+
+/* ========================================
+   MODULE MANAGEMENT PANEL
+   ======================================== */
+#module-management-root {
+    padding: 1rem;
+}
+
+#module-management-title {
+    color: var(--admin-text-primary);
+    margin-top: 0;
+}
+
+#module-create-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#module-create-form input {
+    flex: 1;
+    background-color: var(--admin-bg-secondary);
+    color: var(--admin-text-primary);
+    border: 1px solid var(--admin-border-color);
+    border-radius: var(--admin-border-radius);
+    padding: 0.5rem;
+}
+
+#module-create-button {
+    background-color: var(--admin-accent-primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--admin-border-radius);
+    cursor: pointer;
+}
+
+#module-create-button:hover {
+    background-color: var(--admin-accent-hover);
+}
+
+#module-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+#module-table th {
+    border-bottom: 1px solid var(--admin-border-color);
+    padding: 0.75rem;
+    text-align: left;
+    background-color: var(--admin-bg-tertiary);
+    color: var(--admin-text-primary);
+}
+
+#module-table td {
+    border-bottom: 1px solid var(--admin-border-color);
+    padding: 0.75rem;
+    vertical-align: middle;
+    color: var(--admin-text-primary);
+}
+
+#module-table-body tr:hover {
+    background-color: var(--admin-bg-hover);
+}
+
+#module-table-body button {
+    background-color: var(--admin-bg-tertiary);
+    color: var(--admin-text-primary);
+    border: 1px solid var(--admin-border-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--admin-border-radius);
+    cursor: pointer;
+    margin-right: 0.5rem;
+}
+
+#module-table-body button:hover {
+    background-color: var(--admin-bg-hover);
+}
+
+/* ========================================
+   ASSET EDIT WINDOW
+   ======================================== */
+#asset-edit-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10002;
+    pointer-events: auto;
+}
+
+[id^="asset-edit-window-"] {
+    position: fixed;
+    background-color: #252526;
+    border: 1px solid var(--admin-border-color);
+    border-radius: 8px;
+    box-shadow: var(--admin-shadow-lg);
+    display: flex;
+    flex-direction: column;
+    z-index: 10003;
+    min-width: 500px;
+    min-height: 400px;
+}
+
+#asset-edit-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #333333;
+    border-bottom: 1px solid var(--admin-border-color);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    flex-shrink: 0;
+}
+
+#asset-edit-drag-handle {
+    flex: 1;
+    cursor: move;
+    user-select: none;
+}
+
+#asset-edit-title {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--admin-text-primary);
+}
+
+#asset-edit-close-btn {
+    background: none;
+    border: none;
+    color: var(--admin-text-secondary);
+    cursor: pointer;
+    font-size: 1.75rem;
+    line-height: 1;
+    padding: 0 0.5rem;
+}
+
+#asset-edit-close-btn:hover {
+    color: var(--admin-text-primary);
+}
+
+#asset-edit-content {
+    flex: 1;
+    overflow: auto;
+    padding: 1.5rem;
+}
+
+#asset-edit-content input,
+#asset-edit-content textarea {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: var(--admin-bg-secondary);
+    border: 1px solid var(--admin-border-color);
+    border-radius: var(--admin-border-radius);
+    color: var(--admin-text-primary);
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+#asset-edit-content textarea {
+    font-family: inherit;
+    resize: vertical;
+}
+
+#asset-edit-content label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--admin-text-secondary);
+    font-size: 0.9rem;
+}
+
+#asset-edit-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--admin-border-color);
+    flex-shrink: 0;
+}
+
+#asset-edit-cancel-btn {
+    padding: 0.5rem 1.25rem;
+    background-color: var(--admin-bg-tertiary);
+    border: 1px solid var(--admin-border-color);
+    border-radius: var(--admin-border-radius);
+    color: var(--admin-text-primary);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+#asset-edit-save-btn {
+    padding: 0.5rem 1.25rem;
+    background-color: var(--admin-accent-primary);
+    border: 1px solid #005a99;
+    border-radius: var(--admin-border-radius);
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+#asset-edit-save-btn:hover:not(:disabled) {
+    background-color: var(--admin-accent-hover);
+}
+
+#asset-edit-save-btn:disabled {
+    background-color: var(--admin-bg-tertiary);
+    border-color: var(--admin-border-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#asset-edit-resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, #666 50%);
+    border-bottom-right-radius: 8px;
+}
+
+/* ========================================
+   USER MANAGEMENT PANEL
+   ======================================== */
+#user-management-root {
+    padding: 0.5rem;
+    margin-top: 10px;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+#user-management-title {
+    color: var(--admin-text-primary);
+    margin-top: 0;
+}
+
+#user-management-info-box {
+    background-color: #2a4d6e;
+    border: 1px solid #3b6b94;
+    border-radius: var(--admin-border-radius);
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+#user-management-info-box p {
+    margin: 0.5rem 0;
+    color: #b3d9ff;
+    font-size: 0.9rem;
+}
+
+#user-management-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--admin-bg-secondary);
+    border-radius: var(--admin-border-radius);
+    overflow: hidden;
+}
+
+#user-management-table th {
+    text-align: left;
+    padding: 0.75rem;
+    background-color: var(--admin-bg-tertiary);
+    color: var(--admin-text-primary);
+    border-bottom: 2px solid var(--admin-border-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#user-management-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #333;
+    color: var(--admin-text-secondary);
+    font-size: 0.85rem;
+}
+
+#user-table-body tr:hover {
+    background-color: var(--admin-bg-hover);
+}
+
+[id^="user-labels-"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+[id^="user-label-"] {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background-color: #3b6b94;
+    color: #e0f2ff;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   SYSTEM TEST PANEL
+   ======================================== */
+#system-test-panel-root {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#system-test-panel-title {
+    color: var(--admin-text-primary);
+    margin-top: 0;
+}
+
+#system-test-run-all-btn {
+    background-color: var(--admin-accent-primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--admin-border-radius);
+    cursor: pointer;
+}
+
+#system-test-run-all-btn:hover:not(:disabled) {
+    background-color: var(--admin-accent-hover);
+}
+
+#system-test-run-all-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#system-test-search-input {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: var(--admin-bg-secondary);
+    border: 1px solid var(--admin-border-color);
+    border-radius: var(--admin-border-radius);
+    color: var(--admin-text-primary);
+    box-sizing: border-box;
+}
+
+#system-test-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#system-test-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--admin-border-color);
+    background-color: var(--admin-bg-secondary);
+}
+
+#system-test-list li:hover {
+    background-color: var(--admin-bg-hover);
+}
+
+[id^="system-test-run-btn-"] {
+    background-color: var(--admin-bg-tertiary);
+    color: var(--admin-text-primary);
+    border: 1px solid var(--admin-border-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--admin-border-radius);
+    cursor: pointer;
+    margin-left: auto;
+}
+
+[id^="system-test-run-btn-"]:hover:not(:disabled) {
+    background-color: var(--admin-bg-hover);
+}
+
+/* ========================================
+   DATASERVICE DEBUG PANEL
+   ======================================== */
+#dataservice-debug-root {
+    padding: 1rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#dataservice-debug-title {
+    color: var(--admin-text-primary);
+    margin-top: 0;
+}
+
+#dataservice-debug-description {
+    font-size: 0.9rem;
+    color: var(--admin-text-muted);
+    margin-bottom: 1rem;
+}
+
+#dataservice-debug-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+#dataservice-debug-button-group button {
+    background-color: var(--admin-bg-tertiary);
+    color: var(--admin-text-primary);
+    border: 1px solid var(--admin-border-color);
+    padding: 0.5rem 1rem;
+    border-radius: var(--admin-border-radius);
+    cursor: pointer;
+}
+
+#dataservice-debug-button-group button:hover {
+    background-color: var(--admin-bg-hover);
+}
+
+#dataservice-force-clear-btn {
+    background-color: #c0392b !important;
+    border: 1px solid #9e2b25 !important;
+}
+
+#dataservice-debug-textarea {
+    flex: 1;
+    width: 100%;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid var(--admin-border-color);
+    border-radius: var(--admin-border-radius);
+    padding: 0.5rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   DEBUG TOOLS PANEL
+   ======================================== */
+#debug-tools-panel-root {
+    padding: 1.5rem;
+    height: 100%;
+    overflow-y: auto;
+}
+
+#debug-tools-panel-title {
+    color: var(--admin-text-primary);
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+#debug-tools-panel-description {
+    font-size: 0.9rem;
+    color: var(--admin-text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+#debug-tools-section-database,
+#debug-tools-section-visual {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: var(--admin-bg-secondary);
+    border-radius: 6px;
+    border: 1px solid var(--admin-border-color);
+}
+
+#debug-tools-database-title,
+#debug-tools-visual-title {
+    margin: 0 0 1rem 0;
+    color: var(--admin-text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#debug-tools-database-buttons,
+#debug-tools-visual-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+#debug-tools-database-buttons button,
+#debug-tools-visual-buttons button {
+    background-color: var(--admin-bg-tertiary);
+    color: var(--admin-text-primary);
+    border: 1px solid var(--admin-border-color);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--admin-border-radius);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#debug-tools-database-buttons button:hover,
+#debug-tools-visual-buttons button:hover {
+    background-color: var(--admin-bg-hover);
+    transform: translateY(-1px);
+}
+
+#debug-tools-database-info,
+#debug-tools-visual-info {
+    font-size: 0.85rem;
+    color: var(--admin-text-secondary);
+    margin: 0;
+    font-style: italic;
+}
+
+/* ========================================
+   LEGACY CLASS-BASED STYLES (Fallback)
+   ======================================== */
+.admin-button {
+    background-color: var(--admin-accent-primary);
+    color: var(--admin-text-primary);
+    border: none;
+    border-radius: var(--admin-border-radius);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.admin-button:hover:not(:disabled) {
+    background-color: var(--admin-accent-hover);
+}
+
+.admin-button:active:not(:disabled) {
+    background-color: var(--admin-accent-active);
+}
+
+.admin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-button-secondary {
+    background-color: var(--admin-bg-tertiary);
+}
+
+.admin-button-secondary:hover:not(:disabled) {
+    background-color: var(--admin-bg-hover);
+}
+
+.admin-button-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.admin-button-danger {
+    background-color: var(--admin-error);
+}
+
+.admin-button-danger:hover:not(:disabled) {
+    background-color: #d32f2f;
+}
+
+/* Tabs */
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    background-color: var(--admin-bg-secondary);
+    border-bottom: 1px solid var(--admin-border-color);
+    padding: 0 1rem;
+}
+
+.admin-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--admin-text-secondary);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.admin-tab:hover {
+    color: var(--admin-text-primary);
+    border-bottom-color: var(--admin-border-color);
+}
+
+.admin-tab.active {
+    color: var(--admin-accent-primary);
+    border-bottom-color: var(--admin-accent-primary);
+}
+
+/* Content-Bereich */
+.admin-content {
+    padding: 1.5rem;
+    overflow-y: auto;
+    background-color: var(--admin-bg-primary);
+}
+
+/* Tabellen */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--admin-bg-secondary);
+    border-radius: var(--admin-border-radius);
+    overflow: hidden;
+}
+
+.admin-table th {
+    background-color: var(--admin-bg-tertiary);
+    color: var(--admin-text-primary);
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--admin-border-color);
+}
+
+.admin-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--admin-border-color);
+    color: var(--admin-text-primary);
+}
+
+.admin-table tr:hover {
+    background-color: var(--admin-bg-hover);
+}
+
+/* Form-Elemente */
+.admin-form-group {
+    margin-bottom: 1rem;
+}
+
+.admin-label {
+    display: block;
+    color: var(--admin-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.admin-input {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: var(--admin-bg-tertiary);
+    border: 1px solid var(--admin-border-color);
+    border-radius: var(--admin-border-radius);
+    color: var(--admin-text-primary);
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+.admin-input:focus {
+    outline: none;
+    border-color: var(--admin-accent-primary);
+}
+
+.admin-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.admin-checkbox {
+    width: auto;
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+/* Info-Boxen */
+.admin-info-box {
+    padding: 1rem;
+    border-radius: var(--admin-border-radius);
+    margin-bottom: 1rem;
+}
+
+.admin-info-box.info {
+    background-color: rgba(33, 150, 243, 0.1);
+    border-left: 4px solid var(--admin-info);
+    color: var(--admin-text-primary);
+}
+
+.admin-info-box.warning {
+    background-color: rgba(255, 152, 0, 0.1);
+    border-left: 4px solid var(--admin-warning);
+    color: var(--admin-text-primary);
+}
+
+.admin-info-box.error {
+    background-color: rgba(244, 67, 54, 0.1);
+    border-left: 4px solid var(--admin-error);
+    color: var(--admin-text-primary);
+}
+
+.admin-info-box.success {
+    background-color: rgba(76, 175, 80, 0.1);
+    border-left: 4px solid var(--admin-success);
+    color: var(--admin-text-primary);
+}
+
+/* Utility-Klassen */
+.admin-flex {
+    display: flex;
+}
+
+.admin-flex-column {
+    flex-direction: column;
+}
+
+.admin-gap-small {
+    gap: 0.5rem;
+}
+
+.admin-gap-medium {
+    gap: 1rem;
+}
+
+.admin-gap-large {
+    gap: 1.5rem;
+}
+
+/* Scrollbar-Styling für Admin-Bereich */
+.admin-panel ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.admin-panel ::-webkit-scrollbar-track {
+    background: var(--admin-bg-secondary);
+}
+
+.admin-panel ::-webkit-scrollbar-thumb {
+    background: var(--admin-bg-tertiary);
+    border-radius: 5px;
+}
+
+.admin-panel ::-webkit-scrollbar-thumb:hover {
+    background: var(--admin-bg-hover);
+}
+
+/* Drag Handle */
+.admin-drag-handle {
+    cursor: move;
+    user-select: none;
+}
+
+/* Close Button */
+.admin-close-button {
+    background: none;
+    border: none;
+    color: var(--admin-text-secondary);
+    cursor: pointer;
+    font-size: 2rem;
+    line-height: 1;
+    padding: 0 0.5rem;
+    transition: color 0.2s;
+}
+
+.admin-close-button:hover {
+    color: var(--admin-text-primary);
+}
+
+/* Resize Handle */
+.admin-resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, var(--admin-border-color) 50%);
+}
