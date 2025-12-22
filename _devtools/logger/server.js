@@ -46,6 +46,18 @@ app.post("/log", (req, res) => {
     res.status(204).send();
 });
 
+// CLEAR LOG ENDPOINT - wird bei jedem Page Reload aufgerufen
+app.post("/clear", (req, res) => {
+    try {
+        const timestamp = new Date().toISOString();
+        fs.writeFileSync(LOG_FILE_PATH, `--- LOG CLEARED AT ${timestamp} (Page Reload) ---\n`);
+        console.log(colors.warn + `\n--- LOG CLEARED (Page Reload at ${timestamp}) ---\n` + colors.reset);
+    } catch (e) { 
+        console.error("Failed to clear log:", e); 
+    }
+    res.status(204).send();
+});
+
 try { fs.writeFileSync(LOG_FILE_PATH, ""); } catch (e) {}
 
 app.listen(PORT, () => {

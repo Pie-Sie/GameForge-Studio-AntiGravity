@@ -1,0 +1,82 @@
+{
+    "nodes": [
+        {
+            "id": "game-loop",
+            "type": "TimerNode",
+            "position": {
+                "x": 100,
+                "y": 100
+            },
+            "properties": {
+                "interval": 16
+            }
+        },
+        {
+            "id": "p1-input",
+            "type": "InputNode",
+            "position": {
+                "x": 100,
+                "y": 300
+            },
+            "properties": {
+                "context": "player1"
+            }
+        },
+        {
+            "id": "p2-input",
+            "type": "InputNode",
+            "position": {
+                "x": 100,
+                "y": 500
+            },
+            "properties": {
+                "context": "player2"
+            }
+        },
+        {
+            "id": "ball-physics",
+            "type": "AddNode",
+            "position": {
+                "x": 400,
+                "y": 200
+            },
+            "properties": {
+                "description": "Update Position"
+            }
+        },
+        {
+            "id": "collision-logic",
+            "type": "IfElseNode",
+            "position": {
+                "x": 700,
+                "y": 200
+            },
+            "properties": {
+                "description": "Bounce Check"
+            }
+        }
+    ],
+    "connections": [
+        {
+            "id": "conn-tick",
+            "source": "game-loop",
+            "sourceHandle": "tick",
+            "target": "ball-physics",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "conn-p1",
+            "source": "p1-input",
+            "sourceHandle": "y-axis",
+            "target": "ball-physics",
+            "targetHandle": "input-paddle-1"
+        },
+        {
+            "id": "conn-p2",
+            "source": "p2-input",
+            "sourceHandle": "y-axis",
+            "target": "ball-physics",
+            "targetHandle": "input-paddle-2"
+        }
+    ]
+}

@@ -1584,6 +1584,29 @@ interface AssetManagerState {
   debugEnabled: boolean;
 }
 
+/**
+ * Progress event for Asset Instantiation process.
+ * Published via EventBus on 'instantiation:progress' channel.
+ * Source: src/core/services/AssetInstantiationService.ts
+ * 
+ * @version 2.0.0 (2025-12-17) - Added UI_LOADING and FINAL_COMPLETE stages
+ * 
+ * STAGE FLOW:
+ *   INIT (0%) → SCHEMA_CHECK (10%) → CREATING_COLLECTIONS (20-50%) → 
+ *   CREATING_FIELDS (50-60%) → INDEXING (60-70%) → DATA_SEEDING (70%) → 
+ *   COMPLETE (80%) → UI_LOADING (85%) → FINAL_COMPLETE (100%)
+ * 
+ * BUGFIX: Modal closes only on FINAL_COMPLETE/ERROR, not on COMPLETE!
+ */
+interface InstantiationProgressEvent {
+  /** Current stage of the instantiation process */
+  stage: 'INIT' | 'SCHEMA_CHECK' | 'CREATING_COLLECTIONS' | 'CREATING_FIELDS' | 'INDEXING' | 'DATA_SEEDING' | 'COMPLETE' | 'UI_LOADING' | 'FINAL_COMPLETE' | 'ERROR';
+  /** Human-readable message about current progress */
+  message: string;
+  /** Completion percentage (0-100) */
+  percent: number;
+}
+
 // ============================================================================
 // 15b. DATABASE CONFIGURATION TYPES (Phase 1.5.9)
 // Source: src/core/services/DatabaseConfigService.ts,

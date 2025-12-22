@@ -14,6 +14,7 @@ import React, { useState, useEffect } from 'react';
 import './DBConnectionDialog.css';
 import { dataService } from '../../data/dataService';
 import { Query } from 'appwrite';
+import { DatabaseWizard } from '../dialogs/DatabaseWizard';
 
 interface DBConnectionDialogProps {
     isOpen: boolean;
@@ -93,64 +94,80 @@ export const DBConnectionDialog: React.FC<DBConnectionDialogProps> = ({ isOpen, 
         }
     };
 
+    const [showWizard, setShowWizard] = useState(false);
+
+    // ... (rest of logic)
+
+    const handleWizardClose = () => {
+        setShowWizard(false);
+        // Refresh configs in case one was created
+        loadConfigs();
+    };
+
     if (!isOpen) return null;
 
     return (
-        <div className="db-connection-dialog-overlay">
-            <div className="db-connection-dialog">
-                <div className="db-dialog-header">
-                    <h2>🗄️ Benutzer-Datenbanken (Template Instances)</h2>
-                    <button className="db-dialog-close" onClick={onClose}>✕</button>
-                </div>
+        <>
+            <div className="db-connection-dialog-overlay">
+                <div className="db-connection-dialog">
+                    <div className="db-dialog-header">
+                        <h2>🗄️ Benutzer-Datenbanken (Template Instances)</h2>
+                        <button className="db-dialog-close" onClick={onClose}>✕</button>
+                    </div>
 
-                <div className="db-dialog-info">
-                    <span className="db-dialog-info-icon">ℹ️</span>
-                    <span>
-                        Wähle eine eingerichtete Datenbank-Verbindung aus, die für dieses Template genutzt werden soll.
-                    </span>
-                </div>
+                    <div className="db-dialog-info">
+                        <span className="db-dialog-info-icon">ℹ️</span>
+                        <span>
+                            Wähle eine eingerichtete Datenbank-Verbindung aus, die für dieses Template genutzt werden soll.
+                        </span>
+                    </div>
 
-                <div className="db-dialog-content">
-                    {loading && <div className="db-dialog-loading">Lade Datenbanken...</div>}
-                    {error && <div className="db-dialog-error">⚠️ {error}</div>}
+                    <div className="db-dialog-content">
+                        {loading && <div className="db-dialog-loading">Lade Datenbanken...</div>}
+                        {error && <div className="db-dialog-error">⚠️ {error}</div>}
 
-                    {!loading && !error && (
-                        <div className="db-dialog-list">
-                            {configs.length === 0 ? (
-                                <div className="db-dialog-empty">Keine Datenbank-Konfigurationen gefunden.</div>
-                            ) : (
-                                configs.map(config => (
-                                    <div
-                                        key={config.id}
-                                        className={`db-dialog-item ${selectedConfigId === config.id ? 'selected' : ''}`}
-                                        onClick={() => setSelectedConfigId(config.id)}
-                                    >
-                                        <div className="db-dialog-item-icon">🛢️</div>
-                                        <div className="db-dialog-item-details">
-                                            <div className="db-dialog-item-name">{config.name}</div>
-                                            <div className="db-dialog-item-meta">
-                                                Type: {config.type} • ID: {config.id.substring(0, 8)}...
+                        {!loading && !error && (
+                            <div className="db-dialog-list">
+                                {configs.length === 0 ? (
+                                    <div className="db-dialog-empty">Keine Datenbank-Konfigurationen gefunden.</div>
+                                ) : (
+                                    configs.map(config => (
+                                        <div
+                                            key={config.id}
+                                            className={`db-dialog-item ${selectedConfigId === config.id ? 'selected' : ''}`}
+                                            onClick={() => setSelectedConfigId(config.id)}
+                                        >
+                                            <div className="db-dialog-item-icon">🛢️</div>
+                                            <div className="db-dialog-item-details">
+                                                <div className="db-dialog-item-name">{config.name}</div>
+                                                <div className="db-dialog-item-meta">
+                                                    Type: {config.type} • ID: {config.id.substring(0, 8)}...
+                                                </div>
                                             </div>
+                                            {selectedConfigId === config.id && <div className="db-dialog-item-check">✓</div>}
                                         </div>
-                                        {selectedConfigId === config.id && <div className="db-dialog-item-check">✓</div>}
-                                    </div>
-                                ))
-                            )}
-                        </div>
-                    )}
-                </div>
+                                    ))
+                                )}
+                            </div>
+                        )}
+                    </div>
 
-                <div className="db-dialog-footer">
-                    <button className="db-dialog-btn db-dialog-btn-secondary" onClick={() => alert('Bitte nutze den Database Wizard im Admin Panel')}>
-                        ➕ Neue DB Config
-                    </button>
-                    <div className="db-dialog-footer-spacer"></div>
-                    <button className="db-dialog-btn db-dialog-btn-tertiary" onClick={onClose}>Abbrechen</button>
-                    <button className="db-dialog-btn db-dialog-btn-primary" onClick={handleConnect} disabled={!selectedConfigId}>
-                        Verbinden
-                    </button>
+                    <div className="db-dialog-footer">
+                        <button className="db-dialog-btn db-dialog-btn-secondary" onClick={() => setShowWizard(true)}>
+                            ➕ Neue DB Config
+                        </button>
+                        <div className="db-dialog-footer-spacer"></div>
+                        <button className="db-dialog-btn db-dialog-btn-tertiary" onClick={onClose}>Abbrechen</button>
+                        <button className="db-dialog-btn db-dialog-btn-primary" onClick={handleConnect} disabled={!selectedConfigId}>
+                            Verbinden
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
+
+            <React.Suspense fallback={null}>
+                {showWizard && <DatabaseWizard isOpen={showWizard} onClose={handleWizardClose} />}
+            </React.Suspense>
+        </>
     );
 };

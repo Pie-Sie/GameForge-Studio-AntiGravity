@@ -17,7 +17,7 @@ export type NodeId = string;
  * Defines the data type for a port.
  * 'flow' represents execution flow, while others represent data types.
  */
-export type PortDataType = 'flow' | 'number' | 'string' | 'boolean' | 'any';
+export type PortDataType = 'flow' | 'number' | 'string' | 'boolean' | 'any' | 'array' | 'entity';
 
 /**
  * Base interface for a port on a node (either input or output).
@@ -31,9 +31,11 @@ export interface IPort {
 /**
  * Represents an input port on a node.
  */
-export interface INodeInput extends IPort {}
+export interface INodeInput extends IPort {
+    defaultValue?: unknown;
+}
 
 /**
  * Represents an output port on a node.
  */
-export interface INodeOutput extends IPort {}
+export interface INodeOutput extends IPort { }

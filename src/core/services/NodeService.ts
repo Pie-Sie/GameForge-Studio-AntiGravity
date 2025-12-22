@@ -4,10 +4,10 @@
  * DEBUG-PFLICHT-BLOCK
  */
 declare global {
-  interface Window {
-    __DEBUG_NODE_SERVICE__?: boolean;
-    __TRIGGER_NODE_SERVICE__?: boolean;
-  }
+    interface Window {
+        __DEBUG_NODE_SERVICE__?: boolean;
+        __TRIGGER_NODE_SERVICE__?: boolean;
+    }
 }
 const DEBUG = () => window.__DEBUG_NODE_SERVICE__ ?? false;
 
@@ -44,6 +44,7 @@ const DEBUG = () => window.__DEBUG_NODE_SERVICE__ ?? false;
  */
 
 import { dataService } from '../data/dataService';
+import { visibilityService } from './VisibilityService';
 import { NodeBase } from '../graph/NodeBase';
 import { DataflowServiceRegistry } from '../ui/admin/dataflow-debugging/DataflowServiceRegistry';
 
@@ -76,7 +77,7 @@ export class NodeService {
         if (NodeService.instance) {
             throw new Error("Use NodeService.getInstance() instead of new.");
         }
-        
+
         // Dataflow Debug Callback
         DataflowServiceRegistry.registerTriggerCallback('node-service', () => {
             console.log('[NodeService] 🎯 TRIGGERED - Node type service ready');
@@ -94,10 +95,16 @@ export class NodeService {
      * Get all available Node Types from Library (Database)
      * @returns Array of NodeManifest definitions
      */
+    /**
+     * Get all available Node Types from Library (Database)
+     * FILTERED by VisibilityService.
+     * @returns Array of NodeManifest definitions
+     */
     public async getAvailableNodeTypes(): Promise<NodeManifest[]> {
+        // const { visibilityService } = require('./VisibilityService'); // Lazy import
         try {
             const nodeData = await dataService.getAll<NodeManifest>('NODES');
-            
+
             // Deduplicate by type (database may contain duplicate entries)
             const uniqueNodesMap = new Map<string, NodeManifest>();
             for (const node of nodeData) {
@@ -105,10 +112,14 @@ export class NodeService {
                     uniqueNodesMap.set(node.type, node);
                 }
             }
-            
-            const uniqueNodes = Array.from(uniqueNodesMap.values());
-            console.log(`[NodeService] Loaded ${uniqueNodes.length} unique node types from Library`);
-            
+
+            let uniqueNodes = Array.from(uniqueNodesMap.values());
+
+            // APPLY VISIBILITY FILTER
+            uniqueNodes = uniqueNodes.filter(node => visibilityService.isNodeVisible(node.type));
+
+            console.log(`[NodeService] Loaded ${uniqueNodes.length} unique node types from Library (Filtered)`);
+
             return uniqueNodes;
         } catch (error) {
             console.error('[NodeService] Failed to load node types from Library:', error);
@@ -139,7 +150,7 @@ export class NodeService {
         if (!searchTerm || searchTerm.trim() === '') {
             return nodeTypes;
         }
-        
+
         const searchLower = searchTerm.toLowerCase();
         return nodeTypes.filter(node => {
             const nameMatch = node.name.toLowerCase().includes(searchLower);

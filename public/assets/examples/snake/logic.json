@@ -1,0 +1,277 @@
+{
+    "nodes": [
+        {
+            "id": "start",
+            "type": "OnStartNode",
+            "position": {
+                "x": 50,
+                "y": 50
+            },
+            "properties": {}
+        },
+        {
+            "id": "init_snake",
+            "type": "SetVariableNode",
+            "position": {
+                "x": 250,
+                "y": 50
+            },
+            "properties": {
+                "name": "snake",
+                "value": [
+                    {
+                        "x": 10,
+                        "y": 10
+                    },
+                    {
+                        "x": 9,
+                        "y": 10
+                    },
+                    {
+                        "x": 8,
+                        "y": 10
+                    }
+                ]
+            }
+        },
+        {
+            "id": "init_food",
+            "type": "SetVariableNode",
+            "position": {
+                "x": 450,
+                "y": 50
+            },
+            "properties": {
+                "name": "food",
+                "value": {
+                    "x": 15,
+                    "y": 10
+                }
+            }
+        },
+        {
+            "id": "init_score",
+            "type": "SetVariableNode",
+            "position": {
+                "x": 650,
+                "y": 50
+            },
+            "properties": {
+                "name": "score",
+                "value": 0
+            }
+        },
+        {
+            "id": "timer",
+            "type": "TimerNode",
+            "position": {
+                "x": 50,
+                "y": 200
+            },
+            "properties": {
+                "interval": 200,
+                "autoStart": true
+            }
+        },
+        {
+            "id": "get_score",
+            "type": "GetVariableNode",
+            "position": {
+                "x": 250,
+                "y": 100
+            },
+            "properties": {
+                "name": "score"
+            }
+        },
+        {
+            "id": "input",
+            "type": "InputNode",
+            "position": {
+                "x": 250,
+                "y": 300
+            },
+            "properties": {
+                "context": "gameplay"
+            }
+        },
+        {
+            "id": "get_snake",
+            "type": "GetVariableNode",
+            "position": {
+                "x": 250,
+                "y": 200
+            },
+            "properties": {
+                "name": "snake"
+            }
+        },
+        {
+            "id": "get_head",
+            "type": "ArrayGetNode",
+            "position": {
+                "x": 450,
+                "y": 200
+            },
+            "properties": {
+                "index": 0
+            }
+        },
+        {
+            "id": "add_vector",
+            "type": "AddNode",
+            "position": {
+                "x": 650,
+                "y": 250
+            },
+            "properties": {}
+        },
+        {
+            "id": "unshift_head",
+            "type": "ArrayUnshiftNode",
+            "position": {
+                "x": 850,
+                "y": 200
+            },
+            "properties": {}
+        },
+        {
+            "id": "pop_tail",
+            "type": "ArrayPopNode",
+            "position": {
+                "x": 1050,
+                "y": 200
+            },
+            "properties": {}
+        },
+        {
+            "id": "set_snake_update",
+            "type": "SetVariableNode",
+            "position": {
+                "x": 1250,
+                "y": 200
+            },
+            "properties": {
+                "name": "snake"
+            }
+        },
+        {
+            "id": "emit_render",
+            "type": "EmitEventNode",
+            "position": {
+                "x": 1450,
+                "y": 200
+            },
+            "properties": {
+                "eventName": "snake-game:update"
+            }
+        }
+    ],
+    "connections": [
+        {
+            "id": "c1",
+            "source": "start",
+            "sourceHandle": "trigger",
+            "target": "init_snake",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "c2",
+            "source": "init_snake",
+            "sourceHandle": "done",
+            "target": "init_food",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "c2b",
+            "source": "init_food",
+            "sourceHandle": "done",
+            "target": "init_score",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "c3",
+            "source": "timer",
+            "sourceHandle": "tick",
+            "target": "input",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "c3_score",
+            "source": "timer",
+            "sourceHandle": "tick",
+            "target": "get_score",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "c3b",
+            "source": "input",
+            "sourceHandle": "direction",
+            "target": "get_snake",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "c4",
+            "source": "get_snake",
+            "sourceHandle": "outValue",
+            "target": "get_head",
+            "targetHandle": "array"
+        },
+        {
+            "id": "c5",
+            "source": "get_head",
+            "sourceHandle": "value",
+            "target": "add_vector",
+            "targetHandle": "a_in"
+        },
+        {
+            "id": "c6",
+            "source": "input",
+            "sourceHandle": "directionVector",
+            "target": "add_vector",
+            "targetHandle": "b_in"
+        },
+        {
+            "id": "c7",
+            "source": "get_snake",
+            "sourceHandle": "outValue",
+            "target": "unshift_head",
+            "targetHandle": "array"
+        },
+        {
+            "id": "c8",
+            "source": "add_vector",
+            "sourceHandle": "result_out",
+            "target": "unshift_head",
+            "targetHandle": "value"
+        },
+        {
+            "id": "c9",
+            "source": "unshift_head",
+            "sourceHandle": "array",
+            "target": "pop_tail",
+            "targetHandle": "array"
+        },
+        {
+            "id": "c10",
+            "source": "pop_tail",
+            "sourceHandle": "array",
+            "target": "set_snake_update",
+            "targetHandle": "value"
+        },
+        {
+            "id": "c11",
+            "source": "timer",
+            "sourceHandle": "tick",
+            "target": "emit_render",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "c12",
+            "source": "set_snake_update",
+            "sourceHandle": "outValue",
+            "target": "emit_render",
+            "targetHandle": "payload"
+        }
+    ]
+}

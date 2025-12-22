@@ -1,0 +1,66 @@
+{
+    "root": {
+        "id": "root-container",
+        "type": "container",
+        "props": {
+            "direction": "row",
+            "padding": "20px",
+            "gap": "20px",
+            "backgroundColor": "#202028",
+            "alignItems": "flex-start",
+            "justifyContent": "center"
+        },
+        "children": [
+            {
+                "id": "tetris-board",
+                "type": "grid",
+                "props": {
+                    "rows": 20,
+                    "columns": 10,
+                    "cellSize": "25px",
+                    "backgroundColor": "#000000",
+                    "borderColor": "#333333"
+                }
+            },
+            {
+                "id": "sidebar",
+                "type": "container",
+                "props": {
+                    "direction": "column",
+                    "gap": "10px",
+                    "width": "150px"
+                },
+                "children": [
+                    {
+                        "id": "score-label",
+                        "type": "label",
+                        "props": {
+                            "text": "Score: 0",
+                            "fontSize": "20px",
+                            "color": "#ffffff"
+                        }
+                    },
+                    {
+                        "id": "level-label",
+                        "type": "label",
+                        "props": {
+                            "text": "Level: 1",
+                            "fontSize": "16px",
+                            "color": "#aaaaaa"
+                        }
+                    },
+                    {
+                        "id": "next-piece-preview",
+                        "type": "grid",
+                        "props": {
+                            "rows": 4,
+                            "columns": 4,
+                            "cellSize": "20px",
+                            "backgroundColor": "#111111"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

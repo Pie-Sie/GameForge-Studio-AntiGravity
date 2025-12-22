@@ -34,16 +34,16 @@ export class CreateTaskNode extends NodeBase {
 
         // Execution input (flow control)
         this.addInput({ id: 'exec_in', name: 'Execute', dataType: 'flow' });
-        
+
         // Data inputs
         this.addInput({ id: 'title', name: 'Title', dataType: 'string' });
         this.addInput({ id: 'description', name: 'Description', dataType: 'string' });
         this.addInput({ id: 'priority', name: 'Priority', dataType: 'string' });
         this.addInput({ id: 'status', name: 'Status', dataType: 'string' });
-        
+
         // Execution output (continues flow after task creation)
         this.addOutput({ id: 'exec_out', name: 'Then', dataType: 'flow' });
-        
+
         // Data outputs
         this.addOutput({ id: 'task_id', name: 'Task ID', dataType: 'string' });
         this.addOutput({ id: 'success', name: 'Success', dataType: 'boolean' });
@@ -57,21 +57,38 @@ export class CreateTaskNode extends NodeBase {
      * Subscribe to EventBus for CreateTaskFormWidget triggers.
      * Widget publishes 'node:trigger:<nodeId>' with task data.
      */
+    /**
+     * Subscribe to EventBus for CreateTaskFormWidget triggers.
+     * Widget publishes 'node:trigger:<nodeId>' with task data.
+     */
     private subscribeToTriggers(): void {
         const eventBus = EventBus.getInstance();
         const eventName = `node:trigger:${this.nodeId}`;
-        
+
         eventBus.subscribe(eventName, async (payload: any) => {
             console.log(`[CreateTaskNode] Triggered by widget with data:`, payload);
-            await this.execute(payload);
+            await this.performCreateTask(payload);
         });
+    }
+
+    /**
+     * Standard Graph Execution
+     */
+    public async execute(inputs: Record<string, unknown>, context: any): Promise<any> {
+        await this.performCreateTask(inputs);
+        return {
+            outputs: {
+                'exec_out': true,
+                'success': true
+            }
+        };
     }
 
     /**
      * Execute the task creation action.
      * @param {any} inputData - Task data from widget (title, description, priority, status)
      */
-    public async execute(inputData?: any): Promise<void> {
+    public async performCreateTask(inputData?: any): Promise<void> {
         try {
             // Extract data from payload or use default values
             const title = inputData?.title || '';
@@ -109,7 +126,7 @@ export class CreateTaskNode extends NodeBase {
             console.log(`[CreateTaskNode] Task created with ID: ${createdTask.id}`);
         } catch (error: any) {
             console.error('[CreateTaskNode] Task creation failed:', error);
-            
+
             // Output error
             this.setOutput('task_id', '');
             this.setOutput('success', false);

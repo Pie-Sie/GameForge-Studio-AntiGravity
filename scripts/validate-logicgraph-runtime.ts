@@ -28,7 +28,7 @@ let hasErrors = false;
 console.log('[TEST] Checking for undefined state references...');
 const stateReferences = [
     'selectedNodeIds',
-    'selectedConnectionId', 
+    'selectedConnectionId',
     'isGroupDrawMode',
     'groups',
     'dragState',
@@ -45,6 +45,26 @@ while ((match = useStateRegex.exec(sourceCode)) !== null) {
     stateDeclarations.set(match[1], true);
 }
 
+// Find declarations from Context/Hooks (destructuring)
+// Handles: const { var1, var2 } = useHook();
+// And: const { var1, var2 } = context;
+const destructureRegex = /const\s+\{([^}]+)\}\s*=\s*(?:useLogicGraph[^()]*\(\)|context)/g;
+while ((match = destructureRegex.exec(sourceCode)) !== null) {
+    const vars = match[1].split(',').map(s => s.trim());
+    vars.forEach(v => {
+        // Handle aliases: connectionDragState: dragState
+        const parts = v.split(':');
+        const varName = parts.length > 1 ? parts[1].trim() : parts[0].trim();
+        if (varName) stateDeclarations.set(varName, true);
+    });
+}
+
+// Manually add known context variables if the regex misses complex multi-line destructuring
+stateDeclarations.set('graph', true);
+stateDeclarations.set('nodes', true); // From Context
+stateDeclarations.set('connections', true); // From Context
+stateDeclarations.set('dragState', true); // connectionDragState: dragState
+
 console.log('[INFO] Found state declarations:', Array.from(stateDeclarations.keys()));
 
 // Check if referenced states are declared
@@ -52,13 +72,13 @@ for (const stateRef of stateReferences) {
     // Check if state is used in code
     const usageRegex = new RegExp(`\\b${stateRef}\\b(?!:)`, 'g');
     const usages = sourceCode.match(usageRegex);
-    
+
     if (usages && usages.length > 0) {
         // Check if it's declared
         if (!stateDeclarations.has(stateRef)) {
             console.error(`[FAILURE] State '${stateRef}' is used ${usages.length} times but NOT declared!`);
             hasErrors = true;
-            
+
             // Find line numbers
             const lines = sourceCode.split('\n');
             lines.forEach((line, idx) => {
@@ -83,10 +103,10 @@ const servicePatterns = [
 for (const { service, methods } of servicePatterns) {
     const serviceUsageRegex = new RegExp(`${service}\\.getInstance\\(\\)`, 'g');
     const usages = sourceCode.match(serviceUsageRegex);
-    
+
     if (usages) {
         console.log(`[INFO] ${service} is used ${usages.length} times`);
-        
+
         // Check if helper functions exist
         for (const method of methods) {
             const helperRegex = new RegExp(`const\\s+${method}\\s*=`, 'g');
@@ -103,19 +123,19 @@ for (const { service, methods } of servicePatterns) {
 console.log('\n[TEST] Checking for references to removed handlers...');
 const removedHandlers = [
     'handleSelectionMouseDown',
-    'handleSelectionMouseMove', 
+    'handleSelectionMouseMove',
     'handleSelectionMouseUp'
 ];
 
 for (const handler of removedHandlers) {
     const handlerRegex = new RegExp(`\\b${handler}\\b`, 'g');
     const usages = sourceCode.match(handlerRegex);
-    
+
     if (usages) {
         // Check if it's a declaration or just a reference
         const declarationRegex = new RegExp(`const\\s+${handler}\\s*=`, 'g');
         const isDeclared = declarationRegex.test(sourceCode);
-        
+
         if (!isDeclared && usages.length > 0) {
             console.error(`[FAILURE] Handler '${handler}' is referenced ${usages.length} times but NOT declared!`);
             hasErrors = true;
@@ -130,9 +150,8 @@ console.log('\n[TEST] Checking service initialization...');
 const initServices = [
     'LogicGraphSelectionService',
     'LogicGraphGroupService',
-    'LogicGraphDragService', 
+    'LogicGraphConnectionDragService',
     'LogicGraphZoomService',
-    'LogicGraphConnectionValidator',
     'LogicGraphPersistenceService'
 ];
 

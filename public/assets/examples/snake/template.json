@@ -1,0 +1,69 @@
+{
+    "nodes": [
+        {
+            "id": "timer-1",
+            "type": "TimerNode",
+            "position": {
+                "x": 100,
+                "y": 100
+            },
+            "properties": {
+                "interval": 200
+            }
+        },
+        {
+            "id": "input-1",
+            "type": "InputNode",
+            "position": {
+                "x": 100,
+                "y": 300
+            },
+            "properties": {
+                "context": "gameplay"
+            }
+        },
+        {
+            "id": "logic-add",
+            "type": "AddNode",
+            "position": {
+                "x": 400,
+                "y": 200
+            },
+            "properties": {}
+        },
+        {
+            "id": "logic-mod",
+            "type": "ModNode",
+            "position": {
+                "x": 600,
+                "y": 200
+            },
+            "properties": {}
+        },
+        {
+            "id": "logic-check-collision",
+            "type": "IfElseNode",
+            "position": {
+                "x": 800,
+                "y": 200
+            },
+            "properties": {}
+        }
+    ],
+    "connections": [
+        {
+            "id": "conn-1",
+            "source": "timer-1",
+            "sourceHandle": "tick",
+            "target": "logic-add",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "conn-2",
+            "source": "input-1",
+            "sourceHandle": "direction",
+            "target": "logic-add",
+            "targetHandle": "input"
+        }
+    ]
+}

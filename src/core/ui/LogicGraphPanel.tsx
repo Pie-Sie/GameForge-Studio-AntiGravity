@@ -22,6 +22,7 @@ import { LogicGraphDebugService } from '../services/debug/LogicGraphDebugService
 import { NodeCreationService } from '../services/logicgraph/NodeCreationService';
 import { LayerLibraryService } from '../services/logicgraph/LayerLibraryService';
 import { CanvasSessionService } from '../services/logicgraph/CanvasSessionService';
+import { AssetCreationService } from '../services/AssetCreationService';
 import { calculateGroupBounds, getNodeBounds as getNodeBoundsUtil } from '../utils/nodeGeometry';
 import { calculatePortPosition } from '../utils/portPositioning';
 import { calculateBezierPath, type Point } from '../utils/connectionPaths';
@@ -591,6 +592,13 @@ const LogicGraphPanelInner: React.FC = () => {
                     const items: ContextMenuItem[] = [];
                     const selectedNodes = Array.from(selectionService.getSelectedNodes());
                     const selectedGroups = Array.from(selectionService.getSelectedGroups());
+
+                    // CREATE ASSETS (Background Click)
+                    if (selectedNodes.length === 0 && selectedGroups.length === 0) {
+                        items.push({ key: 'create-var', label: '➕ New Variable', onClick: () => AssetCreationService.getInstance().createAsset('variable', undefined, undefined, canvasMenu.x, canvasMenu.y) });
+                        items.push({ key: 'create-date', label: '📅 New Date', onClick: () => AssetCreationService.getInstance().createAsset('date', undefined, undefined, canvasMenu.x, canvasMenu.y) });
+                        items.push({ key: 'create-time', label: '⏰ New Time', onClick: () => AssetCreationService.getInstance().createAsset('time', undefined, undefined, canvasMenu.x, canvasMenu.y) });
+                    }
 
                     // Rename Group (1 group selected)
                     if (selectedGroups.length === 1) {

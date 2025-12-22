@@ -38,6 +38,7 @@ import { EventBus } from '../ecs/EventBus';
 import SpacerWidget from './widgets/SpacerWidget';
 import ImageWidget from './widgets/ImageWidget';
 import ButtonWidget from './widgets/ButtonWidget';
+import SnakeBoardWidget from './widgets/custom/SnakeBoardWidget';
 import ContextMenu from './ContextMenu';
 import WidgetPicker from './WidgetPicker';
 import ClickCounterWidget from './widgets/ClickCounterWidget';
@@ -117,6 +118,7 @@ void (DisplayNodeValueWidget);
 void (ProgressBarWidget);
 void (PercentageDisplayWidget);
 void (LabelWidget);
+void (SnakeBoardWidget);
 
 // Hot-reload support for widget components
 let hotReloadManager: HotReloadManager | null = null;

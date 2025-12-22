@@ -18,7 +18,9 @@
     "setup:projects-default:wait": "tsx scripts/update-projects-default-launcher-with-wait.ts",
     "setup:widgets-sync": "tsx scripts/upsert-widgets-from-manifest.ts",
     "setup:editor-library-config": "tsx scripts/setup-editor-library-config.ts",
-    "setup:editor-visibility-config": "tsx scripts/setup-editor-visibility-config.ts"
+    "setup:editor-visibility-config": "tsx scripts/setup-editor-visibility-config.ts",
+    "logger": "cd _devtools/logger && node server.js",
+    "dev:all": "concurrently -n \"VITE,API,LOG\" -c \"green,blue,yellow\" \"npm run dev\" \"npm run api\" \"npm run logger\""
   },
   "dependencies": {
     "@types/crypto-js": "^4.2.2",
@@ -42,12 +44,13 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^22.19.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.1",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "jest": "^30.2.0",
     "jest-axe": "^10.0.0",
     "jest-environment-jsdom": "^30.2.0",
-    "puppeteer": "^24.31.0",
+    "puppeteer": "^24.33.0",
     "ts-jest": "^29.4.5",
     "ts-morph": "^27.0.2",
     "ts-node": "^10.9.2",

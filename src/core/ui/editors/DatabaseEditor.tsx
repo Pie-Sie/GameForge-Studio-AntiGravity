@@ -16,6 +16,7 @@ import { DataflowServiceRegistry } from '../admin/dataflow-debugging/DataflowSer
 import { DBConnectionDialog, DBConnection } from './DBConnectionDialog';
 import { EventBus } from '../../ecs/EventBus';
 import { DatabaseConfigService } from '../../services/DatabaseConfigService';
+import { DatabaseLayerPanel } from '../database/DatabaseLayerPanel';
 import './DatabaseEditor.css';
 
 // ============================================================================
@@ -70,6 +71,13 @@ const DatabaseEditor: React.FC<DatabaseEditorProps> = ({ onClose }) => {
   // DB Connection State
   const [connectedDB, setConnectedDB] = useState<DBConnection | null>(null);
   const [showConnectionDialog, setShowConnectionDialog] = useState(false);
+
+  // Left Panel disabled state
+  const [leftPanelDisabled, setLeftPanelDisabled] = useState(true);
+
+  // Data Preview State
+  const [collectionData, setCollectionData] = useState<any[]>([]);
+  const [loadingData, setLoadingData] = useState(false);
 
   // ==========================================================================
   // DEBUG TRIGGER REGISTRATION
@@ -154,6 +162,7 @@ const DatabaseEditor: React.FC<DatabaseEditorProps> = ({ onClose }) => {
   useEffect(() => {
     if (selectedCollection) {
       loadCollectionUsage(selectedCollection);
+      loadCollectionData(selectedCollection);
     }
   }, [selectedCollection]);
 
@@ -195,11 +204,44 @@ const DatabaseEditor: React.FC<DatabaseEditorProps> = ({ onClose }) => {
     if (DEBUG()) console.log('[DatabaseEditor] ✅ Collections loaded from Analyzer:', cols);
   };
 
-  const loadCollectionUsage = (collection: string) => {
+  const loadCollectionUsage = async (collection: string) => {
     if (DEBUG()) console.log('[DatabaseEditor] Loading collection usage:', collection);
-    const usage = SchemaAnalyzerService.getCollectionUsage(collection);
+
+    // 1. Try Analyzer (Static Code Analysis)
+    let usage = SchemaAnalyzerService.getCollectionUsage(collection);
+
+    // 2. Fallback: Live DB Schema (If Analyzer has no data)
+    if (!usage) {
+      if (DEBUG()) console.log('[DatabaseEditor] Analyzer has no data, fetching live schema...');
+      try {
+        // Determine field types from live DB
+        const res = await DatabaseSchemaService.getInstance().listAttributes(collection);
+        if (res.success && Array.isArray(res.data)) {
+          // Construct synthetic Usage object
+          const fieldsMap = new Map();
+
+          res.data.forEach((attr: any) => {
+            fieldsMap.set(attr.key, {
+              collection: collection,
+              field: attr.key,
+              // Empty usage lists since we don't have code references
+              creates: [], reads: [], updates: [], deletes: []
+            });
+          });
+
+          usage = {
+            collection: collection,
+            fields: fieldsMap,
+            totalNodes: 0
+          };
+        }
+      } catch (e) {
+        console.warn('[DatabaseEditor] Failed to load live schema:', e);
+      }
+    }
+
     setCollectionUsage(usage);
-    if (DEBUG()) console.log('[DatabaseEditor] ✅ Collection usage loaded:', usage);
+    if (DEBUG()) console.log('[DatabaseEditor] ✅ Collection usage set:', usage);
   };
 
   const loadFieldUsage = (collection: string, field: string) => {
@@ -207,6 +249,28 @@ const DatabaseEditor: React.FC<DatabaseEditorProps> = ({ onClose }) => {
     const usage = SchemaAnalyzerService.getFieldUsage(collection, field);
     setFieldUsage(usage);
     if (DEBUG()) console.log('[DatabaseEditor] ✅ Field usage loaded:', usage);
+  };
+
+  const loadCollectionData = async (collection: string) => {
+    if (DEBUG()) console.log('[DatabaseEditor] Loading collection data:', collection);
+    setLoadingData(true);
+    setCollectionData([]);
+
+    try {
+      const service = DatabaseSchemaService.getInstance();
+      const result = await service.listDocuments(collection, 25); // Limit to 25 rows
+
+      if (result.success && Array.isArray(result.data)) {
+        setCollectionData(result.data);
+        if (DEBUG()) console.log('[DatabaseEditor] ✅ Collection data loaded:', result.data.length, 'documents');
+      } else {
+        if (DEBUG()) console.log('[DatabaseEditor] No data or error:', result.message);
+      }
+    } catch (e) {
+      console.warn('[DatabaseEditor] Failed to load collection data:', e);
+    } finally {
+      setLoadingData(false);
+    }
   };
 
   // ==========================================================================
@@ -433,44 +497,10 @@ const DatabaseEditor: React.FC<DatabaseEditorProps> = ({ onClose }) => {
 
       {/* MAIN LAYOUT */}
       <div className="database-editor-body">
-        {/* LEFT PANEL: COLLECTIONS */}
-        <div className="database-editor-panel collections-panel">
-          <div className="panel-header">
-            <h3>Collections</h3>
-            <button className="btn-primary btn-sm" onClick={() => setShowNewCollectionDialog(true)}>
-              + Neu
-            </button>
-          </div>
-          <div className="panel-body">
-            {collections.length === 0 ? (
-              <div className="empty-state">Keine Collections gefunden</div>
-            ) : (
-              <ul className="collection-list">
-                {collections.map((collection) => (
-                  <li
-                    key={collection}
-                    className={`collection-item ${selectedCollection === collection ? 'selected' : ''
-                      }`}
-                    onClick={() => handleSelectCollection(collection)}
-                  >
-                    <span className="collection-name">{collection}</span>
-                    {selectedCollection === collection && (
-                      <button
-                        className="btn-delete-inline"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDeleteCollection(collection);
-                        }}
-                      >
-                        🗑️
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
+        {/* LEFT PANEL: COLLECTIONS (DISABLED BY DEFAULT) */}
+        {/* LEFT PANEL: LAYER PANEL (NEW) */}
+        {/* LEFT PANEL: REMOVED (Moved to Sidebar) */}
+
 
         {/* MIDDLE PANEL: SCHEMA */}
         <div className="database-editor-panel schema-panel">
@@ -606,6 +636,69 @@ const DatabaseEditor: React.FC<DatabaseEditorProps> = ({ onClose }) => {
                     </ul>
                   </div>
                 )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* DATA PREVIEW PANEL (NEW) */}
+        <div className="database-editor-panel data-preview-panel">
+          <div className="panel-header">
+            <h3>📊 Daten-Vorschau</h3>
+            {selectedCollection && (
+              <button
+                className="btn-secondary btn-sm"
+                onClick={() => loadCollectionData(selectedCollection)}
+                title="Daten neu laden"
+              >
+                🔄
+              </button>
+            )}
+          </div>
+          <div className="panel-body">
+            {!selectedCollection ? (
+              <div className="empty-state">Wählen Sie eine Collection aus</div>
+            ) : loadingData ? (
+              <div className="empty-state">Lade Daten...</div>
+            ) : collectionData.length === 0 ? (
+              <div className="empty-state">Keine Daten in dieser Collection</div>
+            ) : (
+              <div className="data-table-wrapper">
+                <table className="data-preview-table">
+                  <thead>
+                    <tr>
+                      {collectionUsage && Array.from(collectionUsage.fields.keys()).map(field => (
+                        <th key={field}>{field}</th>
+                      ))}
+                      {!collectionUsage && collectionData[0] && Object.keys(collectionData[0])
+                        .filter(k => !k.startsWith('$'))
+                        .map(key => (
+                          <th key={key}>{key}</th>
+                        ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {collectionData.map((doc, idx) => (
+                      <tr key={doc.$id || idx}>
+                        {collectionUsage && Array.from(collectionUsage.fields.keys()).map(field => (
+                          <td key={field} title={String(doc[field] ?? '')}>
+                            {doc[field] !== undefined ? String(doc[field]).substring(0, 50) : '-'}
+                          </td>
+                        ))}
+                        {!collectionUsage && Object.entries(doc)
+                          .filter(([k]) => !k.startsWith('$'))
+                          .map(([key, value]) => (
+                            <td key={key} title={String(value ?? '')}>
+                              {value !== undefined ? String(value).substring(0, 50) : '-'}
+                            </td>
+                          ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div className="data-count">
+                  {collectionData.length} Dokument{collectionData.length !== 1 ? 'e' : ''} angezeigt
+                </div>
               </div>
             )}
           </div>

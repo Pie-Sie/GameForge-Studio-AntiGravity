@@ -134,9 +134,73 @@ class DatabaseSchemaService {
     }
   }
 
+  /**
+   * Retrieves the ID of a collection by its name.
+   */
+  async getCollectionId(name: string): Promise<string | null> {
+    const config = this.validateConfig();
+    if (!config) return null;
+    return this.getCollectionIdByName(config, name);
+  }
+
+  // =========================================================================
+  // PUBLIC API: DOCUMENTS (Data Preview)
+  // =========================================================================
+
+  /**
+   * Lists documents from a collection for data preview.
+   * @param collectionName The name of the collection
+   * @param limit Maximum number of documents to return (default 25)
+   */
+  async listDocuments(collectionName: string, limit: number = 25): Promise<SchemaOperationResult> {
+    const config = this.validateConfig();
+    if (!config) return { success: false, message: 'No active DB config' };
+
+    try {
+      const colId = await this.getCollectionIdByName(config, collectionName);
+      if (!colId) return { success: false, message: `Collection '${collectionName}' not found` };
+
+      const response = await this.fetchAppwrite(
+        config, 
+        `/databases/${config.credentials.databaseId}/collections/${colId}/documents?queries[]=${encodeURIComponent(`limit(${limit})`)}`, 
+        'GET'
+      );
+
+      if (response.documents) {
+        return { success: true, data: response.documents };
+      }
+      return { success: false, message: 'Invalid response format', data: [] };
+    } catch (e: any) {
+      console.warn('[DatabaseSchemaService] listDocuments error:', e.message);
+      return { success: false, message: e.message, data: [] };
+    }
+  }
+
   // =========================================================================
   // PUBLIC API: FIELDS (Schema)
   // =========================================================================
+
+  /**
+   * Lists all attributes (fields) for a given collection.
+   */
+  async listAttributes(collectionName: string): Promise<SchemaOperationResult> {
+    const config = this.validateConfig();
+    if (!config) return { success: false, message: 'No active DB config' };
+
+    try {
+      const colId = await this.getCollectionIdByName(config, collectionName);
+      if (!colId) return { success: false, message: `Collection '${collectionName}' not found` };
+
+      const response = await this.fetchAppwrite(config, `/databases/${config.credentials.databaseId}/collections/${colId}/attributes`, 'GET');
+
+      if (response.attributes) {
+        return { success: true, data: response.attributes };
+      }
+      return { success: false, message: 'Invalid response format' };
+    } catch (e: any) {
+      return { success: false, message: e.message };
+    }
+  }
 
   async createField(collectionName: string, fieldName: string, type: string, size?: number): Promise<SchemaOperationResult> {
     const config = this.validateConfig();
@@ -193,6 +257,11 @@ class DatabaseSchemaService {
 
       // Improved Error Logging for Objects
       const errorDetails = e.response || e.message || e;
+      // Also catch explicit "Attribute already exists" message even if code isn't 409 (edge case)
+      if (typeof errorDetails === 'string' && errorDetails.includes('Attribute already exists')) {
+        return { success: true, message: 'Field already exists' };
+      }
+
       console.error(`[DatabaseSchemaService] createField failed for ${collectionName}.${fieldName}:`, JSON.stringify(errorDetails));
       return { success: false, message: e.message || JSON.stringify(e) };
     }

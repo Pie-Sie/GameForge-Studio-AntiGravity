@@ -96,6 +96,8 @@ export class DatabaseConfigService {
     if (!DatabaseConfigService.instance) {
       DatabaseConfigService.instance = new DatabaseConfigService();
     }
+    // @ts-ignore
+    if (typeof window !== 'undefined') window.GameForgeDBConfig = DatabaseConfigService.instance;
     return DatabaseConfigService.instance;
   }
 

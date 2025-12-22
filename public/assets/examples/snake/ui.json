@@ -1,0 +1,109 @@
+{
+    "root": {
+        "id": "root",
+        "type": "layout-section",
+        "config": {
+            "properties": {
+                "direction": "column",
+                "align": "center",
+                "justify": "start",
+                "gap": "1rem",
+                "padding": "2rem"
+            },
+            "styles": {
+                "sizing": {
+                    "width": "100%",
+                    "height": "100%"
+                },
+                "colors": {
+                    "backgroundColor": "#1e1e1e"
+                }
+            }
+        },
+        "children": [
+            {
+                "id": "header-label",
+                "type": "label",
+                "config": {
+                    "properties": {
+                        "text": "Snake Game",
+                        "targetElement": "div"
+                    },
+                    "styles": {
+                        "typography": {
+                            "fontSize": "32px",
+                            "fontWeight": "bold",
+                            "color": "#4CAF50"
+                        },
+                        "spacing": {
+                            "marginBottom": "1rem"
+                        }
+                    }
+                }
+            },
+            {
+                "id": "score-display",
+                "type": "display-node-value",
+                "config": {
+                    "properties": {
+                        "label": "Score",
+                        "nodeId": "get_score",
+                        "showLabel": true,
+                        "showUnit": false
+                    },
+                    "styles": {
+                        "colors": {
+                            "backgroundColor": "#333",
+                            "textColor": "#fff",
+                            "labelColor": "#aaa"
+                        },
+                        "borders": {
+                            "borderRadius": "8px",
+                            "border": "1px solid #555"
+                        },
+                        "spacing": {
+                            "padding": "1rem",
+                            "minWidth": "150px"
+                        }
+                    }
+                }
+            },
+            {
+                "id": "game-board",
+                "type": "snake-board",
+                "config": {
+                    "properties": {
+                        "gridSize": 20,
+                        "cellSize": 20,
+                        "snakeColor": "#4CAF50",
+                        "foodColor": "#FF5722",
+                        "backgroundColor": "#222"
+                    },
+                    "styles": {
+                        "borders": {
+                            "border": "4px solid #333"
+                        }
+                    }
+                }
+            },
+            {
+                "id": "footer-label",
+                "type": "label",
+                "config": {
+                    "properties": {
+                        "text": "Controls: WASD or Arrow Keys"
+                    },
+                    "styles": {
+                        "typography": {
+                            "fontSize": "14px",
+                            "color": "#888"
+                        },
+                        "spacing": {
+                            "marginTop": "1rem"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

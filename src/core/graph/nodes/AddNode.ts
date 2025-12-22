@@ -36,9 +36,9 @@ import { NodeRegistry } from '../../services/NodeRegistry';
 import { ExecutionContext, ExecutionResult } from '../IExecutable';
 
 declare global {
-  interface Window {
-    __DEBUG_NODE_ADD__?: boolean;
-  }
+    interface Window {
+        __DEBUG_NODE_ADD__?: boolean;
+    }
 }
 const DEBUG = () => window.__DEBUG_NODE_ADD__ ?? false;
 
@@ -58,14 +58,14 @@ export class AddNode extends NodeBase {
 
         this.addInput({ id: 'a_in', name: 'A', dataType: 'number' });
         this.addInput({ id: 'b_in', name: 'B', dataType: 'number' });
-        
+
         this.addOutput({ id: 'result_out', name: 'Result', dataType: 'number' });
-        
+
         // Set default values
         this.setInputValue('a_in', 0);
         this.setInputValue('b_in', 0);
     }
-    
+
     /**
      * Execute the addition operation.
      * @param inputs - Input values from connected nodes
@@ -77,23 +77,32 @@ export class AddNode extends NodeBase {
         context: ExecutionContext
     ): Promise<ExecutionResult> {
         const startTime = performance.now();
-        
+
         try {
-            // Get input values (from connections or defaults)
+            // Get input values
             const a = this.resolveInput(inputs, 'a_in', 0);
             const b = this.resolveInput(inputs, 'b_in', 0);
-            
-            // Perform calculation
-            const result = a + b;
-            
+
+            let result: any;
+
+            // Vector2D Addition Support
+            if (this.isVector(a) && this.isVector(b)) {
+                result = {
+                    x: (a as any).x + (b as any).x,
+                    y: (a as any).y + (b as any).y
+                };
+            } else {
+                // Default Number Addition
+                result = (Number(a) || 0) + (Number(b) || 0);
+            }
+
             // Store output
             this.setOutputValue('result_out', result);
-            
-            // Debug logging
+
             if (context.debug) {
-                console.log(`[AddNode][${this.id}] ${a} + ${b} = ${result}`);
+                console.log(`[AddNode][${this.id}] ${JSON.stringify(a)} + ${JSON.stringify(b)} = ${JSON.stringify(result)}`);
             }
-            
+
             return {
                 outputs: { 'result_out': result },
                 executionTimeMs: performance.now() - startTime
@@ -109,43 +118,36 @@ export class AddNode extends NodeBase {
             };
         }
     }
-    
+
+    private isVector(val: any): boolean {
+        return typeof val === 'object' && val !== null && 'x' in val && 'y' in val;
+    }
+
     /**
      * Resolve input value from connections or default.
      */
-    private resolveInput(inputs: Record<string, unknown>, portId: string, defaultValue: number): number {
-        // First check if connection provided a value
-        if (portId in inputs) {
-            const val = inputs[portId];
-            if (typeof val === 'number') return val;
-            if (typeof val === 'string') return parseFloat(val) || defaultValue;
-        }
-        // Fall back to stored input value
-        const stored = this.getInputValue(portId);
-        if (typeof stored === 'number') return stored;
-        return defaultValue;
+    private resolveInput(inputs: Record<string, unknown>, portId: string, defaultValue: number): any {
+        if (portId in inputs) return inputs[portId];
+        return this.getInputValue(portId) ?? defaultValue;
     }
 }
 
-// ============================================================================
-// NODE MANIFEST (Self-Manifest System)
-// ============================================================================
-
+// ... Manifest Update ...
 export const NODE_MANIFEST: NodeManifest = {
     type: 'AddNode',
     name: 'Add',
     category: 'Math',
-    description: 'Math node that performs addition on two number inputs.',
+    description: 'Math node that performs addition on numbers or Vector2D objects.',
     ports: {
         inputs: [
-            { id: 'a_in', name: 'A', dataType: 'number' },
-            { id: 'b_in', name: 'B', dataType: 'number' }
+            { id: 'a_in', name: 'A', dataType: 'any' },
+            { id: 'b_in', name: 'B', dataType: 'any' }
         ],
         outputs: [
-            { id: 'result_out', name: 'Result', dataType: 'number' }
+            { id: 'result_out', name: 'Result', dataType: 'any' }
         ]
     },
-    version: '1.0.0',
+    version: '1.1.0',
     author: 'GameForge Studio'
 };
 

@@ -1,5 +1,6 @@
 import { NodeManifest, NodeRegistryEntry } from '../types/SelfManifest';
 import { DataflowServiceRegistry } from '../ui/admin/dataflow-debugging/DataflowServiceRegistry';
+import { visibilityService } from './VisibilityService';
 
 /**
  * NodeRegistry
@@ -47,45 +48,58 @@ const DEBUG = () => window.__DEBUG_NODE_REGISTRY__ ?? false;
  */
 
 class NodeRegistryClass {
-    private registry: Map<string, NodeRegistryEntry> = new Map();
+  private registry: Map<string, NodeRegistryEntry> = new Map();
 
-    register(manifest: NodeManifest, nodeClass: any): void {
-        if (this.registry.has(manifest.type)) {
-            console.warn(`⚠️ Node '${manifest.type}' bereits registriert - wird überschrieben`);
-        }
-        if (DEBUG()) console.log(`[NodeRegistry] Registering node:`, { type: manifest.type, name: manifest.name, category: manifest.category });
-        this.registry.set(manifest.type, { manifest, class: nodeClass });
+  register(manifest: NodeManifest, nodeClass: any): void {
+    if (this.registry.has(manifest.type)) {
+      console.warn(`⚠️ Node '${manifest.type}' bereits registriert - wird überschrieben`);
     }
+    if (DEBUG()) console.log(`[NodeRegistry] Registering node:`, { type: manifest.type, name: manifest.name, category: manifest.category });
+    this.registry.set(manifest.type, { manifest, class: nodeClass });
+  }
 
-    get(type: string): any | undefined {
-        return this.registry.get(type)?.class;
-    }
+  get(type: string): any | undefined {
+    return this.registry.get(type)?.class;
+  }
 
-    getManifest(type: string): NodeManifest | undefined {
-        return this.registry.get(type)?.manifest;
-    }
+  getManifest(type: string): NodeManifest | undefined {
+    return this.registry.get(type)?.manifest;
+  }
 
-    getAll(): NodeRegistryEntry[] {
-        return Array.from(this.registry.values());
-    }
+  getAll(): NodeRegistryEntry[] {
+    return Array.from(this.registry.values());
+  }
 
-    getAllManifests(): NodeManifest[] {
-        return this.getAll().map(e => e.manifest);
-    }
+  getAllManifests(): NodeManifest[] {
+    return this.getAll().map(entry => entry.manifest);
+  }
 
-    has(type: string): boolean {
-        return this.registry.has(type);
-    }
 
-    unregister(type: string): void {
-        this.registry.delete(type);
-        console.log(`🗑️ Node entfernt: ${type}`);
-    }
+  /**
+   * Returns nodes filtered by the current VisibilityService context.
+   * Used by NodeSelector and other UI components.
+   */
+  getAvailableNodes(): NodeRegistryEntry[] {
+    return this.getAll().filter(entry => visibilityService.isNodeVisible(entry.manifest.type));
+  }
 
-    clear(): void {
-        this.registry.clear();
-        console.log('🗑️ Node Registry geleert');
-    }
+  getAvailableManifests(): NodeManifest[] {
+    return this.getAvailableNodes().map(e => e.manifest);
+  }
+
+  has(type: string): boolean {
+    return this.registry.has(type);
+  }
+
+  unregister(type: string): void {
+    this.registry.delete(type);
+    console.log(`🗑️ Node entfernt: ${type}`);
+  }
+
+  clear(): void {
+    this.registry.clear();
+    console.log('🗑️ Node Registry geleert');
+  }
 }
 
 export const NodeRegistry = new NodeRegistryClass();

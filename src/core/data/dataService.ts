@@ -7,6 +7,9 @@ const DB_KEY = 'gameforge-db-simulation';
 
 export const GAMEFORGE_DB_ID = 'gameforge-db'; // Die ID Ihrer Datenbank in Appwrite
 
+// Re-export Appwrite utilities for convenience
+export { ID, Query };
+
 // --- Collection IDs (müssen mit dem Schema-Skript übereinstimmen) ---
 export const COLLECTIONS = {
     PROJECTS: 'projects',
@@ -24,6 +27,8 @@ export const COLLECTIONS = {
     EDITOR_VISIBILITY_CONFIG: 'editor_visibility_config', // Task 235 - Editor per Role
     ASSET_REGISTRY: 'asset_registry', // BUG-002: Asset Registry Database Sync
     ASSETS: 'assets', // Asset Manifests für AssetManagerService
+    DROP_TABLES: 'drop_tables',
+    LAUNCHER_DROP_RULES: 'launcher_drop_rules',
     // Fügen Sie hier weitere Collection-IDs hinzu
 };
 
@@ -80,6 +85,8 @@ class DataService {
     public static getInstance(): DataService {
         if (!DataService.instance) {
             DataService.instance = new DataService();
+            // @ts-ignore
+            window.GameForgeData = DataService.instance;
         }
         return DataService.instance;
     }
@@ -180,6 +187,49 @@ class DataService {
         await this.databases.deleteDocument(dbId, COLLECTIONS[collection], id);
     }
 
+    public async clearDatabase(databaseId: string = GAMEFORGE_DB_ID, opts?: { endpoint?: string; projectId?: string; apiKey?: string }): Promise<void> {
+        const dbId = this.resolveDbId(databaseId);
+        console.log(`[DataService] 🔥 Clearning database: ${dbId}`);
+        const collectionIds = Object.values(COLLECTIONS);
+
+        // Use elevated client if apiKey provided (for debug reset)
+        const client = opts?.apiKey
+            ? (() => {
+                const c = new Client().setEndpoint(opts.endpoint || APPWRITE_ENDPOINT).setProject(opts.projectId || APPWRITE_PROJECT_ID);
+                // setKey is not typed in browser client; cast to any for debug reset use-case
+                (c as any).setKey?.(opts.apiKey);
+                return c;
+            })()
+            : this.client;
+        const db = new Databases(client);
+
+        for (const colId of collectionIds) {
+            try {
+                // Fetch all docs (up to 100 to be safe)
+                const response = await db.listDocuments(dbId, colId, [Query.limit(100)]);
+                const docs = response.documents;
+
+                if (docs.length > 0) {
+                    // Delete all (robustly)
+                    const results = await Promise.allSettled(docs.map(doc =>
+                        db.deleteDocument(dbId, colId, doc.$id)
+                    ));
+
+                    const failures = results.filter(r => r.status === 'rejected');
+                    if (failures.length > 0) {
+                        console.warn(`[DataService] Failed to delete ${failures.length} docs in ${colId}`);
+                    }
+                }
+                console.log(`[DataService] 🗑️ Cleared collection: ${colId} (${docs.length} docs)`);
+            } catch (error: any) {
+                // Ignore 404 (collection not found)
+                if (error?.code !== 404) {
+                    console.error(`[DataService] Failed to clear collection ${colId}:`, error);
+                }
+            }
+        }
+    }
+
     public async find<T>(collection: keyof typeof COLLECTIONS, queries: string[], databaseId?: string): Promise<T[]> {
         const dbId = this.resolveDbId(databaseId);
         const response = await this.databases.listDocuments(dbId, COLLECTIONS[collection], queries);
@@ -207,7 +257,11 @@ class DataService {
             return results.length > 0 ? results[0] : null;
         } catch (error: any) {
             // Collection doesn't exist yet or document not found - return null
-            if (error.code === 404) {
+            // Handle various error structures (code property or status property)
+            const errorCode = error?.code || error?.status;
+            const isNotFound = errorCode === 404 || error?.message?.includes('404') || error?.message?.includes('not found');
+            
+            if (isNotFound) {
                 // Completely silent or very low level debug, as this is expected for new users/DBs
                 // console.debug('[DataService] user_settings collection/doc missing. Using defaults.');
                 return null;
@@ -239,7 +293,10 @@ class DataService {
             }
         } catch (error: any) {
             // Collection doesn't exist - log softer and return null
-            if (error.code === 404) {
+            const errorCode = error?.code || error?.status;
+            const isNotFound = errorCode === 404 || error?.message?.includes('404') || error?.message?.includes('not found');
+            
+            if (isNotFound) {
                 console.info('[DataService] user_settings collection not found remotely. Settings not persisted.');
                 return null;
             }
@@ -294,4 +351,3 @@ class DataService {
 }
 
 export const dataService = DataService.getInstance();
-export { Query };

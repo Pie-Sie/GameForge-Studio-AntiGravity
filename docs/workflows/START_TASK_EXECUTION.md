@@ -29,7 +29,7 @@ Die ToDo.md enthält für jeden atomaren Schritt:
 
 # ARBEITSANWEISUNG
 
-- Start Nächster Task: Phase 2.3.2: Roll Drop Node
+- erkläre mir was du datuner verstehst **Task 1.5.9.5: Asset Permission Fix (BUG-011)** 
 
 
 

@@ -57,7 +57,7 @@ const NODE_DEFINITIONS: NodeDefinition[] = [
         category: 'Math',
         icon: '➗'
     },
-    
+
     // Value Nodes
     {
         type: 'SingleValueNode',
@@ -73,7 +73,7 @@ const NODE_DEFINITIONS: NodeDefinition[] = [
         category: 'Value',
         icon: '🔢'
     },
-    
+
     // Stat Nodes
     {
         type: 'GetStatNode',
@@ -96,7 +96,7 @@ const NODE_DEFINITIONS: NodeDefinition[] = [
         category: 'Stat',
         icon: '🧮'
     },
-    
+
     // Logic Nodes
     {
         type: 'IfElseNode',
@@ -112,7 +112,7 @@ const NODE_DEFINITIONS: NodeDefinition[] = [
         category: 'Logic',
         icon: '⚖️'
     },
-    
+
     // Event Nodes
     {
         type: 'OnCollisionEventNode',
@@ -128,7 +128,7 @@ const NODE_DEFINITIONS: NodeDefinition[] = [
         category: 'Event',
         icon: '⌨️'
     },
-    
+
     // Action Nodes
     {
         type: 'ModifyHealthActionNode',
@@ -151,7 +151,7 @@ const NODE_DEFINITIONS: NodeDefinition[] = [
         category: 'Action',
         icon: '💀'
     },
-    
+
     // Data Nodes
     {
         type: 'GetComponentValueNode',
@@ -177,7 +177,7 @@ const NODE_DEFINITIONS: NodeDefinition[] = [
 ];
 
 const LogicGraphNodePalette: React.FC = () => {
-    const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set(['Math', 'Value', 'Stat']));
+    const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set(['Math', 'Value', 'Stat', 'Control', 'Logic', 'Event']));
     const [searchQuery, setSearchQuery] = useState('');
     const [nodeDefinitions, setNodeDefinitions] = useState<NodeDefinition[]>(NODE_DEFINITIONS);
 
@@ -191,7 +191,7 @@ const LogicGraphNodePalette: React.FC = () => {
             category: m.category as any,
             icon: getCategoryIcon(m.category)
         }));
-        
+
         // Merge with hardcoded nodes (remove duplicates)
         const allNodes = [...NODE_DEFINITIONS];
         dynamicNodes.forEach(dn => {
@@ -199,7 +199,7 @@ const LogicGraphNodePalette: React.FC = () => {
                 allNodes.push(dn);
             }
         });
-        
+
         setNodeDefinitions(allNodes);
         // console.log('[LogicGraphNodePalette] Loaded nodes:', { total: allNodes.length, fromRegistry: dynamicNodes.length });
     }, []);
@@ -213,23 +213,24 @@ const LogicGraphNodePalette: React.FC = () => {
             'Logic': '🔀',
             'Event': '⚡',
             'Action': '🎬',
-            'Data': '💾'
+            'Data': '💾',
+            'Control': '🕹️'
         };
         return iconMap[category] || '📦';
     };
 
     // Group nodes by category
-    const nodesByCategory = nodeDefinitions.reduce((acc, node) => {
+    const nodesByCategory = nodeDefinitions.reduce((acc: Record<string, NodeDefinition[]>, node) => {
         if (!acc[node.category]) {
             acc[node.category] = [];
         }
         acc[node.category].push(node);
         return acc;
-    }, {} as Record<string, NodeDefinition[]>);
+    }, {});
 
     // Filter nodes by search query
-    const filteredNodesByCategory = Object.entries(nodesByCategory).reduce((acc, [category, nodes]) => {
-        const filtered = nodes.filter(node => 
+    const filteredNodesByCategory = Object.entries(nodesByCategory).reduce((acc: Record<string, NodeDefinition[]>, [category, nodes]) => {
+        const filtered = (nodes as NodeDefinition[]).filter(node =>
             node.displayName.toLowerCase().includes(searchQuery.toLowerCase()) ||
             node.description.toLowerCase().includes(searchQuery.toLowerCase())
         );
@@ -237,7 +238,7 @@ const LogicGraphNodePalette: React.FC = () => {
             acc[category] = filtered;
         }
         return acc;
-    }, {} as Record<string, NodeDefinition[]>);
+    }, {});
 
     const toggleCategory = (category: string) => {
         setExpandedCategories(prev => {

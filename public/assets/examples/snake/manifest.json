@@ -1,0 +1,38 @@
+{
+    "id": "snake-example",
+    "name": "Snake Game",
+    "version": "1.0.0",
+    "author": "system",
+    "description": "A classic Snake game example.",
+    "category": "game",
+    "type": "game",
+    "allowedNodes": [
+        "TimerNode",
+        "InputNode",
+        "AddNode",
+        "SubtractNode",
+        "ModNode",
+        "EqualsNode",
+        "IfElseNode",
+        "OnStartNode",
+        "GetVariableNode",
+        "SetVariableNode",
+        "ArrayUnshiftNode",
+        "ArrayPopNode",
+        "ArrayGetNode",
+        "ArraySetNode",
+        "EmitEventNode"
+    ],
+    "allowedWidgets": [
+        "layout-section",
+        "spacer",
+        "heading",
+        "label",
+        "button",
+        "snake-board",
+        "display-node-value",
+        "image",
+        "label",
+        "modal-window"
+    ]
+}

@@ -60,7 +60,10 @@ export const collections: CollectionConfig[] = [
             { key: 'category', type: 'string', size: 255, required: true },
             { key: 'functionId', type: 'string', size: 255, required: false },
             { key: 'asset', type: 'string', size: 255, required: false },
-            { key: 'config', type: 'string', size: 20000, required: false }, // Storing defaultProperties and defaultStyles as a single JSON string
+            { key: 'config', type: 'string', size: 20000, required: false }, // Legacy? Storing defaultProperties and defaultStyles
+            { key: 'properties', type: 'string', size: 20000, required: false }, // JSON string of properties
+            { key: 'styles', type: 'string', size: 20000, required: false }, // JSON string of styles
+            { key: 'metadata', type: 'string', size: 20000, required: false }, // JSON string of metadata
             // --- Presentation Metadata (Superadmin editable) ---
             { key: 'tileTitle', type: 'string', size: 255, required: false },
             { key: 'listTitle', type: 'string', size: 255, required: false },

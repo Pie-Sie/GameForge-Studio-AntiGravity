@@ -1,4 +1,3 @@
-
 import { Client, Databases, Permission, Role } from 'node-appwrite';
 import { ID } from 'node-appwrite';
 import dotenv from 'dotenv';
@@ -11,12 +10,12 @@ const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
-const client = new Client()
+export const client = new Client()
     .setEndpoint(process.env.VITE_APPWRITE_PUBLIC_ENDPOINT!)
     .setProject(process.env.VITE_APPWRITE_PROJECT_ID!)
     .setKey(process.env.VITE_APPWRITE_API_KEY!);
 
-const databases = new Databases(client);
+export const databases = new Databases(client);
 
 async function main() {
     const args = process.argv.slice(2);
@@ -48,7 +47,12 @@ async function main() {
                     description: desc, // Store the FULL JSON manifest in description
                     ownerId: 'system',
                     tags: ['custom']
-                }
+                },
+                [
+                    Permission.read(Role.any()), // Add public read permission
+                    Permission.update(Role.any()),
+                    Permission.delete(Role.any())
+                ]
             );
             console.log('✅ Asset created successfully');
         } else if (command === 'delete_asset') {
@@ -142,4 +146,6 @@ async function main() {
     }
 }
 
-main();
+if (process.argv[1] === __filename) {
+    main();
+}

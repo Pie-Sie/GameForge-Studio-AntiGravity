@@ -50,7 +50,7 @@ export interface WidgetManifest {
     id: string;
     name: string;
     description: string;
-    category: 'Layout' | 'Functional' | 'Deprecated';
+    category: 'Layout' | 'Functional' | 'Game Components' | 'Deprecated';
     properties: WidgetProperty[];
     styles?: WidgetStyles;
     version?: string;
@@ -64,13 +64,14 @@ export interface WidgetManifest {
 export interface NodePort {
     id: string;
     name: string;
-    dataType: 'flow' | 'string' | 'number' | 'boolean' | 'any' | 'entity';
+    dataType: 'flow' | 'string' | 'number' | 'boolean' | 'any' | 'entity' | 'array';
+    defaultValue?: any;
 }
 
 export interface NodeManifest {
     type: string; // Node class name (e.g., 'CalculateStatNode')
     name: string; // Display name (e.g., 'Calculate Stat')
-    category: 'Event' | 'Action' | 'Data' | 'Logic' | 'Math';
+    category: 'Event' | 'Action' | 'Data' | 'Logic' | 'Math' | 'Control' | 'Asset' | 'Drop' | 'Value';
     description: string;
     ports: {
         inputs: NodePort[];

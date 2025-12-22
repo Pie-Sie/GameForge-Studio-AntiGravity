@@ -26,10 +26,9 @@ Die ToDo.md enthält für jeden atomaren Schritt:
 ## AKTUELLER STATUS
 
 
-
 # ARBEITSANWEISUNG
 
-- Start Nächster Task: Phase 2.3.2: Roll Drop Node
+- im ui editor werden in der Library nicht mehr alle Widgets mehr angezeigt, prüfe die Dateien verändere nicht auch das aussehen soll so bleiben und aktiviere die sicht wieder
 
 
 
@@ -53,8 +52,8 @@ Die ToDo.md enthält für jeden atomaren Schritt:
 Jede deiner Antworten **MUSS** zwingend folgende Struktur am Ende haben.
 
 **WICHTIG:**
-1. **ZUERST (Text):** Gib dem User eine klare **Anleitung zur Validierung**. Was muss er klicken oder prüfen?
-2. **DANN (Codeblock):** Gib das **Ausgaben Template** aus, in dem die **Erwarteten Ergebnisse** stehen.
+1. **ZUERST (Text):** Gib das **Ausgaben Template** aus, in dem die **Erwarteten Ergebnisse** stehen.
+2. **DANN (Codeblock):** Gib dem User eine klare **Anleitung zur Validierung**. Was muss er klicken oder prüfen, nicht technisch und achte darauf das keine Redudanten Teste die du zu 100% Valdiert werden können dorch gemacht werden?
 
 🤖 OUTPUT PROTOCOL (ANTWORT-STRUKTUR)
 

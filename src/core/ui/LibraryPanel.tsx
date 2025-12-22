@@ -15,10 +15,10 @@ DataflowServiceRegistry.registerTriggerCallback('library-panel', () => {
 
 // Debug Flags für Dataflow Debugging
 declare global {
-  interface Window {
-    __DEBUG_LIBRARY_PANEL__?: boolean;
-    __TRIGGER_LIBRARY_PANEL__?: boolean;
-  }
+    interface Window {
+        __DEBUG_LIBRARY_PANEL__?: boolean;
+        __TRIGGER_LIBRARY_PANEL__?: boolean;
+    }
 }
 const DEBUG = () => window.__DEBUG_LIBRARY_PANEL__ ?? false;
 const TRIGGER = () => window.__TRIGGER_LIBRARY_PANEL__ ?? false;
@@ -32,7 +32,9 @@ import ComponentCard from './ComponentCard';
 import { EventBus } from '../ecs/EventBus';
 import { dataService } from '../data/dataService';
 import { useAuth } from '../auth/AuthContext';
-import WindowDefinitionService from '../services/WindowDefinitionService';
+import { WindowDefinitionService } from '../services/WindowDefinitionService';
+import { visibilityService } from '../services/VisibilityService';
+import WidgetManifestService from '../services/WidgetManifestService'; // Import default
 
 type MainView = 'scene' | 'ui-editor' | 'logic-graph' | 'layers' | 'windows';
 
@@ -94,18 +96,18 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
     // Dynamischer Spacer nutzt konfigurierbare Werte (siehe librarySpacingConfig.ts)
     const spacerHeight = useDynamicSpacer(contentRef, contentRef, { minPx: LIBRARY_SPACING.dynamicSpacerMinPx, bufferPx: LIBRARY_SPACING.dynamicSpacerBufferPx });
     const { user } = useAuth();
-    
+
     // Dataflow Debug: Trigger Callback Registration
     const triggerRegistered = useRef(false);
     useEffect(() => {
         if (triggerRegistered.current) return;
         triggerRegistered.current = true;
-        
+
         DataflowServiceRegistry.registerTriggerCallback('library-panel', () => {
             // Debug: Check for Heading and Image widgets
             const headingWidget = libraryItems.find(item => item.name === 'Heading');
             const imageWidget = libraryItems.find(item => item.name === 'Image');
-            
+
             console.log('[LibraryPanel] 🎯 TRIGGERED - State:', {
                 timestamp: new Date().toISOString(),
                 activeMainView,
@@ -120,27 +122,27 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                 allWidgetNames: libraryItems.filter(i => i.type === 'widget').map(i => i.name)
             });
         });
-        
+
         // Kein cleanup return - Callback bleibt registriert
     }, []);
-    
+
     // Load Saved Designs from WindowDefinitionService (categorize by displayMode)
     useEffect(() => {
         if (!projectId) {
             setCustomWidgets([]);
             return;
         }
-        
+
         const loadSavedDesigns = async () => {
             try {
                 const definitions = await WindowDefinitionService.getInstance().listFull(projectId);
-                
+
                 const savedDesignItems: ManifestItem[] = definitions.map(d => {
                     // Map displayMode to category + componentType
                     let category: string;
                     let componentType: string;
                     let description: string;
-                    
+
                     switch (d.displayMode) {
                         case 'function':
                             category = 'Funktionen (Visuale Komponenten)';
@@ -167,7 +169,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                             componentType = 'empty-function'; // Use empty-function as universal placeholder
                             description = 'Saved design (legacy)';
                     }
-                    
+
                     return {
                         id: `custom-window:${d.id}`, // Use custom-window format for drag&drop
                         name: d.name,
@@ -192,9 +194,9 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                 setCustomWidgets([]);
             }
         };
-        
+
         loadSavedDesigns();
-        
+
         // Subscribe to window:saved event for live refresh
         const eventBus = EventBus.getInstance();
         const windowSavedHandler = (payload: any) => {
@@ -208,18 +210,18 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             eventBus.unsubscribe('window:saved', windowSavedHandler);
         };
     }, [projectId]);
-    
+
     // Task 235: Category filter menu state
     const [showCategoryFilterMenu, setShowCategoryFilterMenu] = useState(false);
     const [categoryConfigs, setCategoryConfigs] = useState<Record<string, string[]>>({});
     const [configIds, setConfigIds] = useState<Record<string, string>>({}); // categoryName -> documentId
     const [menuPosition, setMenuPosition] = useState<{ top: number; left: number } | null>(null);
     const isSuperAdmin = user?.labels?.includes('superadmin');
-    
+
     // RMB Context Menu State for changing widget category
     const [contextMenuWidget, setContextMenuWidget] = useState<ManifestItem | null>(null);
     const [contextMenuPosition, setContextMenuPosition] = useState<{ top: number; left: number } | null>(null);
-    
+
     // Handle RMB on widget to show category change menu
     const handleWidgetContextMenu = (e: React.MouseEvent, item: ManifestItem) => {
         e.preventDefault();
@@ -229,21 +231,21 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
         setContextMenuWidget(item);
         setContextMenuPosition({ top: e.clientY, left: e.clientX });
     };
-    
+
     // Change widget category in database
     const handleChangWidgetCategory = async (widget: ManifestItem, newCategory: string) => {
         try {
             // Use dbId (original UUID) for database update, fallback to id
             const dbId = widget.dbId || widget.id;
-            
+
             // Update in database
             await dataService.update('WIDGETS', dbId, { category: newCategory } as any);
-            
+
             // Update local state (match by id for UI)
-            setLibraryItems(prev => prev.map(item => 
+            setLibraryItems(prev => prev.map(item =>
                 item.id === widget.id ? { ...item, category: newCategory } : item
             ));
-            
+
             console.log(`[LibraryPanel] Widget "${widget.name}" (dbId: ${dbId}) moved to category "${newCategory}"`);
             setContextMenuWidget(null);
             setContextMenuPosition(null);
@@ -252,7 +254,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             alert(`Fehler beim Ändern der Kategorie: ${err.message}`);
         }
     };
-    
+
     // Close context menu on outside click
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
@@ -267,7 +269,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [contextMenuWidget]);
-    
+
     // Task 235: Load category configs from database
     useEffect(() => {
         const loadCategoryConfigs = async () => {
@@ -292,6 +294,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
         const fetchManifests = async () => {
             try {
                 setIsLoading(true);
+
                 const [widgetData, templateData] = await Promise.all([
                     // FIX: Use uppercase constant for collection name as required by dataService.
                     dataService.getAll<any>('WIDGETS'),
@@ -300,27 +303,26 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                     // NODES removed - now in Node Panel Tab (LeftSidebar)
                 ]);
 
-                // Filter templates based on user permissions
+                // DEBUG: Log what we got from the database
                 let filteredTemplates = templateData;
-                if (user) {
-                    // FIX: Appwrite uses labels for roles, not a roles array
-                    const isSuperAdmin = user.labels?.includes('superadmin');
-                    if (!isSuperAdmin) {
-                        // Normal users only see their own templates
-                        // For now, we'll show all templates but mark admin ones
-                        // TODO: Add user ownership field to templates
-                        filteredTemplates = templateData.map(template => ({
-                            ...template,
-                            isAdminTemplate: false // Placeholder - will be determined by ownership
-                        }));
-                    } else {
-                        // Superadmin sees all templates with admin attribution
-                        filteredTemplates = templateData.map(template => ({
-                            ...template,
-                            isAdminTemplate: true // All templates are admin templates for superadmin
-                        }));
-                    }
+
+                // FIX: Appwrite uses labels for roles, not a roles array
+                if (!isSuperAdmin) {
+                    // Normal users only see their own templates
+                    // For now, we'll show all templates but mark admin ones
+                    // TODO: Add user ownership field to templates
+                    filteredTemplates = templateData.map((template: any) => ({
+                        ...template,
+                        isAdminTemplate: false // Placeholder - will be determined by ownership
+                    }));
+                } else {
+                    // Superadmin sees all templates with admin attribution
+                    filteredTemplates = templateData.map((template: any) => ({
+                        ...template,
+                        isAdminTemplate: true // All templates are admin templates for superadmin
+                    }));
                 }
+
 
                 const processedTemplates: ManifestItem[] = filteredTemplates.map((t: any) => ({
                     ...t,
@@ -367,8 +369,28 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                     if (!mappedId && !deprecatedWidgetNames.includes(w.name)) {
                         console.warn(`[LibraryPanel] Widget name not mapped: "${w.name}" (UUID: ${w.id})`);
                     }
+
+                    // Unpack config if present (backward compatibility)
+                    let unpackProps: any = {};
+                    if (w.config) {
+                        try {
+                            const parsed = JSON.parse(w.config);
+                            unpackProps = parsed; // Contains properties, styles, metadata
+                        } catch (e) {
+                            console.warn('[LibraryPanel] Failed to parse config for widget:', w.name);
+                        }
+                    }
+
                     return {
                         ...w,
+                        // Restore unpacked values if needed by UI/Inspector
+                        // metadata is in ManifestItem interface, so we should restore it
+                        metadata: unpackProps.metadata || w.metadata,
+                        // properties/styles are not in ManifestItem but might be used by consumers
+                        // casting to any. We restore them just in case.
+                        properties: unpackProps.properties || w.properties,
+                        styles: unpackProps.styles || w.styles,
+
                         id: mappedId || w.id, // Map name to componentType, fallback to UUID
                         dbId: w.id, // Store original DB UUID for category updates
                         type: 'widget' as 'widget',
@@ -386,7 +408,6 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
 
                 // Optionally expose System UI items for Superadmin
                 // FIX: Appwrite uses labels for roles, not a roles array
-                const isSuperAdmin = !!user?.labels?.includes('superadmin');
                 const systemItems: ManifestItem[] = isSuperAdmin ? [
                     { id: 'system-window-frame', name: 'System Window Frame', description: 'Base window skeleton (header/content/footer).', category: 'Funktionen (Steuerung)', type: 'widget' },
                     { id: 'system-modal', name: 'System Modal', description: 'Full-screen modal overlay + centered panel.', category: 'Funktionen (Steuerung)', type: 'widget' },
@@ -407,7 +428,34 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                 // Filter out deprecated EmptyWindow/EmptyPopup widgets that may still exist in database
                 // These widgets are legacy and should not appear in the library panel
                 const deprecatedWidgetNamesFilter = ['Empty Window', 'Empty Popup'];
-                const filteredUnique = uniqueById.filter(item => !deprecatedWidgetNamesFilter.includes(item.name));
+                let filteredUnique = uniqueById.filter(item => !deprecatedWidgetNamesFilter.includes(item.name));
+
+                // ---------------------------------------------------------
+                // PHASE 1.5.12: APPLY VISIBILITY RESTRICTIONS
+                // Only apply for non-admin users. SuperAdmin/Admin always see everything.
+                // ---------------------------------------------------------
+                const userRole = user?.labels?.includes('superadmin') ? 'superadmin'
+                    : user?.labels?.includes('admin') ? 'admin'
+                        : 'user';
+
+                // SuperAdmin and Admin see everything - skip visibility filtering
+                if (userRole !== 'superadmin' && userRole !== 'admin' && visibilityService) {
+                    filteredUnique = filteredUnique.filter(item => {
+                        if (item.type === 'widget') {
+                            // Check widget visibility
+                            return visibilityService.isWidgetVisible(item.id);
+                        } else {
+                            // Templates are generally visible if they passed the DB query role check,
+                            // but we could apply additional logic here if needed.
+                            // For now, allow all templates that reached this point.
+                            return true;
+                        }
+                    });
+                    console.log(`[LibraryPanel] 🔒 Applied User Restrictions. Items remaining: ${filteredUnique.length}`);
+                } else {
+                    console.log(`[LibraryPanel] ✅ ${userRole} - Showing all ${filteredUnique.length} items (no restrictions)`);
+                }
+                // ---------------------------------------------------------
 
                 setLibraryItems(filteredUnique);
                 setError(null);
@@ -437,13 +485,13 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             EventBus.getInstance().unsubscribe('ui-widget:selected', handleDeselect);
         };
     }, [selectedItemId]);
-    
+
     const handleSelectItem = (item: ManifestItem) => {
         const wasSelected = selectedItemId === item.id;
         const newSelectedId = wasSelected ? null : item.id;
-        
+
         setSelectedItemId(newSelectedId);
-        
+
         // Publish events AFTER setState to avoid render-phase updates
         if (newSelectedId) {
             if (item.type === 'template') {
@@ -460,7 +508,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
     const handleCategoryChange = async (widgetId: string, newCategory: string) => {
         try {
             // Update local state immediately for responsive UI
-            setLibraryItems(prevItems => prevItems.map(item => 
+            setLibraryItems(prevItems => prevItems.map(item =>
                 item.id === widgetId ? { ...item, category: newCategory } : item
             ));
 
@@ -476,7 +524,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             // Revert local state on error
             const item = libraryItems.find(i => i.id === widgetId);
             if (item) {
-                setLibraryItems(prevItems => prevItems.map(i => 
+                setLibraryItems(prevItems => prevItems.map(i =>
                     i.id === widgetId ? { ...i, category: item.category } : i
                 ));
             }
@@ -494,11 +542,11 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
         // Publish event to create a new window design with this widget
         EventBus.getInstance().publish('window:create-design', widgetId);
     };
-    
+
     // Task 235: Toggle central category filter menu
     const toggleCategoryFilterMenu = (event: React.MouseEvent) => {
         event.stopPropagation();
-        
+
         if (showCategoryFilterMenu) {
             setShowCategoryFilterMenu(false);
             setMenuPosition(null);
@@ -512,21 +560,25 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             setShowCategoryFilterMenu(true);
         }
     };
-    
+
     // Task 235: Toggle editor visibility for category
     const toggleEditorVisibility = async (category: string, editor: MainView) => {
-        const currentVisibility = categoryConfigs[category] || ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
+        const configValue = categoryConfigs[category];
+        // FIX: Treat empty arrays as "all editors visible"
+        const currentVisibility = (configValue && configValue.length > 0)
+            ? configValue
+            : ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
         const newVisibility = currentVisibility.includes(editor)
             ? currentVisibility.filter(e => e !== editor)
             : [...currentVisibility, editor];
-        
+
         // Optimistic update
         const previousConfig = categoryConfigs[category];
         setCategoryConfigs(prev => ({ ...prev, [category]: newVisibility }));
-        
+
         try {
             const existingConfigId = configIds[category];
-            
+
             if (existingConfigId) {
                 // Update existing config (no GET needed, we have the ID)
                 await dataService.update('EDITOR_LIBRARY_CONFIG', existingConfigId, {
@@ -574,25 +626,30 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
 
     const filteredItems = useMemo(() => {
         if (!searchTerm) return visibleItems;
-        return visibleItems.filter(item => 
-            item.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+        return visibleItems.filter(item =>
+            item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             item.category.toLowerCase().includes(searchTerm.toLowerCase())
         );
     }, [visibleItems, searchTerm]);
 
     const groupedItems = useMemo(() => {
         const hasConfigs = Object.keys(categoryConfigs).length > 0;
-        
+
         // Task 235: Filter categories based on active editor
         // FIX: Show ALL items if categoryConfigs not yet loaded (empty object)
-        const filteredByEditor = hasConfigs 
+        // FIX2: Also handle empty arrays - treat them as "show in all editors"
+        const filteredByEditor = hasConfigs
             ? filteredItems.filter(item => {
                 const category = item.category || 'Uncategorized';
-                const visibleEditors = categoryConfigs[category] || ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
+                const configValue = categoryConfigs[category];
+                // FIX: If config exists but is empty array, treat as "all editors visible"
+                const visibleEditors = (configValue && configValue.length > 0)
+                    ? configValue
+                    : ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
                 return visibleEditors.includes(activeMainView);
             })
             : filteredItems; // Show all items until configs load
-        
+
         const grouped = filteredByEditor.reduce((acc, item) => {
             const category = item.category || 'Uncategorized';
             if (!acc[category]) {
@@ -601,7 +658,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             acc[category].push(item);
             return acc;
         }, {} as Record<string, ManifestItem[]>);
-        
+
         return grouped;
     }, [filteredItems, categoryConfigs, activeMainView]);
 
@@ -609,14 +666,14 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
         // Always show all predefined categories, even if empty
         const existingCategories = [...new Set(libraryItems.filter(item => item.type === 'widget').map(w => w.category || 'Uncategorized'))];
         const allCats: string[] = [...LIBRARY_CATEGORIES];
-        
+
         // Add any additional categories that aren't in the predefined list
         existingCategories.forEach((cat: string) => {
             if (!allCats.includes(cat)) {
                 allCats.push(cat);
             }
         });
-        
+
         return allCats;
     }, [libraryItems]);
 
@@ -639,11 +696,11 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
     useEffect(() => {
         localStorage.setItem('library:viewMode', viewMode);
     }, [viewMode]);
-    
+
     // Task 235: Close category filter menu on outside click
     useEffect(() => {
         if (!showCategoryFilterMenu) return;
-        
+
         const handleClickOutside = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
             // Check if click is on checkbox or label inside menu
@@ -657,12 +714,12 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                 setMenuPosition(null);
             }
         };
-        
+
         // Use timeout to allow checkbox onChange to complete first
         const timer = setTimeout(() => {
             document.addEventListener('click', handleClickOutside);
         }, 0);
-        
+
         return () => {
             clearTimeout(timer);
             document.removeEventListener('click', handleClickOutside);
@@ -699,14 +756,16 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             <div id="library-panel" data-debug-id="DEBUG_LIBRARY_PANEL" ref={panelRef} style={styles.panelContainer}>
                 <div id="library-header" data-debug-id="DEBUG_LIBRARY_HEADER" style={styles.searchContainer}>
                     {isSuperAdmin && (
-                        <button
-                            style={styles.categoryFilterButton}
-                            onClick={toggleCategoryFilterMenu}
-                            title="Category Visibility Settings"
-                            data-category-menu
-                        >
-                            ⋮
-                        </button>
+                        <>
+                            <button
+                                style={styles.categoryFilterButton}
+                                onClick={toggleCategoryFilterMenu}
+                                title="Category Visibility Settings"
+                                data-category-menu
+                            >
+                                ⋮
+                            </button>
+                        </>
                     )}
                     <input
                         type="text"
@@ -739,7 +798,11 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                     {!isLoading && !error && allCategories.map(category => {
                         const items = (groupedItems[category] || []) as ManifestItem[];
                         const isExpanded = !!expandedCategories[category];
-                        const visibleEditors = categoryConfigs[category] || ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
+                        const configValue = categoryConfigs[category];
+                        // FIX: Treat empty arrays as "show in all editors"
+                        const visibleEditors = (configValue && configValue.length > 0)
+                            ? configValue
+                            : ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
                         const isVisibleInEditor = visibleEditors.includes(activeMainView);
                         if (!isVisibleInEditor) return null;
                         if (items.length === 0) return null;
@@ -752,14 +815,14 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                                 {isExpanded && (
                                     <div style={viewMode === 'grid' ? styles.grid : styles.list}>
                                         {items.map(item => (
-                                            <div 
-                                                key={item.id} 
+                                            <div
+                                                key={item.id}
                                                 onContextMenu={(e) => handleWidgetContextMenu(e, item)}
                                                 style={{ display: 'contents' }}
                                             >
-                                                <ComponentCard 
+                                                <ComponentCard
                                                     templateId={item.id}
-                                                    name={item.name} 
+                                                    name={item.name}
                                                     description={item.description}
                                                     isSelected={selectedItemId === item.id}
                                                     onClick={() => handleSelectItem(item)}
@@ -787,7 +850,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
             </div>
             {/* Task 235: Simple category filter menu for current editor only */}
             {showCategoryFilterMenu && menuPosition && createPortal(
-                <div 
+                <div
                     style={{
                         ...styles.categoryDropdown,
                         position: 'fixed',
@@ -795,22 +858,26 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                         left: menuPosition.left,
                         maxHeight: '400px',
                         overflowY: 'hidden'
-                    }} 
+                    }}
                     data-category-menu
                 >
                     <div style={styles.dropdownHeader}>
-                        Kategorien im {activeMainView === 'scene' ? 'Scene Editor' : 
-                                      activeMainView === 'ui-editor' ? 'UI Editor' :
-                                      activeMainView === 'logic-graph' ? 'Logic Graph' :
-                                      activeMainView === 'layers' ? 'Layers' : 'Windows Editor'}:
+                        Kategorien im {activeMainView === 'scene' ? 'Scene Editor' :
+                            activeMainView === 'ui-editor' ? 'UI Editor' :
+                                activeMainView === 'logic-graph' ? 'Logic Graph' :
+                                    activeMainView === 'layers' ? 'Layers' : 'Windows Editor'}:
                     </div>
                     {allCategories.map(category => {
-                        const visibleEditors = categoryConfigs[category] || ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
+                        const configVal = categoryConfigs[category];
+                        // FIX: Treat empty arrays as "all editors visible"
+                        const visibleEditors = (configVal && configVal.length > 0)
+                            ? configVal
+                            : ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
                         const isVisible = visibleEditors.includes(activeMainView);
-                        
+
                         return (
                             <label key={category} style={styles.categoryCheckboxLabel} data-category-menu>
-                                <input 
+                                <input
                                     type="checkbox"
                                     checked={isVisible}
                                     onChange={(e) => {
@@ -828,11 +895,11 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                 </div>,
                 document.body
             )}
-            
+
             {/* RMB Context Menu for Widget Category Change (SuperAdmin only) */}
             {/* Design: Exakt wie Logic Graph Context Menu (button-style items) */}
             {contextMenuWidget && contextMenuPosition && isSuperAdmin && createPortal(
-                <div 
+                <div
                     data-widget-context-menu
                     style={{
                         ...styles.contextMenu,
@@ -847,7 +914,7 @@ const LibraryPanel: React.FC<LibraryPanelProps> = ({ activeMainView, projectId }
                         Kategorie ändern: {contextMenuWidget.name}
                     </div>
                     {LIBRARY_CATEGORIES.map(cat => (
-                        <button 
+                        <button
                             key={cat}
                             style={{
                                 ...styles.contextMenuItem,

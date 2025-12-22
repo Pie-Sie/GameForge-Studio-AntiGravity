@@ -13,10 +13,10 @@
 export interface DropEntry {
   /** Unique item ID */
   itemId: string;
-  
+
   /** Chance weight (0.0-1.0) */
   chance: number;
-  
+
   /** Quantity range for this item */
   quantity: {
     min: number;
@@ -25,10 +25,10 @@ export interface DropEntry {
 
   /** Optional: Item rarity label */
   rarity?: string;
-  
+
   /** Optional: Cross-mod drop target */
   targetModId?: string;
-  
+
   /** Optional: Additional conditions */
   conditions?: Record<string, unknown>;
 }
@@ -40,34 +40,37 @@ export interface DropEntry {
 export interface DropTableDocument {
   /** Appwrite document ID */
   $id: string;
-  
+
+  /** Mapped ID (GameForge DataService) */
+  id: string;
+
   /** Unique table ID */
   tableId: string;
-  
+
   /** Display name */
   name: string;
-  
+
   /** Mod ID that owns this table */
   modId: string;
-  
+
   /** What triggers this drop table */
   triggerType: 'task_complete' | 'achievement' | 'manual' | 'event';
-  
+
   /** Optional: Condition for trigger (JSON) */
   triggerCondition?: string;
-  
+
   /** Array of drop entries (stored as JSON string) */
   entries: string;
-  
+
   /** Is this table active? */
   isActive: boolean;
-  
+
   /** Priority for multiple drops (1-100) */
   priority?: number;
-  
+
   /** Creation timestamp */
   createdAt: string;
-  
+
   /** Last update timestamp */
   updatedAt: string;
 }
@@ -80,31 +83,31 @@ export interface DropTableDocument {
 export interface LauncherDropRuleDocument {
   /** Appwrite document ID */
   $id: string;
-  
+
   /** Unique rule ID */
   ruleId: string;
-  
+
   /** Source mod ID */
   sourceModId: string;
-  
+
   /** Target mod ID */
   targetModId: string;
-  
+
   /** Event that triggers this rule */
   eventType: 'task_complete' | 'achievement_unlock' | 'level_up' | 'custom';
-  
+
   /** Reference to drop table ID */
   dropTableId?: string;
-  
+
   /** Type of reward to give */
   rewardType?: 'xp' | 'item' | 'currency' | 'cosmetic';
-  
+
   /** Reward configuration (JSON) */
   rewardConfig?: string;
-  
+
   /** Is this rule enabled? */
   isEnabled: boolean;
-  
+
   /** Creation timestamp */
   createdAt: string;
 }
@@ -115,7 +118,7 @@ export interface LauncherDropRuleDocument {
 export interface DropResult {
   /** Was the roll successful? */
   success: boolean;
-  
+
   /** Unique drop execution identifier */
   dropId: string;
 
@@ -125,7 +128,7 @@ export interface DropResult {
     quantity: number;
     rarity?: string;
   }>;
-  
+
   /** Target mod that should receive the rewards */
   targetModId: string;
 
@@ -140,40 +143,40 @@ export interface DropResult {
 export interface AchievementDefinitionDocument {
   /** Appwrite document ID */
   $id: string;
-  
+
   /** Unique achievement ID */
   achievementId: string;
-  
+
   /** Mod ID that defines this achievement */
   modId: string;
-  
+
   /** Display name */
   name: string;
-  
+
   /** Description */
   description?: string;
-  
+
   /** Icon URL */
   iconUrl?: string;
-  
+
   /** Category for grouping */
   category?: string;
-  
+
   /** Type of condition to unlock */
   conditionType: 'reach_level' | 'complete_tasks' | 'collect_items' | 'custom';
-  
+
   /** Condition configuration (JSON) */
   conditionConfig: string;
-  
+
   /** Reward configuration (JSON) */
   rewardConfig?: string;
-  
+
   /** Hidden from user view until unlocked */
   isHidden?: boolean;
-  
+
   /** Sort order in lists */
   sortOrder?: number;
-  
+
   /** Creation timestamp */
   createdAt: string;
 }
@@ -186,28 +189,28 @@ export interface AchievementDefinitionDocument {
 export interface UserAchievementDocument {
   /** Appwrite document ID */
   $id: string;
-  
+
   /** User ID */
   userId: string;
-  
+
   /** Achievement ID */
   achievementId: string;
-  
+
   /** Progress percentage (0-100) */
   progress: number;
-  
+
   /** Has user unlocked this? */
   isUnlocked: boolean;
-  
+
   /** When was it unlocked */
   unlockedAt?: string;
-  
+
   /** User already notified? */
   notified?: boolean;
-  
+
   /** Creation timestamp */
   createdAt: string;
-  
+
   /** Last update timestamp */
   updatedAt: string;
 }
@@ -220,34 +223,34 @@ export interface UserAchievementDocument {
 export interface UserProgressionDocument {
   /** Appwrite document ID */
   $id: string;
-  
+
   /** User ID */
   userId: string;
-  
+
   /** Mod ID */
   modId: string;
-  
+
   /** Current XP */
   xp: number;
-  
+
   /** Current level */
   level: number;
-  
+
   /** XP needed to reach next level */
   xpToNextLevel: number;
-  
+
   /** Total XP ever earned */
   totalXpEarned: number;
-  
+
   /** Prestige/reset level (optional) */
   prestigeLevel?: number;
-  
+
   /** Titles earned (JSON array) */
   titles?: string;
-  
+
   /** Creation timestamp */
   createdAt: string;
-  
+
   /** Last update timestamp */
   updatedAt: string;
 }
@@ -258,16 +261,16 @@ export interface UserProgressionDocument {
 export interface DropEvent {
   /** Event type that triggered the drop */
   eventType: 'task_complete' | 'achievement' | 'manual' | 'event';
-  
+
   /** Source mod ID */
   sourceModId: string;
-  
+
   /** Target mod ID (optional, for cross-mod drops) */
   targetModId?: string;
-  
+
   /** Drop table ID to use */
   dropTableId?: string;
-  
+
   /** Additional context data */
   context: Record<string, any>;
 }
@@ -278,26 +281,26 @@ export interface DropEvent {
 export interface PendingDrop {
   /** Unique drop ID */
   dropId: string;
-  
+
   /** User who earned this drop */
   userId: string;
-  
+
   /** Items to give */
   items: Array<{
     itemId: string;
     quantity: number;
     rarity?: string;
   }>;
-  
+
   /** Source mod */
   sourceModId: string;
-  
+
   /** Target mod (where to deliver) */
   targetModId: string;
-  
+
   /** When was it created */
   createdAt: string;
-  
+
   /** When does it expire (optional) */
   expiresAt?: string;
 }
@@ -308,7 +311,7 @@ export interface PendingDrop {
 export interface ClaimedDrop extends PendingDrop {
   /** When was it claimed */
   claimedAt: string;
-  
+
   /** Status of the claim */
   status: 'claimed' | 'expired' | 'failed';
 }

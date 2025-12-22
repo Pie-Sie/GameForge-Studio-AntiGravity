@@ -1,0 +1,26 @@
+{
+    "id": "pong-example",
+    "name": "Pong Classic",
+    "version": "1.0.0",
+    "author": "system",
+    "description": "A classic Pong game example.",
+    "category": "game",
+    "type": "game",
+    "allowedNodes": [
+        "TimerNode",
+        "InputNode",
+        "AddNode",
+        "SubtractNode",
+        "ModNode",
+        "EqualsNode",
+        "IfElseNode"
+    ],
+    "allowedWidgets": [
+        "player1-score",
+        "player2-score",
+        "pong-board",
+        "player1-paddle",
+        "player2-paddle",
+        "ball"
+    ]
+}

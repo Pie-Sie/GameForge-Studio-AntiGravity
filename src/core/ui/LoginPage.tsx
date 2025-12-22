@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useAuth } from '../auth/AuthContext';
-import { AssetManagerService } from '../services/AssetManagerService'; // Add import
-import { ProjectManager } from '../project/ProjectManager'; // Add import
-
-import { databaseConfigService } from '../services/DatabaseConfigService';
+import { AssetManagerService } from '../services/AssetManagerService';
+import { ProjectManager } from '../project/ProjectManager';
+import { databaseConfigService, DatabaseConfigService } from '../services/DatabaseConfigService';
+import { dataService } from '../data/dataService';
+import { EventBus } from '../ecs/EventBus';
 
 const LoginPage: React.FC = () => {
     const [email, setEmail] = useState('');
@@ -43,6 +44,27 @@ const LoginPage: React.FC = () => {
             console.log('[LoginPage] Logging in as Template Admin...');
             await login('template-admin@gameforge.com', 'template_admin_password');
 
+            // 2b. CRITICAL: Wipe the Database Content before resetting config
+            // The user wants "Reset DB" to actually delete remote data
+            console.log('[LoginPage] 🔥 Wiping Database Content...');
+            const activeConfig = databaseConfigService.getActiveConfig();
+            // Prefer active config, else fallback to built-in Dev Appwrite 1 preset with API key for full wipe
+            const devPreset = DatabaseConfigService.getDevPresets().find(p => p.name === 'Dev Appwrite 1');
+            const apiKey = devPreset?.config.credentials?.apiKey;
+            const endpoint = devPreset?.config.credentials?.endpoint;
+            const projectId = devPreset?.config.credentials?.projectId;
+            const dbIdFromPreset = devPreset?.config.credentials?.databaseId;
+
+            if (activeConfig && activeConfig.credentials.databaseId) {
+                await dataService.clearDatabase(activeConfig.credentials.databaseId, { apiKey, endpoint, projectId });
+            } else if (dbIdFromPreset) {
+                console.log('[LoginPage] No active config found, wiping preset Dev Appwrite 1 db...');
+                await dataService.clearDatabase(dbIdFromPreset, { apiKey, endpoint, projectId });
+            } else {
+                console.log('[LoginPage] No active config or preset DB found, wiping default gameforge-db...');
+                await dataService.clearDatabase('gameforge-db', { apiKey, endpoint, projectId });
+            }
+
             // 3. NOW reset everything with the correct user context
             console.log('[LoginPage] 🧹 Resetting Database Config...');
             await databaseConfigService.resetActiveConfig();
@@ -54,32 +76,44 @@ const LoginPage: React.FC = () => {
                 key.includes('db_config') ||
                 key.includes('loaded_assets') ||
                 key.includes('loaded-assets') ||
-                key.startsWith('gameforge:')
+                key.includes('project') ||
+                key.includes('asset') ||
+                key.includes('config') ||
+                key.startsWith('gameforge:') ||
+                key.startsWith('project_') ||
+                key.startsWith('template_')
             );
             keysToRemove.forEach(key => {
                 console.log(`[LoginPage] 🗑️ Clearing localStorage: ${key}`);
                 localStorage.removeItem(key);
             });
 
+            // Also clear SessionStorage completely
+            sessionStorage.clear();
+            console.log('[LoginPage] 🗑️ Cleared sessionStorage completely');
+
             // 5. Reset In-Memory Managers AFTER login (with correct user scope)
             console.log('[LoginPage] 🧹 Resetting AssetManager and ProjectManager...');
             AssetManagerService.getInstance().reset();
             ProjectManager.getInstance().reset();
 
+            // 5b. CRITICAL: Publish reset event so MainApplication re-inits ProjectManager
+            EventBus.getInstance().publish('asset:reset', { source: 'debug-login' });
+
             // 6. IMPORTANT: Set the flag AFTER a small delay to ensure state is propagated
-            // This allows React to process the login state change first
             setTimeout(() => {
                 console.log('[LoginPage] 🐞 Setting post-reset flag for UI refresh');
                 window.__DEBUG_FORCE_RESET = true; // Re-set for MainApp to catch
-                // Trigger re-render of any open dialogs
-                AssetManagerService.getInstance().reset(); // Extra reset after React cycle
+                AssetManagerService.getInstance().reset(); // Extra reset
+                // Publish reset event again to ensure MainApp catches it
+                EventBus.getInstance().publish('asset:reset', { source: 'debug-login-delayed' });
             }, 100);
 
-            console.log('[LoginPage] 🐞 Debug Login Complete');
+            console.log('[LoginPage] 🐞 Debug Login Complete - User should see MainApplication now');
 
         } catch (e: any) {
-            console.error('[LoginPage] Debug Login Failed:', e);
-            alert('Debug Login Failed: ' + e.message);
+            console.warn('[LoginPage] Debug Login (non-critical error):', e.message);
+            // Silent fail - debug login continues anyway since login already succeeded
         }
     };
 

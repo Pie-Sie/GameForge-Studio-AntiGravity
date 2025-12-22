@@ -4,10 +4,10 @@
  * DEBUG-PFLICHT-BLOCK
  */
 declare global {
-  interface Window {
-    __DEBUG_WIDGET_MANIFEST__?: boolean;
-    __TRIGGER_WIDGET_MANIFEST__?: boolean;
-  }
+    interface Window {
+        __DEBUG_WIDGET_MANIFEST__?: boolean;
+        __TRIGGER_WIDGET_MANIFEST__?: boolean;
+    }
 }
 const DEBUG = () => window.__DEBUG_WIDGET_MANIFEST__ ?? false;
 
@@ -49,6 +49,7 @@ const DEBUG = () => window.__DEBUG_WIDGET_MANIFEST__ ?? false;
  */
 
 import { DataflowServiceRegistry } from '../ui/admin/dataflow-debugging/DataflowServiceRegistry';
+import { visibilityService } from './VisibilityService';
 
 export interface WidgetProperty {
     name: string;
@@ -320,11 +321,11 @@ class WidgetManifestService {
                     category: 'widgets',
                     properties: [
                         { name: 'text', type: 'string', label: 'Text', defaultValue: 'Label', description: 'Text content. Supports mini-markup: **bold**, *italic*, x^2^, H~2~O.' },
-                        { 
-                            name: 'targetElement', 
-                            type: 'select', 
-                            label: 'Element Type', 
-                            defaultValue: 'div', 
+                        {
+                            name: 'targetElement',
+                            type: 'select',
+                            label: 'Element Type',
+                            defaultValue: 'div',
                             options: ['div', 'span'],
                             optionLabels: ['Block Mode (div - solid outline)', 'Inline Mode (span - dashed outline)'],
                             description: 'Rendering mode. Block (div) = full width, Inline (span) = text width. Visual indicator: solid outline = block, dashed outline = inline.'
@@ -360,7 +361,16 @@ class WidgetManifestService {
     }
 
     public getWidgetsByCategory(category: string): WidgetDefinition[] {
-        return this.manifest.widgets.filter(w => w.category === category);
+        return this.getAvailableWidgets().filter(w => w.category === category);
+    }
+
+    /**
+     * Returns all widgets filtered by the current VisibilityService context.
+     */
+    public getAvailableWidgets(): WidgetDefinition[] {
+        // Import locally to avoid circular dependency issues if any (though Service pattern usually handles this)
+        // const { visibilityService } = require('./VisibilityService');
+        return this.manifest.widgets.filter(w => visibilityService.isWidgetVisible(w.id));
     }
 }
 

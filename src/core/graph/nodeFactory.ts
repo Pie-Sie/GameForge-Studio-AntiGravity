@@ -34,7 +34,31 @@ import { CalculateStatNode } from './nodes/CalculateStatNode';
 import { CreateDropTableNode } from './nodes/drop/CreateDropTableNode';
 import { RollDropNode } from './nodes/drop/RollDropNode';
 import { SendRewardToLauncherNode } from './nodes/drop/SendRewardToLauncherNode';
+
+import { VariableNode } from './nodes/asset/VariableNode';
+import { DateNode } from './nodes/asset/DateNode';
+import { TimeNode } from './nodes/asset/TimeNode';
+import { SubtractNode } from './nodes/math/SubtractNode';
+import { MultiplyNode } from './nodes/math/MultiplyNode';
+import { DivideNode } from './nodes/math/DivideNode';
+import { ModuloNode } from './nodes/math/ModuloNode';
+import { RandomNode } from './nodes/math/RandomNode';
+import { FloorNode } from './nodes/math/FloorNode';
+import { EqualsNode } from './nodes/logic/EqualsNode';
+import { GreaterNode } from './nodes/logic/GreaterNode';
+import { LessNode } from './nodes/logic/LessNode';
+import { AndNode } from './nodes/logic/AndNode';
+import { OrNode } from './nodes/logic/OrNode';
+import { NotNode } from './nodes/logic/NotNode';
+import { SetVariableNode } from './nodes/data/SetVariableNode';
+import { GetVariableNode } from './nodes/data/GetVariableNode';
+import { ArrayNode } from './nodes/data/ArrayNode';
+import { TimerNode } from './nodes/control/TimerNode';
+import { LoopNode } from './nodes/control/LoopNode';
+import { InputNode } from './nodes/control/InputNode';
+import './nodes/index'; // Ensure all nodes register themselves with NodeRegistry
 import { DataflowServiceRegistry } from '../ui/admin/dataflow-debugging/DataflowServiceRegistry';
+import { NodeRegistry } from '../services/NodeRegistry';
 
 declare global {
   interface Window {
@@ -76,6 +100,35 @@ nodeRegistry.set('CalculateStatNode', CalculateStatNode);
 nodeRegistry.set('CreateDropTableNode', CreateDropTableNode);
 nodeRegistry.set('RollDropNode', RollDropNode);
 nodeRegistry.set('SendRewardToLauncherNode', SendRewardToLauncherNode);
+nodeRegistry.set('VariableNode', VariableNode);
+nodeRegistry.set('DateNode', DateNode);
+nodeRegistry.set('TimeNode', TimeNode);
+
+// Math
+nodeRegistry.set('SubtractNode', SubtractNode);
+nodeRegistry.set('MultiplyNode', MultiplyNode);
+nodeRegistry.set('DivideNode', DivideNode);
+nodeRegistry.set('ModuloNode', ModuloNode);
+nodeRegistry.set('RandomNode', RandomNode);
+nodeRegistry.set('FloorNode', FloorNode);
+
+// Logic
+nodeRegistry.set('EqualsNode', EqualsNode);
+nodeRegistry.set('GreaterNode', GreaterNode);
+nodeRegistry.set('LessNode', LessNode);
+nodeRegistry.set('AndNode', AndNode);
+nodeRegistry.set('OrNode', OrNode);
+nodeRegistry.set('NotNode', NotNode);
+
+// Data
+nodeRegistry.set('SetVariableNode', SetVariableNode);
+nodeRegistry.set('GetVariableNode', GetVariableNode);
+nodeRegistry.set('ArrayNode', ArrayNode);
+
+// Control
+nodeRegistry.set('TimerNode', TimerNode);
+nodeRegistry.set('LoopNode', LoopNode);
+nodeRegistry.set('InputNode', InputNode);
 
 
 /**
@@ -86,16 +139,23 @@ nodeRegistry.set('SendRewardToLauncherNode', SendRewardToLauncherNode);
  * @returns {NodeBase | undefined} An instance of the requested node, or undefined if the type is not registered.
  */
 export function createNode(type: string, x: number, y: number): NodeBase | undefined {
-    if (DEBUG()) console.log('[nodeFactory] Creating node:', { type, x, y });
-    
-    const NodeClass = nodeRegistry.get(type);
-    if (!NodeClass) {
-        console.warn(`[nodeFactory] Node type "${type}" not found in registry.`);
-        return undefined;
-    }
-    
-    const nodeInstance = new NodeClass(x, y);
-    if (DEBUG()) console.log('[nodeFactory] Node created:', { type, nodeId: nodeInstance.id });
-    
-    return nodeInstance;
+  if (DEBUG()) console.log('[nodeFactory] Creating node:', { type, x, y });
+
+  let NodeClass = nodeRegistry.get(type);
+
+  // Fallback: Check global NodeRegistry (Single Source of Truth)
+  if (!NodeClass) {
+    if (DEBUG()) console.log(`[nodeFactory] Type "${type}" not in local map, checking NodeRegistry...`);
+    NodeClass = NodeRegistry.get(type);
+  }
+
+  if (!NodeClass) {
+    console.warn(`[nodeFactory] Node type "${type}" not found in registry (Local or Global).`);
+    return undefined;
+  }
+
+  const nodeInstance = new NodeClass(x, y);
+  if (DEBUG()) console.log('[nodeFactory] Node created:', { type, nodeId: nodeInstance.id });
+
+  return nodeInstance;
 }

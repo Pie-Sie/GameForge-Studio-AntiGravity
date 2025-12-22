@@ -1,0 +1,32 @@
+{
+    "id": "tetris-example",
+    "name": "Tetris Clone",
+    "version": "1.0.0",
+    "author": "system",
+    "description": "A classic Tetris clone example.",
+    "category": "game",
+    "type": "game",
+    "allowedNodes": [
+        "TimerNode",
+        "InputNode",
+        "AddNode",
+        "SubtractNode",
+        "ModNode",
+        "EqualsNode",
+        "IfElseNode",
+        "ArrayGetNode",
+        "ArraySetNode"
+    ],
+    "allowedWidgets": [
+        "layout-section",
+        "spacer",
+        "heading",
+        "label",
+        "button",
+        "image",
+        "score-label",
+        "level-label",
+        "tetris-board",
+        "next-piece-preview"
+    ]
+}

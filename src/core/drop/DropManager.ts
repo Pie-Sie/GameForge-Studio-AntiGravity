@@ -29,10 +29,9 @@
  * @date 2025-12-06
  */
 
-import { Client, Databases } from 'appwrite';
-import { APPWRITE_ENDPOINT, APPWRITE_PROJECT_ID } from '../config/appwrite';
 import { DataflowServiceRegistry } from '../ui/admin/dataflow-debugging/DataflowServiceRegistry';
 import { DropTableDocument, DropEntry, DropResult } from '../types/drop.types';
+import { ID, Query, dataService } from '../data/dataService'; // Use centralized dataService
 import {
   DropRollCompletedPayload,
   DropRollRequestedPayload,
@@ -40,13 +39,8 @@ import {
   publishDropRollRequested,
 } from '../services/drop/DropEvents';
 
-// Appwrite client setup
-const client = new Client()
-  .setEndpoint(APPWRITE_ENDPOINT)
-  .setProject(APPWRITE_PROJECT_ID);
-
-const databases = new Databases(client);
-const DATABASE_ID = 'gameforge-db';
+// Database ID handled by DataService
+// const DATABASE_ID = 'gameforge-db'; // Removed, handled by DataService
 
 // ============================================================================
 // DEBUG-PFLICHT-BLOCK
@@ -147,18 +141,109 @@ export class DropManager {
     }
 
     try {
-      // Load from database
-      const response = await databases.getDocument(DATABASE_ID, 'drop_tables', tableId);
-      const table = response as unknown as DropTableDocument;
+      // Load from database via DataService
+      const table = await dataService.getById<DropTableDocument>('DROP_TABLES', tableId);
 
       // Cache it
-      this.tableCache.set(tableId, table);
+      if (table) {
+        this.tableCache.set(tableId, table);
+      }
 
       if (DEBUG()) console.log(`[${this.SERVICE_ID}] ✓ Loaded from DB and cached`);
       return table;
     } catch (error) {
       console.error(`[${this.SERVICE_ID}] ✗ Failed to load table ${tableId}:`, error);
       return null;
+    }
+  }
+
+  /**
+   * List all drop tables
+   */
+  public async listDropTables(): Promise<DropTableDocument[]> {
+    if (DEBUG()) console.log(`[${this.SERVICE_ID}] Listing all drop tables...`);
+
+    try {
+      const tables = await dataService.getAll<DropTableDocument>('DROP_TABLES');
+
+      // Update cache
+      tables.forEach(table => {
+        this.tableCache.set(table.tableId, table);
+      });
+
+      return tables;
+    } catch (error) {
+      console.error(`[${this.SERVICE_ID}] ✗ Failed to list tables:`, error);
+      return [];
+    }
+  }
+
+  /**
+   * Create a new drop table
+   */
+  public async createDropTable(table: Partial<DropTableDocument>): Promise<DropTableDocument | null> {
+    if (DEBUG()) console.log(`[${this.SERVICE_ID}] Creating table:`, table);
+
+    try {
+      const docId = table.tableId || ID.unique();
+      const payload = {
+        ...table,
+        tableId: docId,
+        updatedAt: new Date().toISOString(),
+        createdAt: table.createdAt || new Date().toISOString(),
+        id: docId
+      };
+
+      const newTable = await dataService.create<DropTableDocument>('DROP_TABLES', payload);
+
+      if (newTable) {
+        this.tableCache.set(newTable.tableId, newTable);
+      }
+      return newTable;
+    } catch (error) {
+      console.error(`[${this.SERVICE_ID}] ✗ Failed to create table:`, error);
+      return null;
+    }
+  }
+
+  /**
+   * Update an existing drop table
+   */
+  public async updateDropTable(tableId: string, updates: Partial<DropTableDocument>): Promise<DropTableDocument | null> {
+    if (DEBUG()) console.log(`[${this.SERVICE_ID}] Updating table: ${tableId}`, updates);
+
+    try {
+      const payload = {
+        ...updates,
+        updatedAt: new Date().toISOString(),
+        id: tableId
+      };
+
+      const updatedTable = await dataService.update<DropTableDocument>('DROP_TABLES', tableId, payload);
+
+      if (updatedTable) {
+        this.tableCache.set(tableId, updatedTable);
+      }
+      return updatedTable;
+    } catch (error) {
+      console.error(`[${this.SERVICE_ID}] ✗ Failed to update table ${tableId}:`, error);
+      return null;
+    }
+  }
+
+  /**
+   * Delete a drop table
+   */
+  public async deleteDropTable(tableId: string): Promise<boolean> {
+    if (DEBUG()) console.log(`[${this.SERVICE_ID}] Deleting table: ${tableId}`);
+
+    try {
+      await dataService.delete('DROP_TABLES', tableId);
+      this.tableCache.delete(tableId);
+      return true;
+    } catch (error) {
+      console.error(`[${this.SERVICE_ID}] ✗ Failed to delete table ${tableId}:`, error);
+      return false;
     }
   }
 
@@ -219,7 +304,7 @@ export class DropManager {
     // Calculate quantity
     const quantity = Math.floor(
       Math.random() * (selectedEntry.quantity.max - selectedEntry.quantity.min + 1) +
-        selectedEntry.quantity.min
+      selectedEntry.quantity.min
     );
 
     const result: DropResult = {
@@ -354,6 +439,7 @@ export class DropManager {
     // Create a test drop table in cache (not in DB)
     const testTable: DropTableDocument = {
       $id: 'test-drop-table-001',
+      id: 'test-drop-table-001',
       tableId: 'test-drop-table-001',
       name: 'Test Drop Table',
       modId: 'test-mod',
@@ -406,3 +492,6 @@ export class DropManager {
 
 // Export singleton instance
 export const dropManager = DropManager.getInstance();
+
+// Expose to window for E2E and Debugging
+(window as any).GameForgeDropManager = dropManager;

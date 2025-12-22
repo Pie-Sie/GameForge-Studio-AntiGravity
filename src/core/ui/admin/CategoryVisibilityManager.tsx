@@ -48,7 +48,11 @@ const CategoryVisibilityManager: React.FC = () => {
     };
 
     const toggleEditorVisibility = async (category: string, editor: EditorContext) => {
-        const currentVisibility = categoryConfigs[category] || ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
+        const configValue = categoryConfigs[category];
+        // FIX: Treat empty arrays as "all editors visible"
+        const currentVisibility = (configValue && configValue.length > 0) 
+            ? configValue 
+            : ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
         const newVisibility = currentVisibility.includes(editor)
             ? currentVisibility.filter(e => e !== editor)
             : [...currentVisibility, editor];
@@ -107,7 +111,11 @@ const CategoryVisibilityManager: React.FC = () => {
 
             <div style={styles.grid}>
                 {LIBRARY_CATEGORIES.map(category => {
-                    const visibleEditors = categoryConfigs[category] || ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
+                    const configVal = categoryConfigs[category];
+                    // FIX: Treat empty arrays as "all editors visible"
+                    const visibleEditors = (configVal && configVal.length > 0) 
+                        ? configVal 
+                        : ['scene', 'ui-editor', 'logic-graph', 'layers', 'windows'];
                     
                     return (
                         <div key={category} style={styles.categoryCard}>

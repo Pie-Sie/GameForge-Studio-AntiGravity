@@ -67,20 +67,17 @@ export const DatabaseWizard: React.FC<DatabaseWizardProps> = ({ isOpen, onClose 
     setIsTesting(true);
     setTestResult(null);
     try {
-      // DUPLICATE CHECK BEFORE TESTING
+      // DUPLICATE CHECK BEFORE TESTING - nur Warnung, kein Blocker
       const allConfigs = databaseConfigService.getAllConfigs();
       const duplicate = allConfigs.find(c =>
         c.type === config.type &&
         c.credentials.endpoint === config.credentials?.endpoint &&
-        c.credentials.projectId === config.credentials?.projectId
+        c.credentials.databaseId === config.credentials?.databaseId
       );
 
       if (duplicate) {
-        if (window.confirm(`⚠️ Database already configured as "${duplicate.name}".\n\nUnknown User: "${duplicate.id}"\n\nDo you want to switch to the existing configuration instead?`)) {
-          await databaseConfigService.setActiveConfig(duplicate.id);
-          onClose();
-          return;
-        }
+        // Show warning but continue with test (not blocking)
+        console.warn(`⚠️ WARNUNG: Diese Datenbank ist bereits als "${duplicate.name}" konfiguriert!`);
       }
 
       // Enforce required config structure for test
@@ -88,7 +85,17 @@ export const DatabaseWizard: React.FC<DatabaseWizardProps> = ({ isOpen, onClose 
       if (!configToTest.name) configToTest.name = "Test Config";
 
       const result = await databaseConfigService.testConnection(configToTest);
-      setTestResult(result);
+      
+      // Combine warning with test result if duplicate exists
+      if (duplicate && result.success) {
+        setTestResult({
+          success: true,
+          message: `⚠️ WARNUNG: Diese Datenbank ist bereits als "${duplicate.name}" konfiguriert!\n\nWenn Sie ein anderes Asset mit derselben Datenbank verwenden, können Konflikte entstehen (doppelte IDs, überschriebene Daten).\n\nBitte verwenden Sie für jedes Asset eine separate Datenbank.\n\n✅ Test erfolgreich - Sie können fortfahren.`
+        });
+      } else {
+        setTestResult(result);
+      }
+      
       if (result.success) {
         setTimeout(() => setStep(4), 1000); // Auto-advance on success
       }
@@ -99,9 +106,11 @@ export const DatabaseWizard: React.FC<DatabaseWizardProps> = ({ isOpen, onClose 
     }
   };
 
+  const [errorPopup, setErrorPopup] = useState<string | null>(null);
+
   const handleSave = async () => {
     if (!config.name) {
-      alert("Please enter a name for this database configuration.");
+      setErrorPopup("Bitte geben Sie einen Namen für diese Datenbank-Konfiguration ein.");
       return;
     }
 
@@ -426,7 +435,7 @@ export const DatabaseWizard: React.FC<DatabaseWizardProps> = ({ isOpen, onClose 
             margin-top: 20px; padding: 15px; border-radius: 6px; text-align: left; width: 100%;
         }
         .status-message.success { background: rgba(76, 175, 80, 0.2); color: #81c784; border: 1px solid #2e7d32; }
-        .status-message.error { background: rgba(244, 67, 54, 0.2); color: #e57373; border: 1px solid #c62828; }
+        .status-message.error { background: rgba(244, 67, 54, 0.2); color: #e57373; border: 1px solid #c62828; white-space: pre-wrap; }
         
         .summary-box {
             background: #252526; padding: 15px; border-radius: 6px; margin-bottom: 20px;
@@ -435,7 +444,30 @@ export const DatabaseWizard: React.FC<DatabaseWizardProps> = ({ isOpen, onClose 
         .valid-badge { color: #81c784; margin-top: 5px; font-weight: bold; }
         
         .form-checkbox { display: flex; align-items: center; gap: 10px; color: #ddd; }
+        
+        .error-popup-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 30000;
+        }
+        .error-popup {
+            background: #2a2a2a; border: 1px solid #c62828; border-radius: 8px; padding: 20px; max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .error-popup h4 { margin: 0 0 10px 0; color: #e57373; }
+        .error-popup p { color: #ddd; margin: 0 0 15px 0; }
+        .error-popup button { background: #c62828; color: white; border: none; padding: 8px 20px; border-radius: 4px; cursor: pointer; }
       `}</style>
+      
+      {/* Error Popup */}
+      {errorPopup && (
+        <div className="error-popup-overlay" onClick={() => setErrorPopup(null)}>
+          <div className="error-popup" onClick={e => e.stopPropagation()}>
+            <h4>⚠️ Hinweis</h4>
+            <p>{errorPopup}</p>
+            <button onClick={() => setErrorPopup(null)}>OK</button>
+          </div>
+        </div>
+      )}
     </div>,
     document.body
   );

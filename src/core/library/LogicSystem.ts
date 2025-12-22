@@ -46,9 +46,9 @@ import { Graph } from '../graph/Graph';
  */
 
 declare global {
-  interface Window {
-    __DEBUG_LIBRARY_SYSTEM_LOGIC__?: boolean;
-  }
+    interface Window {
+        __DEBUG_LIBRARY_SYSTEM_LOGIC__?: boolean;
+    }
 }
 
 const DEBUG = () => window.__DEBUG_LIBRARY_SYSTEM_LOGIC__ ?? false;
@@ -82,8 +82,13 @@ export class LogicSystem extends SystemBase {
     private subscribeToEvents(): void {
         const eventBus = EventBus.getInstance();
         eventBus.subscribe('collision:detected', this.handleCollision);
+        eventBus.subscribe('game:start', this.handleGameStart);
         // Future subscriptions (e.g., for key presses) will go here.
     }
+
+    private handleGameStart = (): void => {
+        this.interpreter.executeEvent('OnStart', {});
+    };
 
     /**
      * The update method is empty as this system is purely event-driven.

@@ -1,0 +1,80 @@
+{
+    "nodes": [
+        {
+            "id": "game-timer",
+            "type": "TimerNode",
+            "position": {
+                "x": 100,
+                "y": 100
+            },
+            "properties": {
+                "interval": 1000
+            }
+        },
+        {
+            "id": "input-controls",
+            "type": "InputNode",
+            "position": {
+                "x": 100,
+                "y": 300
+            },
+            "properties": {
+                "context": "gameplay"
+            }
+        },
+        {
+            "id": "gravity-logic",
+            "type": "AddNode",
+            "position": {
+                "x": 400,
+                "y": 150
+            },
+            "properties": {
+                "value": 1
+            }
+        },
+        {
+            "id": "movement-logic",
+            "type": "AddNode",
+            "position": {
+                "x": 400,
+                "y": 300
+            },
+            "properties": {}
+        },
+        {
+            "id": "collision-check",
+            "type": "IfElseNode",
+            "position": {
+                "x": 700,
+                "y": 200
+            },
+            "properties": {}
+        },
+        {
+            "id": "clear-lines",
+            "type": "ArraySetNode",
+            "position": {
+                "x": 900,
+                "y": 200
+            },
+            "properties": {}
+        }
+    ],
+    "connections": [
+        {
+            "id": "conn-tick",
+            "source": "game-timer",
+            "sourceHandle": "tick",
+            "target": "gravity-logic",
+            "targetHandle": "trigger"
+        },
+        {
+            "id": "conn-input",
+            "source": "input-controls",
+            "sourceHandle": "action",
+            "target": "movement-logic",
+            "targetHandle": "trigger"
+        }
+    ]
+}

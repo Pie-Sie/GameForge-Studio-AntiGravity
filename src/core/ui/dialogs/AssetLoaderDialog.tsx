@@ -87,13 +87,21 @@ interface AssetLoaderDialogProps {
     enforceSelection?: boolean;
     devPresets?: DevDatabasePreset[];
     onLogout?: () => void;
+    onProjectLoaded?: (projectData: {
+        projectId: string;
+        projectName: string;
+        isLive: boolean;
+        uiState: any[];
+        windowDesigns: Record<string, any>;
+        activeLayoutKey: string;
+    }) => void;
 }
 
 type LoadingState = 'idle' | 'loading' | 'success' | 'error';
 
 const CATEGORIES_STORAGE_KEY = 'gameforge_asset_categories';
 
-export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, onClose, userRole, enforceSelection = false, devPresets = DatabaseConfigService.getDevPresets(), onLogout }) => {
+export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, onClose, userRole, enforceSelection = false, devPresets = DatabaseConfigService.getDevPresets(), onLogout, onProjectLoaded }) => {
     // ============================================
     // STATE MANAGEMENT
     // ============================================
@@ -114,6 +122,7 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
     const [loadedAssetIds, setLoadedAssetIds] = useState<string[]>([]);
     const [isDatabaseWizardOpen, setIsDatabaseWizardOpen] = useState<boolean>(false);
     const [pendingAssetLoad, setPendingAssetLoad] = useState<string | null>(null);
+    const [uiReady, setUiReady] = useState<boolean>(false); // NEW: Track UI readiness
 
     // ============================================
     // DATAFLOW DEBUG REGISTRATION
@@ -128,7 +137,8 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                 selectedAsset: selectedAsset?.id || null,
                 loadingState,
                 userRole,
-                searchQuery
+                searchQuery,
+                assetsMinimal: assets.map(a => `${a.id} (${a.name}) [${a.category}]`)
             });
         });
     }, [isOpen, assets, filteredAssets, selectedCategory, selectedAsset, loadingState, userRole, searchQuery]);
@@ -143,6 +153,89 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
     const [isPresetPromptOpen, setIsPresetPromptOpen] = useState(false);
     const [presetNameInput, setPresetNameInput] = useState('');
     const [activeConfigForPreset, setActiveConfigForPreset] = useState<any>(null);
+
+    // Instantiation Progress State
+    const [progressModalOpen, setProgressModalOpen] = useState(false);
+    const [progressData, setProgressData] = useState({ stage: 'INIT', message: 'Starting...', percent: 0 });
+
+    // Wait until ProjectManager.init(world, graph) has run (App mount).
+    // Uses ProjectManager internal promise (no timeout) to avoid race conditions.
+    async function waitForProjectManagerInit() {
+        const pm = (await import('../../project/ProjectManager')).ProjectManager.getInstance();
+        await pm.waitUntilInitialized();
+    }
+
+    // NEW: UI Readiness Check - polls until UI has fully rendered
+    function startUiReadinessCheck(projectId: string) {
+        console.log('[AssetLoaderDialog] Starting UI readiness check for project:', projectId);
+
+        let attempts = 0;
+        const maxAttempts = 60; // 60 * 500ms = 30 seconds max
+
+        const checkInterval = setInterval(() => {
+            attempts++;
+
+            // Check if MainApplication has loaded the project UI
+            // We can check if the project state is set and widgets are loaded
+            const hasProjectState = document.querySelector('[data-project-loaded="true"]') !== null;
+
+            if (hasProjectState || attempts >= maxAttempts) {
+                clearInterval(checkInterval);
+
+                if (hasProjectState) {
+                    console.log('[AssetLoaderDialog] ✅ UI is ready after', attempts * 0.5, 'seconds');
+                    setUiReady(true);
+                    EventBus.getInstance().publish('ui:ready', { projectId });
+                } else {
+                    console.warn('[AssetLoaderDialog] ⚠️ UI readiness check timed out after 30s');
+                    setUiReady(true); // Allow closing anyway
+                }
+            } else {
+                console.log('[AssetLoaderDialog] Checking UI readiness... attempt', attempts);
+            }
+        }, 500);
+    }
+
+    // NEW: Rollback/Cancel handler - deletes the created project
+    async function handleCancelInstantiation() {
+        if (!confirm('⚠️ Möchten Sie die Projekt-Erstellung wirklich abbrechen?\n\nDas erstellte Projekt wird gelöscht.')) {
+            return;
+        }
+
+        console.log('[AssetLoaderDialog] User cancelled instantiation. Rolling back...');
+
+        // Get the created project ID from progressData or state
+        // For now, just close and reset
+        setProgressModalOpen(false);
+        setUiReady(false);
+        setPendingAssetLoad(null);
+        setProgressData({ stage: 'INIT', message: 'Cancelled', percent: 0 });
+
+        // TODO: Actually delete the created project from database
+        // This would require tracking the created projectId
+    }
+
+    useEffect(() => {
+        const unsubscribe = EventBus.getInstance().subscribe('instantiation:progress', (data: any) => {
+            console.log('[AssetLoaderDialog] Progress update:', data);
+            setProgressData(data);
+            // BUGFIX: Modal schließt NICHT mehr automatisch!
+            // User muss manuell "Schließen" klicken nachdem UI ready ist
+            // Bei ERROR bleibt Modal offen damit User Fehlermeldung liest
+            setProgressModalOpen(true);
+        });
+
+        // NEW: Listen for UI ready event from MainApplication
+        const unsubscribeUiReady = EventBus.getInstance().subscribe('ui:ready', () => {
+            console.log('[AssetLoaderDialog] UI is ready!');
+            setUiReady(true);
+        });
+
+        return () => {
+            if (typeof unsubscribe === 'function') unsubscribe();
+            if (typeof unsubscribeUiReady === 'function') unsubscribeUiReady();
+        };
+    }, []);
 
     // ============================================
     // EFFECT: HANDLE WIZARD COMPLETION
@@ -179,40 +272,123 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
         }
 
         if (activeConfigForPreset) {
+            // AUTO-INSTANTIATE PREP
+            const timestamp = new Date().toLocaleTimeString().replace(/:/g, '-');
+            const projectName = `${pendingAssetLoad} Project (${timestamp})`;
+
             databaseConfigService.saveAsDevPreset(activeConfigForPreset, presetNameInput)
-                .then(() => {
+                .then(async () => {
                     console.log('[AssetLoaderDialog] Preset saved successfully.');
 
-                    // AUTO-INSTANTIATE
-                    const timestamp = new Date().toLocaleTimeString().replace(/:/g, '-');
-                    const projectName = `${pendingAssetLoad} Project (${timestamp})`;
-                    console.log('[AssetLoaderDialog] Auto-instantiating project:', projectName);
+                    // CRITICAL: Activate the config BEFORE instantiation so it uses the right DB!
+                    await databaseConfigService.setActiveConfig(activeConfigForPreset.id);
+                    console.log('[AssetLoaderDialog] Config activated:', activeConfigForPreset.name);
 
-                    return assetInstantiationService.createInstanceFromTemplate(pendingAssetLoad, projectName);
+                    console.log('[AssetLoaderDialog] Auto-instantiating project:', presetNameInput);
+                    console.log(`[VALIDATION_PROOF] WebApp Requesting Instantiation -> Template: ${pendingAssetLoad}, Name: "${presetNameInput}"`);
+
+                    return assetInstantiationService.createInstanceFromTemplate(pendingAssetLoad, presetNameInput);
                 })
                 .then((newProjectId) => {
-                    setIsPresetPromptOpen(false); // Close Modal
+                    // BUGFIX: Progress Event für UI-Loading Phase
+                    // COMPLETE wurde von AssetInstantiationService gesendet, jetzt kommt UI_LOADING
+                    EventBus.getInstance().publish('instantiation:progress', {
+                        stage: 'UI_LOADING',
+                        message: 'Lade Projekt in die UI...',
+                        percent: 85
+                    });
+
                     if (newProjectId) {
+                        setPendingAssetLoad(null); // Clear pending state
                         console.log('[AssetLoaderDialog] Instantiation successful. Loading project into app...');
 
-                        // FIX: Load the PROJECT, not just the Asset. 
-                        // The asset is the template, the project is the instance we just made.
-                        const { ProjectManager } = require('../../../project/ProjectManager');
-                        const projManager = ProjectManager.getInstance();
+                        return Promise.all([
+                            import('../../project/ProjectManager'),
+                            import('../../data/dataService')
+                        ]).then(async ([{ ProjectManager }, { dataService, Query }]) => {
 
-                        projManager.loadProject(newProjectId).then(() => {
-                            console.log('[AssetLoaderDialog] Project loaded:', newProjectId);
-                            // Also load the asset (template) to ensure NodeRegistry has types (Backwards combat)
-                            // This is redundant but safe for now.
-                            return handleLoadAsset(pendingAssetLoad!);
+                            // 1. Name already set during instantiation (presetNameInput)
+                            const projManager = ProjectManager.getInstance();
+                            await waitForProjectManagerInit();
+                            return projManager.loadProject(newProjectId);
+                        }).then(async (loaded: any) => {
+                            console.log('[AssetLoaderDialog] Project loaded:', newProjectId, loaded);
+                            setIsPresetPromptOpen(false); // Close Setup Modal NOW
+
+                            // CRITICAL: Notify global system via EventBus
+                            // FORCE projectName from input to avoid race conditions/stale DB reads
+                            EventBus.getInstance().publish('project:loaded', {
+                                projectId: newProjectId,
+                                ...loaded,
+                                projectName: presetNameInput
+                            });
+
+                            // CRITICAL: Notify parent component about loaded project
+                            if (onProjectLoaded) {
+                                onProjectLoaded({
+                                    projectId: newProjectId,
+                                    projectName: presetNameInput, // FORCE NAME
+                                    isLive: loaded.isLive,
+                                    uiState: loaded.uiState || [],
+                                    windowDesigns: loaded.windowDesigns || {},
+                                    activeLayoutKey: loaded.activeLayoutKey
+                                });
+                            }
+
+                            // Emit event for TemplateManager to refresh (BUG #4 FIX)
+                            EventBus.getInstance().publish('project:created', {
+                                projectId: newProjectId,
+                                projectName: loaded.projectName
+                            });
+                            console.log('[AssetLoaderDialog] 📢 Event published: project:created');
+
+                            // UI_RENDERING Stage - zeigt dem User dass UI jetzt gerendert wird
+                            EventBus.getInstance().publish('instantiation:progress', {
+                                stage: 'UI_RENDERING',
+                                message: 'UI wird vorbereitet... Bitte warten.',
+                                percent: 95
+                            });
+
+                            // BUGFIX: Warte kurz damit React Zeit hat zu rendern
+                            await new Promise(resolve => setTimeout(resolve, 2000));
+
+                            // BUGFIX: Sende FINAL_COMPLETE - Modal bleibt offen!
+                            // Modal schließt erst wenn User auf "Schließen" klickt
+                            // Der Button ist erst aktiv wenn ui:ready Event empfangen wird
+                            EventBus.getInstance().publish('instantiation:progress', {
+                                stage: 'FINAL_COMPLETE',
+                                message: 'Warte auf UI... Bitte "Schließen" klicken wenn bereit.',
+                                percent: 100
+                            });
+                            console.log('[AssetLoaderDialog] 📢 FINAL_COMPLETE Progress Event gesendet');
+                            console.log('[AssetLoaderDialog] ⏳ Warte auf ui:ready Event von MainApplication...');
+
+                            // KEIN Auto-Close mehr! User muss manuell schließen.
+                            // Der "Schließen" Button ist nur aktiv wenn uiReady === true
+
+                            return Promise.resolve();
                         }).catch((err: any) => {
                             console.error("Failed to load project into ProjectManager:", err);
+                            // BUGFIX: Bei Fehler ERROR Event senden
+                            EventBus.getInstance().publish('instantiation:progress', {
+                                stage: 'ERROR',
+                                message: `UI-Laden fehlgeschlagen: ${err?.message || 'Unknown error'}`,
+                                percent: 100
+                            });
+                            throw new Error(`ProjectManager.loadProject failed: ${err?.message || 'Unknown error'}`);
                         });
 
                     } else {
                         console.error("Failed to instantiate project.");
+                        // BUGFIX: Bei Fehler ERROR Event senden
+                        EventBus.getInstance().publish('instantiation:progress', {
+                            stage: 'ERROR',
+                            message: 'Projekt-Instanziierung fehlgeschlagen',
+                            percent: 100
+                        });
                         alert("Fehler bei der Projekt-Instanziierung.");
                         setPendingAssetLoad(null);
+                        throw new Error("Failed to instantiate project - newProjectId is null");
                     }
                 })
                 .catch(e => {
@@ -221,6 +397,7 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                     setIsPresetPromptOpen(false);
                     setPendingAssetLoad(null);
                 });
+
         }
     };
 
@@ -285,10 +462,12 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
             setLoadingState('success');
             setLoadingAssetId(null);
 
-            // Auto-close dialog after successful load
+            // BUGFIX: Do NOT auto-close! Wait for Progress Modal to complete
+            // The user must click "Schließen" button in Progress Modal
             setTimeout(() => {
                 setLoadingState('idle');
-                onClose(); // Close dialog automatically
+                // onClose(); // REMOVED - Auto-close removed!
+                console.log('[AssetLoaderDialog] Asset loaded - waiting for Progress Modal completion');
             }, 1500);
         };
 
@@ -338,11 +517,17 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
 
         const handleEscape = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
+                // BUGFIX: Always allow escape with confirm
                 if (enforceSelection && userRole === 'template-admin' && loadedAssetIds.length === 0) {
-                    console.log('[AssetLoaderDialog] 🛡️ Escape Blocked: Selection Enforced for Template Admin');
                     e.preventDefault();
                     e.stopPropagation();
-                    setErrorMessage('BITTE WÄHLE EIN ASSET (Pflichtfeld)');
+                    if (confirm('⚠️ Du hast noch kein Asset ausgewählt.\n\nMöchtest du wirklich abbrechen?')) {
+                        if (onLogout) {
+                            onLogout();
+                        } else {
+                            onClose();
+                        }
+                    }
                     return;
                 }
                 onClose();
@@ -357,7 +542,7 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
         }
 
         return () => window.removeEventListener('keydown', handleEscape, { capture: true });
-    }, [enforceSelection, isOpen, userRole, loadedAssetIds.length, onClose]);
+    }, [enforceSelection, isOpen, userRole, loadedAssetIds.length, onClose, onLogout]);
 
     // Enforce selection hint for template admins
     useEffect(() => {
@@ -368,9 +553,16 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
 
     // Guard closing when selection is enforced for template-admins
     const handleCloseDialog = () => {
+        // BUGFIX: Don't block close, show confirm instead
         if (enforceSelection && userRole === 'template-admin' && loadedAssetIds.length === 0) {
-            console.log('[AssetLoaderDialog] 🛡️ Close Blocked: Selection Enforced (Template Admin)');
-            setErrorMessage('BITTE WÄHLE EIN ASSET (Pflichtfeld)');
+            console.log('[AssetLoaderDialog] Close attempt with enforceSelection');
+            if (confirm('⚠️ Du hast noch kein Asset ausgewählt.\n\nMöchtest du wirklich abbrechen?')) {
+                if (onLogout) {
+                    onLogout();
+                } else {
+                    onClose();
+                }
+            }
             return;
         }
         onClose();
@@ -386,7 +578,13 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
             setErrorMessage('');
 
             const assetService = AssetManagerService.getInstance();
-            const availableAssets = await assetService.getAvailableAssets();
+            let availableAssets = await assetService.getAvailableAssets();
+
+            // FIX: Template Admins never "load" assets in the engine sense.
+            // Hide the loaded status to prevent confusion.
+            if (userRole === 'template-admin') {
+                availableAssets = availableAssets.map(a => ({ ...a, isLoaded: false }));
+            }
 
             setAssets(availableAssets);
             setFilteredAssets(availableAssets);
@@ -408,13 +606,24 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                 console.log('[AssetLoaderDialog] Loading asset:', assetId);
             }
 
-            // AUTO-WIZARD CHECK (Template Admin)
+            // AUTO-WIZARD CHECK (Template Admin Only)
+            // SuperAdmin loads "raw" assets directly from file/DB without instantiation
             if (userRole === 'template-admin') {
                 const activeConfig = databaseConfigService.getActiveConfig();
+
+                // CRITICAL: Always capture the asset we want to instantiate
+                setPendingAssetLoad(assetId);
+
                 if (!activeConfig) {
                     console.log('[AssetLoaderDialog] No active DB config. Opening Wizard...');
-                    setPendingAssetLoad(assetId);
                     setIsDatabaseWizardOpen(true);
+                    return;
+                } else {
+                    // FIX: Even if config exists, we must prompt for the new project name!
+                    console.log('[AssetLoaderDialog] Active config found. Prompting for Instantiation Name...');
+                    setActiveConfigForPreset(activeConfig);
+                    setPresetNameInput(activeConfig.name || "Appwrite-Project");
+                    setIsPresetPromptOpen(true);
                     return;
                 }
             }
@@ -565,11 +774,16 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
     // ============================================
     return (
         <div className="dialog-overlay" onClick={(e) => {
-            // BLOCK overlay click for Template Admin without loaded asset
+            // BUGFIX: Always allow closing via confirm dialog
             if (enforceSelection && userRole === 'template-admin' && loadedAssetIds.length === 0) {
                 e.stopPropagation();
-                console.log('[AssetLoaderDialog] 🛡️ Overlay Click Blocked: Selection Enforced');
-                setErrorMessage('BITTE WÄHLE EIN ASSET (Pflichtfeld)');
+                if (confirm('⚠️ Du hast noch kein Asset ausgewählt.\n\nMöchtest du wirklich abbrechen?')) {
+                    if (onLogout) {
+                        onLogout();
+                    } else {
+                        handleCloseDialog();
+                    }
+                }
                 return;
             }
             handleCloseDialog();
@@ -580,9 +794,20 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                 {/* ============================================ */}
                 <div className="dialog-header">
                     <h2>📦 Asset Manager</h2>
-                    {!(enforceSelection && userRole === 'template-admin' && loadedAssetIds.length === 0) && (
-                        <button className="close-button" onClick={handleCloseDialog}>✕</button>
-                    )}
+                    {/* BUGFIX: Close button always visible - user can ALWAYS close/cancel */}
+                    <button className="close-button" onClick={() => {
+                        if (enforceSelection && userRole === 'template-admin' && loadedAssetIds.length === 0) {
+                            if (confirm('⚠️ Du hast noch kein Asset ausgewählt.\n\nMöchtest du wirklich abbrechen und zur Login-Seite zurückkehren?')) {
+                                if (onLogout) {
+                                    onLogout();
+                                } else {
+                                    handleCloseDialog();
+                                }
+                            }
+                        } else {
+                            handleCloseDialog();
+                        }
+                    }}>✕</button>
                 </div>
 
                 {/* ============================================ */}
@@ -771,8 +996,8 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                                         </div>
                                     )}
 
-                                    {/* SuperAdmin can load ANY asset regardless of price */}
-                                    {!selectedAsset.isLoaded && (selectedAsset.price === 0 || userRole === 'superadmin') && (
+                                    {/* Template Admin: Always show "Template erstellen" button */}
+                                    {userRole === 'template-admin' && (
                                         <button
                                             className="load-button primary"
                                             onClick={() => handleLoadAsset(selectedAsset.id)}
@@ -780,11 +1005,35 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                                         >
                                             {loadingState === 'loading' && loadingAssetId === selectedAsset.id
                                                 ? <><span className="spinner-inline"></span> Loading...</>
-                                                : userRole === 'superadmin' && selectedAsset.price > 0
+                                                : <><LoadIcon size={16} /> Template erstellen</>}
+                                        </button>
+                                    )}
+
+                                    {/* SuperAdmin: can load ANY asset regardless of price */}
+                                    {userRole === 'superadmin' && !selectedAsset.isLoaded && (
+                                        <button
+                                            className="load-button primary"
+                                            onClick={() => handleLoadAsset(selectedAsset.id)}
+                                            disabled={loadingState === 'loading'}
+                                        >
+                                            {loadingState === 'loading' && loadingAssetId === selectedAsset.id
+                                                ? <><span className="spinner-inline"></span> Loading...</>
+                                                : selectedAsset.price > 0
                                                     ? <><LoadIcon size={16} /> Load Premium (Admin)</>
-                                                    : userRole === 'template-admin'
-                                                        ? <><LoadIcon size={16} /> Template erstellen</>
-                                                        : <><LoadIcon size={16} /> Load Asset</>}
+                                                    : <><LoadIcon size={16} /> Load Asset</>}
+                                        </button>
+                                    )}
+
+                                    {/* End-User: Free assets only */}
+                                    {userRole === 'end-user' && !selectedAsset.isLoaded && selectedAsset.price === 0 && (
+                                        <button
+                                            className="load-button primary"
+                                            onClick={() => handleLoadAsset(selectedAsset.id)}
+                                            disabled={loadingState === 'loading'}
+                                        >
+                                            {loadingState === 'loading' && loadingAssetId === selectedAsset.id
+                                                ? <><span className="spinner-inline"></span> Loading...</>
+                                                : <><LoadIcon size={16} /> Load Asset</>}
                                         </button>
                                     )}
 
@@ -809,7 +1058,7 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                                         </>
                                     )}
 
-                                    {selectedAsset.isLoaded && (
+                                    {selectedAsset.isLoaded && userRole !== 'template-admin' && (
                                         <button
                                             className="load-button secondary"
                                             onClick={() => handleUnloadAsset(selectedAsset.id)}
@@ -959,6 +1208,143 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                 </div>
             )}
 
+            {/* INSTANTIATION PROGRESS MODAL */}
+            {progressModalOpen && (
+                <div style={{
+                    position: 'fixed',
+                    top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0,0,0,0.85)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    zIndex: 20000,
+                    color: 'white',
+                    fontFamily: 'monospace'
+                }}>
+                    <div style={{
+                        backgroundColor: '#2a2a2a',
+                        padding: '2rem',
+                        borderRadius: '12px',
+                        width: '400px',
+                        textAlign: 'center',
+                        border: '1px solid #444',
+                        boxShadow: '0 20px 50px rgba(0,0,0,0.5)'
+                    }}>
+                        <h2 style={{ marginTop: 0, color: '#00af89' }}>
+                            {progressData.stage === 'FINAL_COMPLETE' ? '✅ Fertig!' :
+                                progressData.stage === 'ERROR' ? '❌ Fehler' :
+                                    progressData.stage === 'UI_RENDERING' ? '🎨 Rendere UI...' :
+                                        progressData.stage === 'UI_LOADING' ? '📦 Lade UI...' :
+                                            progressData.stage === 'COMPLETE' ? '🔄 Bereite UI vor...' :
+                                                '🚀 Erstelle Projekt...'}
+                        </h2>
+
+                        <div style={{ margin: '1.5rem 0', fontSize: '1.1rem' }}>
+                            {progressData.message}
+                        </div>
+
+                        {/* Progress Bar */}
+                        <div style={{
+                            width: '100%',
+                            height: '10px',
+                            backgroundColor: '#111',
+                            borderRadius: '5px',
+                            overflow: 'hidden',
+                            marginBottom: '1rem'
+                        }}>
+                            <div style={{
+                                width: `${progressData.percent}%`,
+                                height: '100%',
+                                backgroundColor: progressData.stage === 'ERROR' ? '#ff4444' : '#00af89',
+                                transition: 'width 0.3s ease-out'
+                            }} />
+                        </div>
+
+                        <div style={{ fontSize: '0.9rem', color: '#888' }}>
+                            {progressData.percent}% - {progressData.stage}
+                        </div>
+
+                        {/* UI Readiness Indicator */}
+                        {progressData.stage === 'FINAL_COMPLETE' && !uiReady && (
+                            <div style={{ marginTop: '1rem', color: '#ffa500', fontSize: '0.9rem' }}>
+                                ⏳ Warte auf UI-Bereitschaft...
+                            </div>
+                        )}
+
+                        {progressData.stage === 'FINAL_COMPLETE' && uiReady && (
+                            <div style={{ marginTop: '1rem', color: '#4CAF50', fontSize: '0.9rem' }}>
+                                ✅ UI ist bereit!
+                            </div>
+                        )}
+
+                        {/* Action Buttons */}
+                        <div style={{ marginTop: '20px', display: 'flex', gap: '10px', justifyContent: 'center' }}>
+                            {/* Close Button - zeigt Status und ist aktiv wenn UI ready */}
+                            {progressData.stage === 'FINAL_COMPLETE' && (
+                                <button
+                                    onClick={() => {
+                                        if (uiReady) {
+                                            setProgressModalOpen(false);
+                                            setUiReady(false);
+                                            onClose(); // Schließe auch den AssetLoaderDialog
+                                        }
+                                    }}
+                                    disabled={!uiReady}
+                                    style={{
+                                        padding: '10px 24px',
+                                        background: uiReady ? '#00af89' : '#555',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '6px',
+                                        cursor: uiReady ? 'pointer' : 'wait',
+                                        fontWeight: 'bold',
+                                        fontSize: '1rem',
+                                        opacity: uiReady ? 1 : 0.7
+                                    }}
+                                >
+                                    {uiReady ? '✅ Schließen' : '⏳ Warte auf UI...'}
+                                </button>
+                            )}
+
+                            {/* Error Close Button */}
+                            {progressData.stage === 'ERROR' && (
+                                <button
+                                    onClick={() => setProgressModalOpen(false)}
+                                    style={{
+                                        padding: '8px 16px',
+                                        background: '#ff4444',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '4px',
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    Schließen
+                                </button>
+                            )}
+
+                            {/* Cancel Button - nur während Loading */}
+                            {progressData.stage !== 'ERROR' && progressData.stage !== 'FINAL_COMPLETE' && (
+                                <button
+                                    onClick={handleCancelInstantiation}
+                                    style={{
+                                        padding: '8px 16px',
+                                        background: '#666',
+                                        color: 'white',
+                                        border: 'none',
+                                        borderRadius: '4px',
+                                        cursor: 'pointer'
+                                    }}
+                                >
+                                    Abbrechen
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <style>{`
                 /* ===== MODAL OVERLAY (KRITISCH FIX) ===== */
                 .dialog-overlay {
@@ -996,6 +1382,7 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                     box-shadow: 0 8px 32px rgba(0,0,0,0.4);
                     color: #e0e0e0;
                     animation: slideUp 0.3s ease-out;
+                    overflow: hidden; /* Prevent dialog overflow */
                 }
 
                 @keyframes slideUp {
@@ -1014,7 +1401,24 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                     grid-template-columns: 220px 1fr 380px;
                     gap: 20px;
                     padding: 20px;
-                    overflow: hidden;
+                    overflow-y: auto; /* Enable scrolling for content */
+                    max-height: calc(90vh - 80px); /* Account for header */
+                }
+
+                /* Scrollbar styling for the content area */
+                .asset-loader-content::-webkit-scrollbar {
+                    width: 8px;
+                }
+                .asset-loader-content::-webkit-scrollbar-track {
+                    background: #1a1a1a;
+                    border-radius: 4px;
+                }
+                .asset-loader-content::-webkit-scrollbar-thumb {
+                    background: #444;
+                    border-radius: 4px;
+                }
+                .asset-loader-content::-webkit-scrollbar-thumb:hover {
+                    background: #555;
                 }
 
                 /* ===== HEADER CLOSE BUTTON ===== */
@@ -1061,6 +1465,20 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                     border-right: 1px solid #333;
                     padding-right: 20px;
                     height: 100%;
+                    overflow-y: auto; /* Enable scrolling */
+                    max-height: calc(90vh - 120px);
+                }
+
+                .asset-sidebar::-webkit-scrollbar {
+                    width: 6px;
+                }
+                .asset-sidebar::-webkit-scrollbar-track {
+                    background: #1a1a1a;
+                    border-radius: 3px;
+                }
+                .asset-sidebar::-webkit-scrollbar-thumb {
+                    background: #444;
+                    border-radius: 3px;
                 }
 
                 .sidebar-footer {
@@ -1168,6 +1586,7 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                 /* ===== MIDDLE COLUMN: Asset List ===== */
                 .asset-list-column {
                     overflow-y: auto;
+                    max-height: calc(90vh - 120px); /* Enable scrolling when content exceeds height */
                     padding-right: 12px;
                     display: flex;
                     flex-direction: column;
@@ -1255,6 +1674,20 @@ export const AssetLoaderDialog: React.FC<AssetLoaderDialogProps> = ({ isOpen, on
                     gap: 20px;
                     border-left: 1px solid #333;
                     padding-left: 20px;
+                    overflow-y: auto; /* Enable scrolling */
+                    max-height: calc(90vh - 120px); /* Account for header and padding */
+                }
+
+                .asset-preview-column::-webkit-scrollbar {
+                    width: 6px;
+                }
+                .asset-preview-column::-webkit-scrollbar-track {
+                    background: #1a1a1a;
+                    border-radius: 3px;
+                }
+                .asset-preview-column::-webkit-scrollbar-thumb {
+                    background: #444;
+                    border-radius: 3px;
                 }
 
                 .preview-empty {

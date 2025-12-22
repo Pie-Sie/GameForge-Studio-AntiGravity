@@ -52,7 +52,8 @@ sequenceDiagram
     participant UI as AssetLoaderDialog
     participant InstService as AssetInstantiationService
     participant SchemaService as DatabaseSchemaService
-    participant DBContext as DatabaseContextManager
+    participant ProjManager as ProjectManager
+    participant EventBus as EventBus
     participant Adapter as Active Adapter
 
     Admin->>UI: close DatabaseWizard
@@ -60,6 +61,7 @@ sequenceDiagram
     Admin->>UI: Enter Preset Name, Click "Save & Continue"
     UI->>InstService: createInstanceFromTemplate(assetId, projectName)
     
+    Note over InstService: Progress Events (INIT → SCHEMA_CHECK → ...)
     InstService->>InstService: loadManifest(assetId)
     InstService->>InstService: ensureSchema(manifest)
     
@@ -78,13 +80,22 @@ sequenceDiagram
     Note over InstService: DATA SEEDING
     InstService->>Adapter: create('projects', projectMetadata)
     InstService->>Adapter: create('tasks', sampleTasks[])
+    InstService->>EventBus: publish('instantiation:progress', { stage: 'COMPLETE', percent: 80 })
     
-    InstService-->>UI: success = true
-    UI->>UI: handleLoadAsset(pendingAssetLoad)
-    UI->>AssetManager: loadAsset(assetId)
+    InstService-->>UI: newProjectId
+    
+    Note over UI: BUGFIX 2025-12-17: UI Loading Phase added!
+    UI->>EventBus: publish('instantiation:progress', { stage: 'UI_LOADING', percent: 85 })
+    UI->>ProjManager: loadProject(newProjectId)
+    ProjManager-->>UI: loaded project data
+    UI->>EventBus: publish('project:loaded', projectData)
+    UI->>EventBus: publish('instantiation:progress', { stage: 'FINAL_COMPLETE', percent: 100 })
+    Note over UI: Modal closes after 1500ms (only on FINAL_COMPLETE/ERROR)
 ```
 
 **Key Fix (2025-12-13):** `DatabaseSchemaService.createCollection()` now accepts an optional `customId` parameter. Collections are created with deterministic IDs (e.g., `'projects'`) matching `DataService.COLLECTIONS` constants, resolving "Collection not found" (404) errors during seeding.
+
+**Key Fix (2025-12-17):** Progress Modal now correctly waits for UI loading completion. The modal closes only on `FINAL_COMPLETE` or `ERROR`, not on `COMPLETE`. New stages added: `UI_LOADING` (85%) and `FINAL_COMPLETE` (100%).
 
 **Expected Logs:**
 - `[AssetLoaderDialog] Preset saved successfully.`
@@ -92,6 +103,9 @@ sequenceDiagram
 - `[AssetInstantiationService] Creating missing collection: 'projects'...`
 - `[AssetInstantiationService] Project record created in DB.`
 - `[AssetInstantiationService] Seeded N tasks.`
+- `[AssetLoaderDialog] Progress update: { stage: 'UI_LOADING', message: '...', percent: 85 }`
+- `[AssetLoaderDialog] Project loaded: <id>`
+- `[AssetLoaderDialog] 📢 FINAL_COMPLETE Progress Event gesendet`
 
 ---
 

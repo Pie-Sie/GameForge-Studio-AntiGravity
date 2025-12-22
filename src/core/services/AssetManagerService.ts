@@ -20,7 +20,8 @@ import { DataflowServiceRegistry } from '../ui/admin/dataflow-debugging/Dataflow
 import { dataService, COLLECTIONS, GAMEFORGE_DB_ID } from '../data/dataService';
 import { IDatabaseAdapter } from '../data/adapters';
 import { databaseContextManager } from './DatabaseContextManager';
-import { userSessionService } from './UserSessionService';
+
+import { userSessionService } from './UserSessionService'; // Ensure this is imported
 // Adapter Interface
 
 /**
@@ -335,22 +336,38 @@ export class AssetManagerService {
             // 3. Combine both sources
             this.availableAssets = [...builtInAssets, ...customAssets];
 
-            // Fallback: Mock data if both sources are empty
+            // Fallback: If no assets found, ensure Self Organisation is at least there
             if (this.availableAssets.length === 0) {
-                this.availableAssets = [
-                    {
-                        id: 'self-organisation-v1',
-                        name: 'Self Organisation',
-                        description: 'Complete productivity suite with task management, kanban board, and status tracking widgets. Includes workflow nodes for task automation.',
-                        category: 'productivity',
-                        price: 0,
-                        author: 'GameForge Studio',
-                        version: '1.0.0',
-                        isLoaded: this.loadedAssets.has('self-organisation-v1'),
-                        purchasersCount: 127,
-                        lastUpdated: '2025-12-03T00:00:00.000Z'
-                    }
-                ];
+                this.availableAssets.push({
+                    id: 'self-organisation-v1',
+                    name: 'Self Organisation',
+                    description: 'Complete productivity suite with task management, kanban board, and status tracking widgets. Includes workflow nodes for task automation.',
+                    category: 'productivity',
+                    price: 0,
+                    author: 'GameForge Studio',
+                    version: '1.0.0',
+                    isLoaded: this.loadedAssets.has('self-organisation-v1'),
+                    purchasersCount: 127,
+                    lastUpdated: '2025-12-03T00:00:00.000Z'
+                });
+            }
+
+            // ALWAYS ENSURE DEV TEST ASSET IS PRESENT (Development/QA aid)
+            // This ensures it appears even if 'Self Organisation' was loaded from file but Dev Asset wasn't
+            const hasDevAsset = this.availableAssets.some(a => a.id === 'dev-test-asset');
+            if (!hasDevAsset) {
+                this.availableAssets.push({
+                    id: 'dev-test-asset',
+                    name: 'Dev Test Asset',
+                    description: 'Asset for validation testing and internal development.',
+                    category: 'utility',
+                    price: 0,
+                    author: 'QA Team',
+                    version: '0.9.0',
+                    isLoaded: this.loadedAssets.has('dev-test-asset'),
+                    purchasersCount: 999,
+                    lastUpdated: new Date().toISOString()
+                });
             }
 
             if (DEBUG()) {
@@ -507,7 +524,12 @@ export class AssetManagerService {
 
                 // If not found, scan known asset directories
                 if (!assetManifest) {
-                    const knownAssetDirs = ['self-organisation']; // Add more as needed
+                    const knownAssetDirs = [
+                        'self-organisation',
+                        'examples/snake',
+                        'examples/tetris',
+                        'examples/pong'
+                    ]; // Add more as needed
 
                     for (const dir of knownAssetDirs) {
                         try {
@@ -527,6 +549,28 @@ export class AssetManagerService {
                         }
                     }
                 }
+            }
+
+            // Fallback: Hardcoded Dev Test Asset (Virtual)
+            if (!assetManifest && assetId === 'dev-test-asset') {
+                console.log('[AssetManager] 🛠️ Loading virtual Dev Test Asset...');
+                assetManifest = {
+                    id: 'dev-test-asset',
+                    name: 'Dev Test Asset',
+                    description: 'Asset for validation testing and internal development.',
+                    category: 'utility',
+                    price: 0,
+                    author: 'QA Team',
+                    version: '0.9.0',
+                    status: 'template',
+                    nodes: [],
+                    widgets: [],
+                    functions: [],
+                    dbSchema: { collections: [] },
+                    defaultTemplate: { logicGraph: {}, uiLayout: [] },
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
             }
 
             // If still no manifest, fail
@@ -667,12 +711,22 @@ export class AssetManagerService {
         // (Decision: Keep same ID so loading it by ID works naturally in private context)
         // @ts-ignore
         instance.updatedAt = new Date().toISOString();
+        // @ts-ignore
+        instance.createdAt = new Date().toISOString(); // New creation date for the instance
+
+        // CRITICAL: Set Owner to current user
+        const currentUserId = userSessionService.getCurrentUserId();
+        if (currentUserId) {
+            instance.author = currentUserId;
+        } else {
+            console.warn('[AssetManager] No current user found during instantiation!');
+        }
 
         // Ensure nodes/widgets are arrays to prevent saveAsAsset from trying to snaphot current editor state
         if (!instance.nodes) instance.nodes = [];
         if (!instance.widgets) instance.widgets = [];
 
-        console.log('[AssetManager] Saving new instance to Private DB:', instance.name);
+        console.log('[AssetManager] Saving new instance to Private DB:', instance.name, 'Owner:', instance.author);
 
         // Save to Private DB. 
         // saveAsAsset uses getDbClient() which uses active context.
@@ -1037,13 +1091,21 @@ export class AssetManagerService {
 
             // In browser environment, we can't dynamically scan directories
             // Instead, we'll load known asset manifests directly
-            const knownAssets = ['self-organisation'];
+            const knownAssets = [
+                'self-organisation',
+                'examples/snake',
+                'examples/tetris',
+                'examples/pong'
+            ];
             const summaries: AssetSummary[] = [];
 
             for (const assetDir of knownAssets) {
                 try {
                     // Fetch manifest.json from assets/{assetDir}/manifest.json
-                    const response = await fetch(`/assets/${assetDir}/manifest.json`);
+                    const url = `/assets/${assetDir}/manifest.json?t=${Date.now()}`;
+                    if (DEBUG()) console.log(`[AssetManager] Fetching: ${url}`);
+
+                    const response = await fetch(url);
                     if (!response.ok) {
                         console.warn(`[AssetManager] Failed to load manifest for ${assetDir}: ${response.status}`);
                         continue;
@@ -1126,4 +1188,6 @@ export class AssetManagerService {
 
 // Export singleton instance getter
 export const assetManagerService = AssetManagerService.getInstance();
+// @ts-ignore
+if (typeof window !== 'undefined') window.GameForgeAssetManager = assetManagerService;
 export default AssetManagerService;

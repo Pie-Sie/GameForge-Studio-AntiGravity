@@ -1,0 +1,54 @@
+{
+    "root": {
+        "id": "root-container",
+        "type": "container",
+        "props": {
+            "direction": "column",
+            "padding": "20px",
+            "gap": "10px",
+            "backgroundColor": "#000000"
+        },
+        "children": [
+            {
+                "id": "score-board",
+                "type": "container",
+                "props": {
+                    "direction": "row",
+                    "justifyContent": "space-around",
+                    "width": "100%"
+                },
+                "children": [
+                    {
+                        "id": "player1-score",
+                        "type": "label",
+                        "props": {
+                            "text": "0",
+                            "fontSize": "30px",
+                            "color": "#ffffff"
+                        }
+                    },
+                    {
+                        "id": "player2-score",
+                        "type": "label",
+                        "props": {
+                            "text": "0",
+                            "fontSize": "30px",
+                            "color": "#ffffff"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "pong-board",
+                "type": "canvas",
+                "props": {
+                    "width": "800px",
+                    "height": "600px",
+                    "backgroundColor": "#111111",
+                    "borderColor": "#ffffff",
+                    "borderWidth": "2px"
+                }
+            }
+        ]
+    }
+}

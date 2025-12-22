@@ -51,9 +51,9 @@ import { NodeManifest } from '../../types/SelfManifest';
 import { NodeRegistry } from '../../services/NodeRegistry';
 
 declare global {
-  interface Window {
-    __DEBUG_NODE_CALCULATE_STAT__?: boolean;
-  }
+    interface Window {
+        __DEBUG_NODE_CALCULATE_STAT__?: boolean;
+    }
 }
 const DEBUG = () => window.__DEBUG_NODE_CALCULATE_STAT__ ?? false;
 
@@ -77,9 +77,9 @@ const DEBUG = () => window.__DEBUG_NODE_CALCULATE_STAT__ ?? false;
  * @subcategory Stats
  */
 export class CalculateStatNode extends NodeBase {
-    
+
     public nodeId: string; // For EventBus targeting
-    
+
     // Internal state
     private baseValue: number = 75;
     private maxValue: number = 100;
@@ -92,13 +92,13 @@ export class CalculateStatNode extends NodeBase {
     constructor(x: number = 0, y: number = 0) {
         super(x, y);
         this.nodeId = this.id; // Use NodeBase.id as nodeId
-        
+
         // Input Ports
         this.addInput({ id: 'exec_in', name: 'Execute', dataType: 'flow' });
         this.addInput({ id: 'base_value', name: 'Base Value', dataType: 'number' });
         this.addInput({ id: 'max_value', name: 'Max Value', dataType: 'number' });
         this.addInput({ id: 'modifier', name: 'Modifier', dataType: 'number' });
-        
+
         // Output Ports
         this.addOutput({ id: 'exec_out', name: 'Then', dataType: 'flow' });
         this.addOutput({ id: 'current_value', name: 'Current Value', dataType: 'number' });
@@ -115,36 +115,36 @@ export class CalculateStatNode extends NodeBase {
      */
     private setupEventListeners(): void {
         const eventBus = EventBus.getInstance();
-        
+
         // Trigger: Calculate stats
         eventBus.subscribe(`node:calculate:${this.nodeId}`, () => {
-            this.execute({ action: 'calculate' });
+            this.calculateStats({ action: 'calculate' });
         });
-        
+
         // Update: Base value
         eventBus.subscribe(`node:update-base:${this.nodeId}`, (data: { value: number }) => {
             this.baseValue = data.value;
             if (this.autoCalculate) {
-                this.execute({ action: 'calculate' });
+                this.calculateStats({ action: 'calculate' });
             }
         });
-        
+
         // Update: Max value
         eventBus.subscribe(`node:update-max:${this.nodeId}`, (data: { value: number }) => {
             this.maxValue = data.value;
             if (this.autoCalculate) {
-                this.execute({ action: 'calculate' });
+                this.calculateStats({ action: 'calculate' });
             }
         });
-        
+
         // Update: Modifier
         eventBus.subscribe(`node:update-modifier:${this.nodeId}`, (data: { value: number }) => {
             this.modifier = data.value;
             if (this.autoCalculate) {
-                this.execute({ action: 'calculate' });
+                this.calculateStats({ action: 'calculate' });
             }
         });
-        
+
         // Configure: Node settings
         eventBus.subscribe(`node:configure:${this.nodeId}`, (data: any) => {
             if (data.statName !== undefined) this.statName = data.statName;
@@ -155,26 +155,47 @@ export class CalculateStatNode extends NodeBase {
     }
 
     /**
+     * Standard Graph Execution
+     */
+    public async execute(inputs: Record<string, unknown>, context: any): Promise<any> {
+        // Update state from inputs if provided
+        if (inputs['base_value'] !== undefined) this.baseValue = Number(inputs['base_value']);
+        if (inputs['max_value'] !== undefined) this.maxValue = Number(inputs['max_value']);
+        if (inputs['modifier'] !== undefined) this.modifier = Number(inputs['modifier']);
+
+        const result = this.calculateStats({ action: 'calculate' });
+        return {
+            outputs: {
+                'exec_out': true,
+                'current_value': result.currentValue,
+                'max_value_out': result.maxValue,
+                'percentage': result.percentage,
+                'display_text': result.displayText
+            }
+        };
+    }
+
+    /**
      * Execute Stat Calculation
      * @param input - Action to perform
      * @returns Calculated stat data
      */
-    execute(input: { action: 'calculate' }): { currentValue: number, maxValue: number, percentage: number, displayText: string } {
+    calculateStats(input: { action: 'calculate' }): { currentValue: number, maxValue: number, percentage: number, displayText: string } {
         try {
             // Berechnung durchführen
             let currentValue = this.baseValue + this.modifier;
-            
+
             // Negative Werte behandeln
             if (!this.allowNegative && currentValue < 0) {
                 currentValue = 0;
             }
-            
+
             // Percentage berechnen
             const percentage = this.maxValue > 0 ? Math.round((currentValue / this.maxValue) * 100) : 0;
-            
+
             // Display Text formatieren
             const displayText = this.formatDisplayText(currentValue, this.maxValue, percentage);
-            
+
             // Results publishen
             this.publishResults(currentValue, this.maxValue, percentage, displayText);
             // Zusätzlich: konsolidiertes State-Event für Combined-Mode Widgets
@@ -183,20 +204,20 @@ export class CalculateStatNode extends NodeBase {
                 maxValue: this.maxValue,
                 percentage
             });
-            
+
             console.log(`[CalculateStatNode:${this.nodeId}] Calculated ${this.statName}: ${displayText}`);
-            
+
             return { currentValue, maxValue: this.maxValue, percentage, displayText };
-            
+
         } catch (error) {
             console.error(`[CalculateStatNode:${this.nodeId}] Calculation error:`, error);
-            
+
             // Error-Event senden
             EventBus.getInstance().publish(`stat:error:${this.nodeId}`, {
                 nodeId: this.nodeId,
                 error: error instanceof Error ? error.message : 'Unknown calculation error'
             });
-            
+
             return { currentValue: 0, maxValue: this.maxValue, percentage: 0, displayText: 'Error' };
         }
     }
@@ -206,13 +227,13 @@ export class CalculateStatNode extends NodeBase {
      */
     private publishResults(currentValue: number, maxValue: number, percentage: number, displayText: string): void {
         const eventBus = EventBus.getInstance();
-        
+
         // Output-spezifische Events
         eventBus.publish(`node:output:${this.nodeId}:current_value`, { value: currentValue });
         eventBus.publish(`node:output:${this.nodeId}:max_value_out`, { value: maxValue });
         eventBus.publish(`node:output:${this.nodeId}:percentage`, { value: percentage });
         eventBus.publish(`node:output:${this.nodeId}:display_text`, { value: displayText });
-        
+
         // FIX: Widget-Integration Event für StatDisplayWidget
         eventBus.publish(`node:value:${this.nodeId}`, {
             value: currentValue,
@@ -220,7 +241,7 @@ export class CalculateStatNode extends NodeBase {
             modifier: this.modifier,
             statName: this.statName
         });
-        
+
         // Stat-spezifisches Event für Widgets
         eventBus.publish(`stat:calculated:${this.nodeId}`, {
             nodeId: this.nodeId,
@@ -231,7 +252,7 @@ export class CalculateStatNode extends NodeBase {
             displayText,
             timestamp: Date.now()
         });
-        
+
         // Flow execution
         eventBus.publish(`node:output:${this.nodeId}:exec_out`, {
             nodeId: this.nodeId,
@@ -262,14 +283,14 @@ export class CalculateStatNode extends NodeBase {
      */
     getStatData(): { currentValue: number, maxValue: number, percentage: number, displayText: string } {
         let currentValue = this.baseValue + this.modifier;
-        
+
         if (!this.allowNegative && currentValue < 0) {
             currentValue = 0;
         }
-        
+
         const percentage = this.maxValue > 0 ? Math.round((currentValue / this.maxValue) * 100) : 0;
         const displayText = this.formatDisplayText(currentValue, this.maxValue, percentage);
-        
+
         return { currentValue, maxValue: this.maxValue, percentage, displayText };
     }
 

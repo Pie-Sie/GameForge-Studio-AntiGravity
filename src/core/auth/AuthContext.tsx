@@ -1,8 +1,10 @@
 import React, { createContext, useState, useContext, ReactNode, useEffect, useCallback } from 'react';
 import { Client, Account, Models, ID } from 'appwrite';
-import { APPWRITE_ENDPOINT, APPWRITE_PROJECT_ID } from '../config/appwrite';
+import { APPWRITE_ENDPOINT, APPWRITE_PROJECT_ID, USE_REMOTE_DB } from '../config/appwrite';
 import { DataflowServiceRegistry } from '../ui/admin/dataflow-debugging/DataflowServiceRegistry';
 import { userSessionService } from '../services/UserSessionService';
+import { dataService } from '../data/dataService';
+import { databaseConfigService } from '../services/DatabaseConfigService';
 
 // Dataflow Debug Trigger Callback (Module-Level)
 DataflowServiceRegistry.registerTriggerCallback('auth-context', () => {
@@ -78,6 +80,40 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setError(null);
 
         try {
+            // SIMULATION MODE
+            // We use the config value to decide, allowing fallback if needed
+            if (!USE_REMOTE_DB) {
+                const isSimulation = true;
+
+                if (isSimulation) {
+                    console.log('[AuthContext] 🎭 SIMULATION LOGIN');
+                    // Create mock user
+                    const mockUser: Models.User<Models.Preferences> = {
+                        $id: 'sim-user-' + Date.now(),
+                        $createdAt: new Date().toISOString(),
+                        $updatedAt: new Date().toISOString(),
+                        name: 'Simulated User',
+                        registration: new Date().toISOString(),
+                        status: true,
+                        labels: email.includes('superadmin') ? ['superadmin'] :
+                            email.includes('template-admin') ? ['templateadmin'] : [],
+                        passwordUpdate: new Date().toISOString(),
+                        email: email,
+                        phone: '',
+                        emailVerification: true,
+                        phoneVerification: false,
+                        prefs: {} as Models.Preferences,
+                        accessedAt: new Date().toISOString()
+                    };
+
+                    setUser(mockUser);
+                    const role = getUserRole(mockUser);
+                    userSessionService.setCurrentUser(mockUser.$id, role);
+                    return true;
+                }
+            }
+
+            // REAL REMOTE LOGIN
             await account.createEmailSession(email, password);
             const currentUser = await account.get();
             setUser(currentUser);
@@ -100,7 +136,35 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const logout = useCallback(async () => {
         setLoading(true);
         try {
+            // Check if user is template-admin BEFORE logging out (cleaner)
+            const isTemplateAdmin = user?.labels?.includes('templateadmin') ||
+                user?.email?.includes('template-admin') ||
+                userSessionService.getCurrentRole() === 'template-admin';
+
+            // CLEANUP REQUEST: WIPE DB ON LOGOUT FOR TEMPLATE ADMIN
+            // MUST be done BEFORE deleting session so we have permission to delete!
+            if (isTemplateAdmin) {
+                console.log('[AuthContext] 🧹 Template Admin Logout - Wiping Database & Config...');
+                try {
+                    const activeConfig = databaseConfigService.getActiveConfig();
+                    const dbId = activeConfig?.credentials?.databaseId || 'gameforge-db';
+
+                    console.log(`[AuthContext] 🗑️ TARGET DB FOR WIPE: ${dbId} (Config: ${activeConfig?.name || 'None'})`);
+
+                    // Wipe Remote Data
+                    await dataService.clearDatabase(dbId);
+                    console.log('[AuthContext] ✅ Database wiped successfully.');
+
+                    // Wipe Local Config
+                    await databaseConfigService.resetActiveConfig();
+                    console.log('[AuthContext] ✅ Local config reset.');
+                } catch (cleanupErr) {
+                    console.error('[AuthContext] ❌ Cleanup failed:', cleanupErr);
+                }
+            }
+
             await account.deleteSession('current');
+
             setUser(null);
 
             // BUG-B FIX: Clear UserSessionService
@@ -111,7 +175,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [user]); // Added user dependency
 
     const register = useCallback(async (name: string, email: string, password: string): Promise<boolean> => {
         setLoading(true);

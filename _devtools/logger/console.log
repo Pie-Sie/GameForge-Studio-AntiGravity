@@ -1,368 +1,149 @@
-[13:30:45,203] script                    | [LOG] [LoginPage] 🐞 Debug Login Triggered
-[13:30:45,205] script                    | [LOG] [LoginPage] 🧹 Clearing existing session...
-[13:30:45,283] LogicGraphDebugService.ts:50:21 | [ERROR] [AuthContext] Logout error: {"name":"AppwriteException","code":401,"type":"general_unauthorized_scope","response":{"message":"User (role: guests) missing scope (account)","code":401,"type":"general_unauthorized_scope","version":"1.7.4"}}
-[13:30:45,284] script                    | [LOG] [LoginPage] 🚩 Setting Force Reset Flag...
-[13:30:45,285] script                    | [LOG] [LoginPage] Logging in as Template Admin...
-[13:30:45,479] LogicGraphDebugService.ts:54:20 | [WARN] Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.
-[13:30:45,537] script                    | [LOG] [LoginPage] 🧹 Resetting Database Config...
-[13:30:45,538] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:gfs-nodes:project-6932df836cee817feb73
-[13:30:45,539] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:window_designs
-[13:30:45,540] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:custom-db-presets
-[13:30:45,541] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:database-configs
-[13:30:45,543] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:ui_editor_layout
-[13:30:45,544] script                    | [LOG] [LoginPage] 🧹 Resetting AssetManager and ProjectManager...
-[13:30:45,545] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:30:45,546] script                    | [LOG] [ProjectManager] 🔄 State Reset Complete.
-[13:30:45,547] script                    | [LOG] [LoginPage] 🐞 Debug Login Complete
-[13:30:45,563] script                    | [LOG] [MainApplication] 🐞 DEBUG: Force Reset Flag Detected!
-[13:30:45,570] script                    | [LOG] [MainApplication] 🐞 DEBUG: Skip Template Check - Test User Mode
-[13:30:45,647] script                    | [LOG] [LoginPage] 🐞 Setting post-reset flag for UI refresh
-[13:30:45,649] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:30:45,651] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:30:45,652] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:30:45,765] script                    | [LOG] [MainApplication] 🐞 DEBUG: Opening Asset Loader after reset delay
-[13:31:00,181] script                    | [LOG] [AssetLoaderDialog] No active DB config. Opening Wizard...
-[13:31:00,185] script                    | [LOG] [DatabaseWizard] OPENING - Resetting to Step 1
-[13:31:00,931] script                    | [LOG] [DatabaseWizard] Type selected: appwrite
-[13:31:00,933] script                    | [LOG] [DatabaseWizard] Moving to step 2
-[13:31:01,407] script                    | [LOG] [DatabaseWizard] Applying preset: Dev Appwrite 1
-[13:31:04,663] script                    | [LOG] [AssetLoaderDialog] Wizard closed. Checking config for asset load: dev-test-asset
-[13:31:04,867] script                    | [LOG] [AssetLoaderDialog] Active config found: Dev Appwrite 1
-[13:31:08,975] script                    | [LOG] [DatabaseConfigService] Saved custom preset: {"id":"custom-preset-1765629068975","name":"test 5","config":{"type":"appwrite","credentials":{"endpoint":"http://srv1107128.hstgr.cloud/v1","projectId":"690af549003ce1ecac70","databaseId":"693495690036682201fb","apiKey":"standard_f4d96e67747df82c508d0df02ad1207261908bbba2fdb3cf51d3e5a2baca890623275f930ef3b19144066a38a35d2379bb29373a29fe6f16fb9f7e213fa0169ebec496d1c11aa63925186b9c90de0652481c1dc61f1f787a6613dedbf37b677a65be586b789cb98010e9c7eb6b96e6b158bdbc79a4237034175b8d6428cf9598"}}}
-[13:31:08,978] script                    | [LOG] [AssetInstantiationService] Creating instance of 'dev-test-asset' as 'dev-test-asset Project (13-31-08)'...
-[13:31:08,980] script                    | [LOG] [AssetManager] loadAsset: dev-test-asset
-[13:31:08,977] script                    | [LOG] [AssetLoaderDialog] Preset saved successfully.
-[13:31:08,977] script                    | [LOG] [AssetLoaderDialog] Auto-instantiating project: dev-test-asset Project (13-31-08)
-[13:31:09,116] script                    | [LOG] [AppwriteAdapter] Loaded 5 collection mappings
-[13:31:09,175] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] REST Error: {"message":"Document with the requested ID could not be found.","code":404,"type":"document_not_found","version":"1.7.4"}
-[13:31:09,176] script                    | [LOG] [AssetManager] Asset 'dev-test-asset' not found in Private DB. Checking GameForge Templates...
-[13:31:09,252] script                    | [LOG] [AssetManager] 💡 Found template 'Dev Test Asset' in GameForge DB. Instantiating to Private DB...
-[13:31:09,254] script                    | [LOG] [AssetManager] Saving new instance to Private DB: Dev Test Asset
-[13:31:09,255] script                    | [LOG] [AssetManager] DEBUG: Calling saveAsAsset for instance...
-[13:31:09,256] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - collecting nodes/widgets...
-[13:31:09,257] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - nodes collected: 0
-[13:31:09,258] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - widgets collected: 0
-[13:31:09,319] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] REST Error: {"message":"Invalid document structure: Unknown attribute: \"payload\"","code":400,"type":"document_invalid_structure","version":"1.7.4"}
-[13:31:09,321] LogicGraphDebugService.ts:54:20 | [WARN] [AssetManager] Could not save to database (offline mode): {"code":400,"message":"Invalid document structure: Unknown attribute: \"payload\"","type":"document_invalid_structure","response":{"message":"Invalid document structure: Unknown attribute: \"payload\"","code":400,"type":"document_invalid_structure","version":"1.7.4"}}
-[13:31:09,322] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset returned.
-[13:31:09,322] script                    | [LOG] [AssetManager] ✅ Loaded asset from DB (description field): Dev Test Asset
-[13:31:09,324] script                    | [LOG] [MainApplication] Asset Loaded -> Switching to Database View
-[13:31:09,325] script                    | [LOG] [AssetManager] ✅ Asset loaded: {"assetId":"dev-test-asset","name":"Dev Test Asset","nodes":0,"widgets":0}
-[13:31:09,327] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring Schema integrity...
-[13:31:09,329] script                    | [LOG] [AssetInstantiationService] Active DB Config: {"hasConfig":true,"type":"appwrite","databaseId":"693495690036682201fb","hasApiKey":true}
-[13:31:09,330] script                    | [LOG] [AssetInstantiationService] Required collections: ["projects","assets","user_settings","tasks","profiles","kanban_items"]
-[13:31:09,411] script                    | [LOG] [AssetInstantiationService] listCollections result: {"success":true,"collectionCount":5}
-[13:31:09,412] script                    | [LOG] [AssetInstantiationService] Existing collections: ["projects","tasks","profiles","kanban_items","assets"]
-[13:31:09,413] script                    | [LOG] [AssetInstantiationService] ✓ Collection 'projects' exists.
-[13:31:09,414] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'projects'...
-[13:31:10,344] script                    | [LOG] [AssetInstantiationService] ✓ Collection 'assets' exists.
-[13:31:10,346] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'assets'...
-[13:31:10,742] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'user_settings'...
-[13:31:10,743] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='user_settings', id='user_settings'
-[13:31:10,795] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'user_settings' created successfully
-[13:31:10,796] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'user_settings' created!
-[13:31:10,797] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'user_settings'...
-[13:31:11,072] script                    | [LOG] [AssetInstantiationService] ✓ Collection 'tasks' exists.
-[13:31:11,073] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'tasks'...
-[13:31:11,433] script                    | [LOG] [AssetInstantiationService] ✓ Collection 'profiles' exists.
-[13:31:11,434] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'profiles'...
-[13:31:11,776] script                    | [LOG] [AssetInstantiationService] ✓ Collection 'kanban_items' exists.
-[13:31:11,777] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'kanban_items'...
-[13:31:12,044] script                    | [LOG] [AssetInstantiationService] ⏳ Waiting for Schema Indexing and Availability...
-[13:31:22,097] script                    | [LOG] [AssetInstantiationService] ⏳ Finalizing schema sync...
-[13:31:24,100] script                    | [LOG] [AssetInstantiationService] 🔧 Schema check complete.
-[13:31:24,153] script                    | [LOG] [AssetInstantiationService] Project record created in DB: 693d5ca1194c261c2283
-[13:31:24,154] script                    | [LOG] [AssetInstantiationService] Seeding Test Data...
-[13:31:24,208] script                    | [LOG] [AssetLoaderDialog] Instantiation successful. Loading project into app...
-[13:31:24,209] LogicGraphDebugService.ts:50:21 | [ERROR] Failed to save preset or instantiate: {}
-[13:31:42,370] LogicGraphDebugService.ts:54:20 | [WARN] Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.
-[13:31:43,006] script                    | [LOG] [LoginPage] 🐞 Debug Login Triggered
-[13:31:43,007] script                    | [LOG] [LoginPage] 🧹 Clearing existing session...
-[13:31:43,041] LogicGraphDebugService.ts:50:21 | [ERROR] [AuthContext] Logout error: {"name":"AppwriteException","code":401,"type":"general_unauthorized_scope","response":{"message":"User (role: guests) missing scope (account)","code":401,"type":"general_unauthorized_scope","version":"1.7.4"}}
-[13:31:43,042] script                    | [LOG] [LoginPage] 🚩 Setting Force Reset Flag...
-[13:31:43,044] script                    | [LOG] [LoginPage] Logging in as Template Admin...
-[13:31:43,232] LogicGraphDebugService.ts:54:20 | [WARN] Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.
-[13:31:43,287] script                    | [LOG] [LoginPage] 🧹 Resetting Database Config...
-[13:31:43,289] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:window_designs
-[13:31:43,290] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:custom-db-presets
-[13:31:43,291] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:database-configs
-[13:31:43,292] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:ui_editor_layout
-[13:31:43,293] script                    | [LOG] [LoginPage] 🧹 Resetting AssetManager and ProjectManager...
-[13:31:43,294] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:31:43,295] script                    | [LOG] [ProjectManager] 🔄 State Reset Complete.
-[13:31:43,296] script                    | [LOG] [LoginPage] 🐞 Debug Login Complete
-[13:31:43,315] script                    | [LOG] [MainApplication] 🐞 DEBUG: Force Reset Flag Detected!
-[13:31:43,322] script                    | [LOG] [MainApplication] 🐞 DEBUG: Skip Template Check - Test User Mode
-[13:31:43,401] script                    | [LOG] [LoginPage] 🐞 Setting post-reset flag for UI refresh
-[13:31:43,403] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:31:43,404] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:31:43,405] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:31:43,520] script                    | [LOG] [MainApplication] 🐞 DEBUG: Opening Asset Loader after reset delay
-[13:31:45,050] script                    | [LOG] [AssetLoaderDialog] No active DB config. Opening Wizard...
-[13:31:45,053] script                    | [LOG] [DatabaseWizard] OPENING - Resetting to Step 1
-[13:31:45,763] script                    | [LOG] [DatabaseWizard] Type selected: appwrite
-[13:31:45,764] script                    | [LOG] [DatabaseWizard] Moving to step 2
-[13:31:46,766] script                    | [LOG] [DatabaseWizard] Applying preset: Dev Appwrite 1
-[13:32:14,799] script                    | [LOG] [AssetLoaderDialog] Wizard closed. Checking config for asset load: dev-test-asset
-[13:32:15,005] script                    | [LOG] [AssetLoaderDialog] Wizard closed but no active config found. Aborting.
-[13:32:15,909] LogicGraphDebugService.ts:54:20 | [WARN] Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.
-[13:32:17,293] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:33:12,778] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:33:13,286] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:33:13,460] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:33:29,473] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:33:35,455] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:33:59,893] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:35:03,325] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:35:03,378] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:35:03,530] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:35:48,088] script                    | [LOG] [LayerLibrary] removeItem called: {"itemId":"layer-node-0d6e4963-3bb2-47a3-b9e0-2c43e47e69f4","currentItems":2}
-[13:35:48,089] script                    | [LOG] [LayerLibrary] removeItem: Item removed. New count: 1
-[13:35:48,089] script                    | [LOG] [LayerLibrary] removeItem: Saved to localStorage
-[13:38:11,882] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:38:11,931] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:38:13,110] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:40:23,687] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:40:38,771] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:40:56,606] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:40:58,646] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:41:32,268] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:31,507] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:31,649] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:31,666] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:31,668] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:31,648] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:33,111] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:41,675] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:42:50,591] script                    | [LOG] [LoginPage] 🐞 Debug Login Triggered
-[13:42:50,591] script                    | [LOG] [LoginPage] 🧹 Clearing existing session...
-[13:42:50,652] LogicGraphDebugService.ts:50:21 | [ERROR] [AuthContext] Logout error: {"name":"AppwriteException","code":401,"type":"general_unauthorized_scope","response":{"message":"User (role: guests) missing scope (account)","code":401,"type":"general_unauthorized_scope","version":"1.7.4"}}
-[13:42:50,653] script                    | [LOG] [LoginPage] 🚩 Setting Force Reset Flag...
-[13:42:50,654] script                    | [LOG] [LoginPage] Logging in as Template Admin...
-[13:42:50,858] LogicGraphDebugService.ts:54:20 | [WARN] Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.
-[13:42:50,918] script                    | [LOG] [LoginPage] 🧹 Resetting Database Config...
-[13:42:50,920] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:window_designs
-[13:42:50,922] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:ui_editor_layout
-[13:42:50,923] script                    | [LOG] [LoginPage] 🧹 Resetting AssetManager and ProjectManager...
-[13:42:50,924] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:42:50,925] script                    | [LOG] [ProjectManager] 🔄 State Reset Complete.
-[13:42:50,926] script                    | [LOG] [LoginPage] 🐞 Debug Login Complete
-[13:42:51,049] script                    | [LOG] [MainApplication] 🐞 DEBUG: Force Reset Flag Detected!
-[13:42:51,056] script                    | [LOG] [MainApplication] 🐞 DEBUG: Skip Template Check - Test User Mode
-[13:42:51,059] script                    | [LOG] [LoginPage] 🐞 Setting post-reset flag for UI refresh
-[13:42:51,061] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:42:51,062] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:42:51,063] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:42:51,251] script                    | [LOG] [MainApplication] 🐞 DEBUG: Opening Asset Loader after reset delay
-[13:43:27,533] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:27,842] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:27,842] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:27,857] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:27,857] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:27,857] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:27,909] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:29,111] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:43:32,007] script                    | [LOG] [AssetManager] Restored 0 assets from localStorage
-[13:43:32,017] script                    | [LOG] [AssetManager] Restored 0 assets from localStorage
-[13:43:32,228] script                    | [LOG] [AssetManager] Restored 0 assets from localStorage
-[13:43:32,285] script                    | [LOG] [AssetManager] Restored 0 assets from localStorage
-[13:43:32,346] script                    | [LOG] [AssetManager] Restored 0 assets from localStorage
-[13:43:32,390] script                    | [LOG] [AssetManager] Restored 0 assets from localStorage
-[13:43:58,205] script                    | [LOG] [AssetLoaderDialog] No active DB config. Opening Wizard...
-[13:43:58,210] script                    | [LOG] [DatabaseWizard] OPENING - Resetting to Step 1
-[13:44:13,303] script                    | [LOG] [DatabaseWizard] Type selected: appwrite
-[13:44:13,304] script                    | [LOG] [DatabaseWizard] Moving to step 2
-[13:44:19,086] script                    | [LOG] [DatabaseWizard] Applying preset: Dev Appwrite 1
-[13:44:47,157] script                    | [LOG] [AssetLoaderDialog] Wizard closed. Checking config for asset load: dev-test-asset
-[13:44:47,360] script                    | [LOG] [AssetLoaderDialog] Active config found: Dev Appwrite 1
-[13:44:59,673] script                    | [LOG] [DatabaseConfigService] Saved custom preset: {"id":"custom-preset-1765629899672","name":"Dev Appwrite 1AutoTest Project","config":{"type":"appwrite","credentials":{"endpoint":"http://srv1107128.hstgr.cloud/v1","projectId":"690af549003ce1ecac70","databaseId":"693495690036682201fb","apiKey":"standard_f4d96e67747df82c508d0df02ad1207261908bbba2fdb3cf51d3e5a2baca890623275f930ef3b19144066a38a35d2379bb29373a29fe6f16fb9f7e213fa0169ebec496d1c11aa63925186b9c90de0652481c1dc61f1f787a6613dedbf37b677a65be586b789cb98010e9c7eb6b96e6b158bdbc79a4237034175b8d6428cf9598"}}}
-[13:44:59,677] script                    | [LOG] [AssetInstantiationService] Creating instance of 'dev-test-asset' as 'dev-test-asset Project (13-44-59)'...
-[13:44:59,678] script                    | [LOG] [AssetManager] loadAsset: dev-test-asset
-[13:44:59,674] script                    | [LOG] [AssetLoaderDialog] Preset saved successfully.
-[13:44:59,675] script                    | [LOG] [AssetLoaderDialog] Auto-instantiating project: dev-test-asset Project (13-44-59)
-[13:44:59,765] script                    | [LOG] [AppwriteAdapter] Loaded 0 collection mappings
-[13:44:59,766] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'assets', using as-is
-[13:44:59,828] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] REST Error: {"message":"Collection with the requested ID could not be found.","code":404,"type":"collection_not_found","version":"1.7.4"}
-[13:44:59,829] script                    | [LOG] [AssetManager] Asset 'dev-test-asset' not found in Private DB. Checking GameForge Templates...
-[13:44:59,889] script                    | [LOG] [AssetManager] 💡 Found template 'Dev Test Asset' in GameForge DB. Instantiating to Private DB...
-[13:44:59,890] script                    | [LOG] [AssetManager] Saving new instance to Private DB: Dev Test Asset
-[13:44:59,891] script                    | [LOG] [AssetManager] DEBUG: Calling saveAsAsset for instance...
-[13:44:59,892] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - collecting nodes/widgets...
-[13:44:59,894] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - nodes collected: 0
-[13:44:59,895] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - widgets collected: 0
-[13:44:59,896] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'assets', using as-is
-[13:44:59,966] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] REST Error: {"message":"Collection with the requested ID could not be found.","code":404,"type":"collection_not_found","version":"1.7.4"}
-[13:44:59,967] LogicGraphDebugService.ts:54:20 | [WARN] [AssetManager] Could not save to database (offline mode): {"code":404,"message":"Collection with the requested ID could not be found.","type":"collection_not_found","response":{"message":"Collection with the requested ID could not be found.","code":404,"type":"collection_not_found","version":"1.7.4"}}
-[13:44:59,967] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset returned.
-[13:44:59,968] script                    | [LOG] [AssetManager] ✅ Loaded asset from DB (description field): Dev Test Asset
-[13:44:59,970] script                    | [LOG] [MainApplication] Asset Loaded -> Switching to Database View
-[13:44:59,971] script                    | [LOG] [AssetManager] ✅ Asset loaded: {"assetId":"dev-test-asset","name":"Dev Test Asset","nodes":0,"widgets":0}
-[13:44:59,973] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring Schema integrity...
-[13:44:59,975] script                    | [LOG] [AssetInstantiationService] Active DB Config: {"hasConfig":true,"type":"appwrite","databaseId":"693495690036682201fb","hasApiKey":true}
-[13:44:59,977] script                    | [LOG] [AssetInstantiationService] Required collections: ["projects","assets","user_settings","tasks","profiles","kanban_items"]
-[13:45:00,038] script                    | [LOG] [AssetInstantiationService] listCollections result: {"success":true,"collectionCount":0}
-[13:45:00,040] script                    | [LOG] [AssetInstantiationService] Existing collections: []
-[13:45:00,041] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'projects'...
-[13:45:00,043] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='projects', id='projects'
-[13:45:00,110] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'projects' created successfully
-[13:45:00,111] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'projects' created!
-[13:45:00,111] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'projects'...
-[13:45:00,983] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'assets'...
-[13:45:00,984] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='assets', id='assets'
-[13:45:01,034] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'assets' created successfully
-[13:45:01,035] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'assets' created!
-[13:45:01,036] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'assets'...
-[13:45:01,398] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'user_settings'...
-[13:45:01,399] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='user_settings', id='user_settings'
-[13:45:01,449] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'user_settings' created successfully
-[13:45:01,450] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'user_settings' created!
-[13:45:01,451] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'user_settings'...
-[13:45:01,722] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'tasks'...
-[13:45:01,723] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='tasks', id='tasks'
-[13:45:01,779] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'tasks' created successfully
-[13:45:01,780] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'tasks' created!
-[13:45:01,781] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'tasks'...
-[13:45:02,097] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'profiles'...
-[13:45:02,098] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='profiles', id='profiles'
-[13:45:02,156] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'profiles' created successfully
-[13:45:02,157] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'profiles' created!
-[13:45:02,159] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'profiles'...
-[13:45:02,485] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'kanban_items'...
-[13:45:02,486] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='kanban_items', id='kanban_items'
-[13:45:02,543] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'kanban_items' created successfully
-[13:45:02,544] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'kanban_items' created!
-[13:45:02,545] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'kanban_items'...
-[13:45:02,800] script                    | [LOG] [AssetInstantiationService] ⏳ Waiting for Schema Indexing and Availability...
-[13:45:12,837] script                    | [LOG] [AssetInstantiationService] ⏳ Finalizing schema sync...
-[13:45:14,840] script                    | [LOG] [AssetInstantiationService] 🔧 Schema check complete.
-[13:45:14,842] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'projects', using as-is
-[13:45:14,903] script                    | [LOG] [AssetInstantiationService] Project record created in DB: 693d5fdfdd214bede608
-[13:45:14,904] script                    | [LOG] [AssetInstantiationService] Seeding Test Data...
-[13:45:14,905] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'kanban_items', using as-is
-[13:45:14,959] script                    | [LOG] [AssetLoaderDialog] Instantiation successful. Loading project into app...
-[13:45:14,960] LogicGraphDebugService.ts:50:21 | [ERROR] Failed to save preset or instantiate: {}
-[13:49:19,602] script                    | [LOG] [AUTO-QA] [BUG-LG-018] Box-Select: {"boxBounds":{"minX":406,"maxX":409,"minY":329.8125,"maxY":350.8125},"selectedNodes":[],"selectedGroups":[],"excludedNodesInGroups":0}
-[13:49:19,603] script                    | [LOG] [AUTO-QA] [BUG-LG-018] Box-Select: {"boxBounds":"calculated","selectedNodes":[],"selectedGroups":[],"excludedNodesInGroups":0}
-[13:49:20,251] script                    | [LOG] [AUTO-QA] [BUG-LG-018] Box-Select: {"boxBounds":{"minX":128,"maxX":597,"minY":168.8125,"maxY":562.8125},"selectedNodes":["c392e78f-0d3d-4f68-b67f-0744e52c5810","9263cdc9-ab0d-4ea4-96be-ef97e4d6cd4e","7b454d46-ceff-4e47-a428-8037f0e64e02"],"selectedGroups":[],"excludedNodesInGroups":0}
-[13:49:20,252] script                    | [LOG] [AUTO-QA] [BUG-LG-018] Box-Select: {"boxBounds":"calculated","selectedNodes":["c392e78f-0d3d-4f68-b67f-0744e52c5810","9263cdc9-ab0d-4ea4-96be-ef97e4d6cd4e","7b454d46-ceff-4e47-a428-8037f0e64e02"],"selectedGroups":[],"excludedNodesInGroups":0}
-[13:49:25,414] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:49:36,971] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:49:40,294] script                    | [LOG] [AUTO-QA] [BUG-LG-018] Box-Select: {"boxBounds":{"minX":193,"maxX":398,"minY":123.8125,"maxY":190.8125},"selectedNodes":["8c4c3743-8c53-4dcf-b2b0-15eaab6063de","ffc0c6b7-8401-466f-a448-7d917480269d"],"selectedGroups":[],"excludedNodesInGroups":0}
-[13:49:40,296] script                    | [LOG] [AUTO-QA] [BUG-LG-018] Box-Select: {"boxBounds":"calculated","selectedNodes":["8c4c3743-8c53-4dcf-b2b0-15eaab6063de","ffc0c6b7-8401-466f-a448-7d917480269d"],"selectedGroups":[],"excludedNodesInGroups":0}
-[13:49:57,157] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:51:16,379] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:51:16,413] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:51:16,641] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:51:17,629] script                    | [LOG] [AssetManager] Restored 1 assets from localStorage
-[13:51:25,081] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:51:26,052] script                    | [LOG] [AssetManager] Restored 1 assets from localStorage
-[13:51:43,630] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:52:10,116] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:52:11,053] script                    | [LOG] [AssetManager] Restored 1 assets from localStorage
-[13:52:42,668] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[13:52:43,707] script                    | [LOG] [AssetManager] Restored 1 assets from localStorage
-[13:52:59,470] script                    | [LOG] 📋 Loaded templates: [{"id":"690e1a3158dd37fea58c","name":"test 2","isActive":true}]
-[13:52:59,498] script                    | [LOG] 📋 Loaded templates: [{"id":"690e1a3158dd37fea58c","name":"test 2","isActive":true}]
-[13:53:15,929] LogicGraphDebugService.ts:54:20 | [WARN] Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.
-[13:53:23,078] script                    | [LOG] [LoginPage] 🐞 Debug Login Triggered
-[13:53:23,079] script                    | [LOG] [LoginPage] 🧹 Clearing existing session...
-[13:53:23,141] LogicGraphDebugService.ts:50:21 | [ERROR] [AuthContext] Logout error: {"name":"AppwriteException","code":401,"type":"general_unauthorized_scope","response":{"message":"User (role: guests) missing scope (account)","code":401,"type":"general_unauthorized_scope","version":"1.7.4"}}
-[13:53:23,141] script                    | [LOG] [LoginPage] 🚩 Setting Force Reset Flag...
-[13:53:23,142] script                    | [LOG] [LoginPage] Logging in as Template Admin...
-[13:53:23,344] LogicGraphDebugService.ts:54:20 | [WARN] Appwrite is using localStorage for session management. Increase your security by adding a custom domain as your API endpoint.
-[13:53:23,396] script                    | [LOG] [LoginPage] 🧹 Resetting Database Config...
-[13:53:23,397] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:window_designs
-[13:53:23,398] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:custom-db-presets
-[13:53:23,398] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:database-configs
-[13:53:23,399] script                    | [LOG] [LoginPage] 🗑️ Clearing localStorage: gameforge:user-6932df836cee817feb73:ui_editor_layout
-[13:53:23,400] script                    | [LOG] [LoginPage] 🧹 Resetting AssetManager and ProjectManager...
-[13:53:23,401] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:53:23,402] script                    | [LOG] [ProjectManager] 🔄 State Reset Complete.
-[13:53:23,403] script                    | [LOG] [LoginPage] 🐞 Debug Login Complete
-[13:53:23,428] script                    | [LOG] [MainApplication] 🐞 DEBUG: Force Reset Flag Detected!
-[13:53:23,433] script                    | [LOG] [MainApplication] 🐞 DEBUG: Skip Template Check - Test User Mode
-[13:53:23,507] script                    | [LOG] [LoginPage] 🐞 Setting post-reset flag for UI refresh
-[13:53:23,509] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:53:23,510] script                    | [LOG] [AssetLoaderDialog] 🔄 Asset Reset Event Received - Clearing UI State
-[13:53:23,511] script                    | [LOG] [AssetManager] 🔄 State Reset Complete (loaded: 0 )
-[13:53:23,637] script                    | [LOG] [MainApplication] 🐞 DEBUG: Opening Asset Loader after reset delay
-[13:53:37,233] script                    | [LOG] [AssetLoaderDialog] No active DB config. Opening Wizard...
-[13:53:37,237] script                    | [LOG] [DatabaseWizard] OPENING - Resetting to Step 1
-[13:53:43,040] script                    | [LOG] [DatabaseWizard] Type selected: appwrite
-[13:53:43,041] script                    | [LOG] [DatabaseWizard] Moving to step 2
-[13:53:50,927] script                    | [LOG] [DatabaseWizard] Applying preset: Dev Appwrite 1
-[13:54:21,625] script                    | [LOG] [AssetLoaderDialog] Wizard closed. Checking config for asset load: dev-test-asset
-[13:54:21,827] script                    | [LOG] [AssetLoaderDialog] Active config found: Dev Appwrite 1
-[13:54:34,625] script                    | [LOG] [DatabaseConfigService] Saved custom preset: {"id":"custom-preset-1765630474625","name":"Dev Appwrite 1Final Verify","config":{"type":"appwrite","credentials":{"endpoint":"http://srv1107128.hstgr.cloud/v1","projectId":"690af549003ce1ecac70","databaseId":"693495690036682201fb","apiKey":"standard_f4d96e67747df82c508d0df02ad1207261908bbba2fdb3cf51d3e5a2baca890623275f930ef3b19144066a38a35d2379bb29373a29fe6f16fb9f7e213fa0169ebec496d1c11aa63925186b9c90de0652481c1dc61f1f787a6613dedbf37b677a65be586b789cb98010e9c7eb6b96e6b158bdbc79a4237034175b8d6428cf9598"}}}
-[13:54:34,626] script                    | [LOG] [AssetLoaderDialog] Preset saved successfully.
-[13:54:34,627] script                    | [LOG] [AssetLoaderDialog] Auto-instantiating project: dev-test-asset Project (13-54-34)
-[13:54:34,628] script                    | [LOG] [AssetInstantiationService] Creating instance of 'dev-test-asset' as 'dev-test-asset Project (13-54-34)'...
-[13:54:34,629] script                    | [LOG] [AssetManager] loadAsset: dev-test-asset
-[13:54:34,726] script                    | [LOG] [AppwriteAdapter] Loaded 0 collection mappings
-[13:54:34,727] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'assets', using as-is
-[13:54:34,782] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] REST Error: {"message":"Collection with the requested ID could not be found.","code":404,"type":"collection_not_found","version":"1.7.4"}
-[13:54:34,783] script                    | [LOG] [AssetManager] Asset 'dev-test-asset' not found in Private DB. Checking GameForge Templates...
-[13:54:34,847] script                    | [LOG] [AssetManager] 💡 Found template 'Dev Test Asset' in GameForge DB. Instantiating to Private DB...
-[13:54:34,848] script                    | [LOG] [AssetManager] Saving new instance to Private DB: Dev Test Asset
-[13:54:34,849] script                    | [LOG] [AssetManager] DEBUG: Calling saveAsAsset for instance...
-[13:54:34,850] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - collecting nodes/widgets...
-[13:54:34,852] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - nodes collected: 0
-[13:54:34,854] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset - widgets collected: 0
-[13:54:34,856] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'assets', using as-is
-[13:54:34,912] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] REST Error: {"message":"Collection with the requested ID could not be found.","code":404,"type":"collection_not_found","version":"1.7.4"}
-[13:54:34,913] LogicGraphDebugService.ts:54:20 | [WARN] [AssetManager] Could not save to database (offline mode): {"code":404,"message":"Collection with the requested ID could not be found.","type":"collection_not_found","response":{"message":"Collection with the requested ID could not be found.","code":404,"type":"collection_not_found","version":"1.7.4"}}
-[13:54:34,914] script                    | [LOG] [AssetManager] DEBUG: saveAsAsset returned.
-[13:54:34,915] script                    | [LOG] [AssetManager] ✅ Loaded asset from DB (description field): Dev Test Asset
-[13:54:34,916] script                    | [LOG] [MainApplication] Asset Loaded -> Switching to Database View
-[13:54:34,917] script                    | [LOG] [AssetManager] ✅ Asset loaded: {"assetId":"dev-test-asset","name":"Dev Test Asset","nodes":0,"widgets":0}
-[13:54:34,919] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring Schema integrity...
-[13:54:34,920] script                    | [LOG] [AssetInstantiationService] Active DB Config: {"hasConfig":true,"type":"appwrite","databaseId":"693495690036682201fb","hasApiKey":true}
-[13:54:34,921] script                    | [LOG] [AssetInstantiationService] Required collections: ["projects","assets","user_settings","project_layouts","tasks","profiles","kanban_items"]
-[13:54:34,984] script                    | [LOG] [AssetInstantiationService] listCollections result: {"success":true,"collectionCount":0}
-[13:54:34,985] script                    | [LOG] [AssetInstantiationService] Existing collections: []
-[13:54:34,986] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'projects'...
-[13:54:34,987] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='projects', id='projects'
-[13:54:35,062] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'projects' created successfully
-[13:54:35,063] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'projects' created!
-[13:54:35,063] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'projects'...
-[13:54:35,908] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'assets'...
-[13:54:35,909] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='assets', id='assets'
-[13:54:35,962] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'assets' created successfully
-[13:54:35,962] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'assets' created!
-[13:54:35,963] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'assets'...
-[13:54:36,308] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'user_settings'...
-[13:54:36,309] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='user_settings', id='user_settings'
-[13:54:36,360] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'user_settings' created successfully
-[13:54:36,360] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'user_settings' created!
-[13:54:36,361] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'user_settings'...
-[13:54:36,611] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'project_layouts'...
-[13:54:36,612] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='project_layouts', id='project_layouts'
-[13:54:36,671] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'project_layouts' created successfully
-[13:54:36,672] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'project_layouts' created!
-[13:54:36,673] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'project_layouts'...
-[13:54:36,904] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'tasks'...
-[13:54:36,905] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='tasks', id='tasks'
-[13:54:36,955] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'tasks' created successfully
-[13:54:36,956] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'tasks' created!
-[13:54:36,957] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'tasks'...
-[13:54:37,286] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'profiles'...
-[13:54:37,288] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='profiles', id='profiles'
-[13:54:37,336] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'profiles' created successfully
-[13:54:37,337] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'profiles' created!
-[13:54:37,338] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'profiles'...
-[13:54:37,642] script                    | [LOG] [AssetInstantiationService] 📦 Creating collection: 'kanban_items'...
-[13:54:37,642] script                    | [LOG] [DatabaseSchemaService] Creating collection: name='kanban_items', id='kanban_items'
-[13:54:37,695] script                    | [LOG] [DatabaseSchemaService] ✅ Collection 'kanban_items' created successfully
-[13:54:37,696] script                    | [LOG] [AssetInstantiationService] ✅ Collection 'kanban_items' created!
-[13:54:37,697] script                    | [LOG] [AssetInstantiationService] 🔧 Ensuring fields for 'kanban_items'...
-[13:54:37,941] script                    | [LOG] [AssetInstantiationService] ⏳ Waiting for Schema Indexing and Availability...
-[13:54:47,974] script                    | [LOG] [AssetInstantiationService] ⏳ Finalizing schema sync...
-[13:54:49,984] script                    | [LOG] [AssetInstantiationService] 🔧 Schema check complete.
-[13:54:49,985] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'projects', using as-is
-[13:54:50,047] script                    | [LOG] [AssetInstantiationService] Project record created in DB: 693d621f14c92ccecd1f
-[13:54:50,048] script                    | [LOG] [AssetInstantiationService] Seeding Test Data...
-[13:54:50,049] LogicGraphDebugService.ts:54:20 | [WARN] [AppwriteAdapter] No mapping for collection 'kanban_items', using as-is
-[13:54:50,111] script                    | [LOG] [AssetLoaderDialog] Instantiation successful. Loading project into app...
-[13:54:50,113] LogicGraphDebugService.ts:50:21 | [ERROR] Failed to save preset or instantiate: {}
-[14:18:48,977] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
-[14:18:59,597] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
+--- LOG CLEARED AT 2025-12-20T19:24:31.378Z (Page Reload) ---
+[20:24:31,243] script                    | [DEBUG] ✅ Logger Client verbunden und bereit
+[20:24:34,409] script                    | [ERROR] Resource Load Error: http://localhost:3000/index.tsx?t=1766258665071
+[20:24:40,964] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'IfElseNode' bereits registriert - wird überschrieben
+[20:24:40,966] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'AddNode' bereits registriert - wird überschrieben
+[20:24:40,985] script                    | [LOG] [Nodes] All core nodes imported for registration.
+[20:24:41,838] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'IfElseNode' bereits registriert - wird überschrieben
+[20:24:41,841] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'AddNode' bereits registriert - wird überschrieben
+[20:24:41,880] script                    | [LOG] [Nodes] All core nodes imported for registration.
+[20:24:42,164] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'IfElseNode' bereits registriert - wird überschrieben
+[20:24:42,166] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'AddNode' bereits registriert - wird überschrieben
+[20:24:42,184] script                    | [LOG] [Nodes] All core nodes imported for registration.
+[20:24:42,225] AssetManagerService.ts:642:17 | [LOG] [AssetManager] Restored 1 assets from localStorage
+[20:24:42,327] AssetManagerService.ts:642:17 | [LOG] [AssetManager] Restored 1 assets from localStorage
+[20:24:42,377] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,379] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,381] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,385] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:42,453] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,481] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,507] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,520] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,573] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,575] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,577] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,579] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:42,585] AssetManagerService.ts:642:17 | [LOG] [AssetManager] Restored 1 assets from localStorage
+[20:24:42,619] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,629] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,633] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,631] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,640] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,635] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,639] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:42,643] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,644] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,647] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:42,663] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'IfElseNode' bereits registriert - wird überschrieben
+[20:24:42,665] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'AddNode' bereits registriert - wird überschrieben
+[20:24:42,685] script                    | [LOG] [Nodes] All core nodes imported for registration.
+[20:24:42,686] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,689] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,688] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,690] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,692] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:42,736] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,743] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,744] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,746] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,748] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:42,783] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:42,865] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,867] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,869] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,872] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:42,903] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:42,905] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:42,907] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:42,909] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:43,018] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:43,020] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:43,021] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:43,024] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:43,098] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:43,099] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:43,101] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:43,103] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:43,185] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:43,187] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:43,189] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:43,191] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:43,561] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'IfElseNode' bereits registriert - wird überschrieben
+[20:24:43,563] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'AddNode' bereits registriert - wird überschrieben
+[20:24:43,585] script                    | [LOG] [Nodes] All core nodes imported for registration.
+[20:24:43,679] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'IfElseNode' bereits registriert - wird überschrieben
+[20:24:43,682] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'AddNode' bereits registriert - wird überschrieben
+[20:24:43,709] script                    | [LOG] [Nodes] All core nodes imported for registration.
+[20:24:43,757] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'IfElseNode' bereits registriert - wird überschrieben
+[20:24:43,761] NodeRegistry.ts:10:15     | [WARN] ⚠️ Node 'AddNode' bereits registriert - wird überschrieben
+[20:24:43,786] script                    | [LOG] [Nodes] All core nodes imported for registration.
+[20:24:43,994] AssetManagerService.ts:642:17 | [LOG] [AssetManager] Restored 1 assets from localStorage
+[20:24:44,110] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:44,125] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:44,134] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:44,135] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:44,138] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:44,140] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:44,280] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:44,282] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:44,284] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:44,286] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:44,374] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:44,377] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:44,379] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:44,381] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:44,464] AssetManagerService.ts:642:17 | [LOG] [AssetManager] Restored 1 assets from localStorage
+[20:24:44,573] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:44,592] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:44,596] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:44,598] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:44,603] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:44,698] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:44,740] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:44,742] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:44,745] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:44,747] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:44,823] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:44,826] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:44,828] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:44,830] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:46,202] AssetManagerService.ts:642:17 | [LOG] [AssetManager] Restored 1 assets from localStorage
+[20:24:46,764] AssetManagerService.ts:642:17 | [LOG] [AssetManager] Restored 1 assets from localStorage
+[20:24:46,973] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:47,005] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:47,064] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:47,075] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:47,078] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:47,081] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:47,173] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:47,177] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:47,186] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:47,190] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:47,269] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:47,272] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:47,271] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:47,275] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:47,278] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:47,309] script                    | [ERROR] XHR Error: 404 Not Found - GET http://srv1107128.hstgr.cloud/v1/databases/gameforge-db/collections/user_settings/documents?queries%5B0%5D=equal%28%22userId%22%2C+%5B%22690b533b66c77441fb34%22%5D%29
+[20:24:47,329] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:47,334] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:47,351] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:47,376] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:47,398] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:47,400] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:47,403] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:47,407] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:47,518] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Info Popup" (UUID: info-popup)
+[20:24:47,519] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Modal Window" (UUID: modal-window)
+[20:24:47,522] LogicGraphDebugService.ts:54:20 | [WARN] [LibraryPanel] Widget name not mapped: "Context Popup" (UUID: context-popup)
+[20:24:47,524] script                    | [LOG] [LibraryPanel] ✅ superadmin - Showing all 14 items (no restrictions)
+[20:24:58,595] script                    | [LOG] [MainApp] 🟢 STARTING Live Preview...
+[20:24:58,608] LogicGraphDebugService.ts:54:20 | [WARN] [GraphInterpreter] Event "OnStart" triggered but no primary entity found in payload to create a context.
+[20:24:58,616] LogicGraphDebugService.ts:54:20 | [WARN] [GraphInterpreter] Event "OnStart" triggered but no primary entity found in payload to create a context.
+[20:25:14,732] script                    | [ERROR] Network Error: 500 Internal Server Error - http://localhost:3002/api/users?limit=100&offset=0
+[20:25:14,737] script                    | [ERROR] Network Error: 500 Internal Server Error - http://localhost:3002/api/users?limit=100&offset=0
+[20:25:14,774] LogicGraphDebugService.ts:50:21 | [ERROR] Error fetching users: {}
+[20:25:14,793] LogicGraphDebugService.ts:50:21 | [ERROR] Error fetching users: {}
+[20:25:14,908] script                    | [LOG] 📋 Loaded templates: []
+[20:25:14,965] script                    | [LOG] 📋 Loaded templates: []

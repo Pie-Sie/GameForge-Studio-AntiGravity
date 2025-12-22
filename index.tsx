@@ -71,6 +71,7 @@ import ViewportControls from './src/core/ui/ViewportControls';
 import WindowDefinitionService, { WindowDesignSummary } from './src/core/services/WindowDefinitionService';
 import WindowDesignManager from './src/core/ui/WindowDesignManager';
 import DatabaseEditor from './src/core/ui/editors/DatabaseEditor';
+import DropTableEditor from './src/core/ui/editors/DropTableEditor';
 import LayersPanel from './src/core/ui/LayersPanel';
 import ToastNotification, { Toast, ToastType } from './src/core/ui/ToastNotification';
 import HelpManual from './src/core/ui/HelpManual';
@@ -87,6 +88,8 @@ import { AssetLoaderDialog } from './src/core/ui/dialogs/AssetLoaderDialog';
 import { AssetManagerService } from './src/core/services/AssetManagerService';
 
 import './src/core/ui/widgets/EmptyFunction'; // Self-registers in WidgetRegistry
+import './src/core/graph/nodes'; // Self-registers all Nodes
+import './src/core/ui/widgets/custom/SnakeBoardWidget'; // Self-registers SnakeBoard
 
 // DEBUG-PFLICHT-BLOCK
 declare global {
@@ -99,7 +102,7 @@ declare global {
 const DEBUG_APP = () => window.__DEBUG_APP__ ?? false;
 const DEBUG_TABS = () => window.__DEBUG_MAIN_VIEW_TABS__ ?? false;
 
-type MainView = 'scene' | 'ui-editor' | 'logic-graph' | 'layers' | 'windows' | 'database';
+type MainView = 'scene' | 'ui-editor' | 'logic-graph' | 'layers' | 'windows' | 'database' | 'drop-tables';
 
 // FIX: Defined a single 'styles' object for use by components within this file (MainViewTabs, Toast) to resolve reference errors.
 const styles: { [key: string]: React.CSSProperties } = {
@@ -229,7 +232,7 @@ const styles: { [key: string]: React.CSSProperties } = {
 
 const MainViewTabs: React.FC<{ activeTab: MainView, onTabChange: (tabId: MainView) => void }> = ({ activeTab, onTabChange }) => {
     const { user } = useAuth();
-    const [visibleEditors, setVisibleEditors] = useState<MainView[]>(['scene', 'ui-editor', 'logic-graph', 'layers', 'windows', 'database']);
+    const [visibleEditors, setVisibleEditors] = useState<MainView[]>(['scene', 'ui-editor', 'logic-graph', 'layers', 'windows', 'database', 'drop-tables']);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -267,13 +270,13 @@ const MainViewTabs: React.FC<{ activeTab: MainView, onTabChange: (tabId: MainVie
                     if (DEBUG_TABS()) console.log('[MainViewTabs] 📊 Loaded visible editors for role', roleName, ':', roleConfig.visibleEditors);
                 } else {
                     // Default: all editors if no config found
-                    setVisibleEditors(['scene', 'ui-editor', 'logic-graph', 'layers', 'windows', 'database']);
+                    setVisibleEditors(['scene', 'ui-editor', 'logic-graph', 'layers', 'windows', 'database', 'drop-tables']);
                     if (DEBUG_TABS()) console.log('[MainViewTabs] ⚠️ No config found for role', roleName, ', using default');
                 }
             } catch (err) {
                 console.error('[MainViewTabs] Failed to load editor visibility:', err);
                 // Fallback to all editors on error
-                setVisibleEditors(['scene', 'ui-editor', 'logic-graph', 'layers', 'windows', 'database']);
+                setVisibleEditors(['scene', 'ui-editor', 'logic-graph', 'layers', 'windows', 'database', 'drop-tables']);
             } finally {
                 setIsLoading(false);
             }
@@ -296,6 +299,7 @@ const MainViewTabs: React.FC<{ activeTab: MainView, onTabChange: (tabId: MainVie
         { id: 'layers', label: 'Layers' },
         { id: 'windows', label: 'UI-Element' },
         { id: 'database', label: 'Database' },
+        { id: 'drop-tables', label: '🎲 Drop Tables' },
     ];
 
     const tabs = allTabs.filter(tab => visibleEditors.includes(tab.id));
@@ -440,10 +444,11 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
 
             // Give AssetManager some time to process the reset
             setTimeout(() => {
-                console.log('[MainApplication] 🐞 DEBUG: Opening Asset Loader after reset delay');
-                if (isTemplateAdmin) {
-                    setIsAssetLoaderDialogOpen(true);
-                }
+                console.log('[MainApplication] 🐞 DEBUG: Reset processed. Ready for interaction.');
+                // User Feedback: Auto-opening AssetLoader was confusing. 
+                // if (isTemplateAdmin) {
+                //     setIsAssetLoaderDialogOpen(true);
+                // }
             }, 200);
             return;
         }
@@ -479,8 +484,78 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
             console.log('[MainApplication] Asset Loaded -> Switching to Database View');
             setMainView('database');
         };
+
+        const handleProjectLoaded = (data: any) => {
+            console.log('[MainApplication] 📢 Project Loaded Event Received:', data);
+            setCurrentProjectId(data.projectId);
+            setProjectName(data.projectName || 'Unnamed Project');
+            setIsProjectLive(!!data.isLive);
+
+            if (data.uiState) setUiEditorLayout(data.uiState);
+            if (data.windowDesigns) setWindowDesigns(data.windowDesigns);
+            if (data.activeLayoutKey) setActiveLayoutKey(data.activeLayoutKey);
+
+            setIsProjectLoaded(true);
+            setSaveStatus('idle');
+
+            // BUGFIX: Publish ui:ready event only after UI is fully rendered
+            // This allows AssetLoaderDialog to know when it's safe to close the progress modal
+            // Wait for the toolbar to show the project name before firing ui:ready
+            const checkUIReady = () => {
+                // Check if project name is visible in the toolbar (id="toolbar-project-name-display")
+                const toolbarProjectName = document.getElementById('toolbar-project-name-display');
+                const hasProjectName = toolbarProjectName && toolbarProjectName.textContent?.trim() === data.projectName?.trim();
+
+                // Also check for main UI container
+                const mainUILoaded = document.querySelector('[data-project-loaded="true"], .ui-editor-canvas, .canvas-container');
+
+                console.log('[MainApplication] UI Ready Check:', {
+                    hasProjectName,
+                    mainUILoaded: !!mainUILoaded,
+                    expectedName: data.projectName,
+                    toolbarText: toolbarProjectName?.textContent?.trim()
+                });
+
+                if (hasProjectName && data.projectId) {
+                    console.log('[MainApplication] 📢 Publishing ui:ready event - UI confirmed ready (project name visible in toolbar)');
+                    EventBus.getInstance().publish('ui:ready', { projectId: data.projectId });
+                    return true;
+                }
+                return false;
+            };
+
+            // First check after 3 seconds, then poll every second up to 30 seconds
+            let attempts = 0;
+            const maxAttempts = 30;
+
+            setTimeout(() => {
+                const pollInterval = setInterval(() => {
+                    attempts++;
+                    console.log(`[MainApplication] UI Ready Poll attempt ${attempts}/${maxAttempts}`);
+
+                    if (checkUIReady() || attempts >= maxAttempts) {
+                        clearInterval(pollInterval);
+
+                        // If we hit max attempts, fire anyway
+                        if (attempts >= maxAttempts) {
+                            console.log('[MainApplication] ⚠️ Max attempts reached, publishing ui:ready anyway');
+                            EventBus.getInstance().publish('ui:ready', { projectId: data.projectId });
+                        }
+                    }
+                }, 1000); // Check every second
+            }, 3000); // Start checking after 3 seconds
+
+            // Switch to appropriate view? Maybe keep current or go to UI Editor?
+            // setMainView('ui-editor'); 
+        };
+
         EventBus.getInstance().subscribe('asset:loaded', handleAssetLoaded);
-        return () => EventBus.getInstance().unsubscribe('asset:loaded', handleAssetLoaded);
+        EventBus.getInstance().subscribe('project:loaded', handleProjectLoaded);
+
+        return () => {
+            EventBus.getInstance().unsubscribe('asset:loaded', handleAssetLoaded);
+            EventBus.getInstance().unsubscribe('project:loaded', handleProjectLoaded);
+        };
     }, []);
 
     // View state - check debug flag for auto-open Logic Graph
@@ -643,10 +718,29 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
     // Logic Graph initialization
     const [graph] = useState(() => new Graph());
 
+    // Logic System & Interpreter Initialization
+    const [interpreter] = useState(() => new GraphInterpreter(graph));
+    const [logicSystem] = useState(() => {
+        const sys = new LogicSystem(graph, interpreter);
+        systemManager.registerSystem(sys, 50); // Register logic system
+        return sys;
+    });
+
+    // Game Loop Initialization
+    const [gameLoop] = useState(() => new GameLoop(systemManager));
+
     // Initialize ProjectManager
     useEffect(() => {
         const projectManager = ProjectManager.getInstance();
         projectManager.init(world, graph);
+
+        // BUGFIX: Listen for asset:reset event to re-init ProjectManager after Debug Login reset
+        const handleReset = () => {
+            console.log('[MainApp] 🔄 Re-initializing ProjectManager after reset...');
+            // ProjectManager.reset() created a new initReady promise, so we must call init() again
+            projectManager.init(world, graph);
+        };
+        EventBus.getInstance().subscribe('asset:reset', handleReset);
 
         // Initialize EventBus DevTools
         initEventBusDevTools();
@@ -703,6 +797,35 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
 
         return () => clearTimeout(autoSelectTimer);
     }, [world, graph]); // CRITICAL FIX: Removed currentProjectId from deps to prevent infinite loops
+
+    // Persist & Reload Last Project ID
+    useEffect(() => {
+        const lastId = localStorage.getItem('gameforge-last-project-id');
+        if (lastId && !currentProjectId && !isProjectLoaded) {
+            console.log('[MainApp] 🔄 Auto-Reloading last project:', lastId);
+            ProjectManager.getInstance().loadProject(lastId)
+                .then(data => {
+                    console.log('[MainApp] ✅ Auto-Reload success:', data);
+                    setCurrentProjectId(lastId);
+                    setProjectName(data.projectName);
+                    setIsProjectLive(!!data.isLive);
+                    if (data.uiState) setUiEditorLayout(data.uiState);
+                    if (data.windowDesigns) setWindowDesigns(data.windowDesigns);
+                    if (data.activeLayoutKey) setActiveLayoutKey(data.activeLayoutKey);
+                    setIsProjectLoaded(true);
+                })
+                .catch(err => {
+                    console.warn('[MainApp] ⚠️ Auto-Reload failed:', err);
+                    localStorage.removeItem('gameforge-last-project-id');
+                });
+        }
+    }, []); // Run once on mount
+
+    useEffect(() => {
+        if (currentProjectId) {
+            localStorage.setItem('gameforge-last-project-id', currentProjectId);
+        }
+    }, [currentProjectId]);
 
     // Load saved window definitions when project changes
     useEffect(() => {
@@ -1039,15 +1162,33 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
         }
     }, [currentSettings]);
 
+    const handleToggleLivePreview = useCallback(() => {
+        if (!isProjectLive) {
+            console.log('[MainApp] 🟢 STARTING Live Preview...');
+            gameLoop.start();
+            EventBus.getInstance().publish('game:start', { entity: 1 });
+            showToast('Game Started - Live Preview Active', 'success');
+        } else {
+            console.log('[MainApp] 🔴 STOPPING Live Preview...');
+            gameLoop.stop();
+            EventBus.getInstance().publish('game:stop', {});
+            showToast('Game Stopped', 'info');
+        }
+        setIsProjectLive(!isProjectLive);
+    }, [isProjectLive, gameLoop]);
+
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+        <div
+            style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}
+            data-project-loaded={isProjectLoaded ? 'true' : 'false'}
+        >
             <Toolbar
                 onTabChange={setMainView}
                 onOpenAssetLoader={() => setIsAssetLoaderDialogOpen(true)}
                 onLogout={onLogout}
                 onSave={handleSave}
                 onLoad={handleLoad}
-                onPreview={() => console.log('Preview clicked')}
+                onPreview={handleToggleLivePreview}
                 onExportHTML={() => console.log('Export clicked')}
                 onUndo={() => {
                     const cmd = CommandManager.getInstance();
@@ -1270,7 +1411,10 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
                                 <LeftSidebar activeMainView={mainView} projectId={currentProjectId} />
                             )}
                             {mainView === 'database' && (
-                                <DatabaseEditor />
+                                <DatabaseEditor onClose={() => setMainView('scene')} />
+                            )}
+                            {mainView === 'drop-tables' && (
+                                <DropTableEditor onClose={() => setMainView('scene')} />
                             )}
                         </div>
                     </div>
@@ -1302,6 +1446,17 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
                 userRole={isSuperAdmin ? 'superadmin' : (isTemplateAdmin ? 'template-admin' : 'end-user')}
                 enforceSelection={isTemplateAdmin && !isSuperAdmin}
                 onLogout={logout}
+                onProjectLoaded={(data) => {
+                    console.log('[MainApp] Project loaded from AssetLoaderDialog:', data);
+                    setCurrentProjectId(data.projectId);
+                    setProjectName(data.projectName);
+                    setIsProjectLive(data.isLive);
+                    setUiEditorLayout(data.uiState);
+                    setWindowDesigns(data.windowDesigns);
+                    setActiveLayoutKey(data.activeLayoutKey);
+                    setIsProjectLoaded(true);
+                    setSaveStatus('idle');
+                }}
             />
 
             {isHelpManualVisible && (
@@ -1314,6 +1469,7 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
                 <TemplateManager
                     isOpen={isTemplateManagerVisible}
                     onClose={() => setIsTemplateManagerVisible(false)}
+                    currentProjectId={currentProjectId || undefined}
                     onProjectSelected={(projectId, projectName) => {
                         setCurrentProjectId(projectId);
                         setProjectName(projectName);
@@ -1858,6 +2014,17 @@ const MainApplication: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
                 onClose={() => setIsAssetLoaderDialogOpen(false)}
                 userRole={isSuperAdmin ? 'superadmin' : (isTemplateAdmin ? 'template-admin' : 'end-user')}
                 onLogout={logout}
+                onProjectLoaded={(data) => {
+                    console.log('[MainApp] Project loaded from AssetLoaderDialog:', data);
+                    setCurrentProjectId(data.projectId);
+                    setProjectName(data.projectName);
+                    setIsProjectLive(data.isLive);
+                    setUiEditorLayout(data.uiState);
+                    setWindowDesigns(data.windowDesigns);
+                    setActiveLayoutKey(data.activeLayoutKey);
+                    setIsProjectLoaded(true);
+                    setSaveStatus('idle');
+                }}
             />
 
             {/* Window Design Manager */}

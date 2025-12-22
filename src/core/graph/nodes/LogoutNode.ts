@@ -24,10 +24,10 @@ export class LogoutNode extends NodeBase {
 
         // Execution input (flow control)
         this.addInput({ id: 'exec_in', name: 'Execute', dataType: 'flow' });
-        
+
         // Execution output (continues flow after logout)
         this.addOutput({ id: 'exec_out', name: 'Then', dataType: 'flow' });
-        
+
         // Success/Failure outputs
         this.addOutput({ id: 'success_out', name: 'Success', dataType: 'boolean' });
         this.addOutput({ id: 'error_out', name: 'Error', dataType: 'string' });
@@ -43,30 +43,39 @@ export class LogoutNode extends NodeBase {
     private subscribeToTriggers(): void {
         const eventBus = EventBus.getInstance();
         const eventName = `node:trigger:${this.nodeId}`;
-        
+
         eventBus.subscribe(eventName, async (payload: any) => {
             console.log(`[LogoutNode] Triggered by button: ${payload?.buttonId || 'unknown'}`);
-            await this.execute();
+            await this.performLogout();
         });
+    }
+
+    /**
+     * Standard Graph Execution
+     */
+    /**
+     * Standard Graph Execution
+     */
+    public async execute(inputs: Record<string, unknown>, context: any): Promise<any> {
+        await this.performLogout();
+        return { outputs: { 'exec_out': true } };
     }
 
     /**
      * Execute the logout action.
      * Publishes 'auth:logout' event for AuthContext to handle.
      */
-    public async execute(): Promise<void> {
+    public async performLogout(): Promise<void> {
         try {
             const eventBus = EventBus.getInstance();
-            
+
             // Publish logout event (AuthContext should subscribe to this)
-            eventBus.publishAsync('auth:logout');
-            
+            eventBus.publish('auth:logout');
+
             // Emit success
             console.log('[LogoutNode] Logout initiated successfully.');
-            // In real execution, outputs would be wired to next nodes
         } catch (error: any) {
             console.error('[LogoutNode] Logout failed:', error);
-            // Emit error output
         }
     }
 

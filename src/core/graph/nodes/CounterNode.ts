@@ -54,9 +54,9 @@ import { NodeManifest } from '../../types/SelfManifest';
 import { NodeRegistry } from '../../services/NodeRegistry';
 
 declare global {
-  interface Window {
-    __DEBUG_NODE_COUNTER__?: boolean;
-  }
+    interface Window {
+        __DEBUG_NODE_COUNTER__?: boolean;
+    }
 }
 const DEBUG = () => window.__DEBUG_NODE_COUNTER__ ?? false;
 
@@ -81,16 +81,16 @@ export class CounterNode extends NodeBase {
 
         // Execution input
         this.addInput({ id: 'exec_in', name: 'Execute', dataType: 'flow' });
-        
+
         // Action input
         this.addInput({ id: 'action_in', name: 'Action', dataType: 'string' });
-        
+
         // Execution output
         this.addOutput({ id: 'exec_out', name: 'Then', dataType: 'flow' });
-        
+
         // Value output
         this.addOutput({ id: 'value_out', name: 'Value', dataType: 'number' });
-        
+
         // Error output
         this.addOutput({ id: 'error_out', name: 'Error', dataType: 'string' });
 
@@ -103,22 +103,22 @@ export class CounterNode extends NodeBase {
      */
     private setupEventListeners(): void {
         const eventBus = EventBus.getInstance();
-        
+
         // Action: Increment
         eventBus.subscribe(`node:increment:${this.nodeId}`, () => {
-            this.execute({ action: 'increment' });
+            this.handleCounterAction({ action: 'increment' });
         });
-        
+
         // Action: Decrement
         eventBus.subscribe(`node:decrement:${this.nodeId}`, () => {
-            this.execute({ action: 'decrement' });
+            this.handleCounterAction({ action: 'decrement' });
         });
-        
+
         // Action: Reset
         eventBus.subscribe(`node:reset:${this.nodeId}`, () => {
-            this.execute({ action: 'reset' });
+            this.handleCounterAction({ action: 'reset' });
         });
-        
+
         // Request: Get current value
         eventBus.subscribe(`node:get-value:${this.nodeId}`, () => {
             this.publishCurrentValue();
@@ -126,11 +126,28 @@ export class CounterNode extends NodeBase {
     }
 
     /**
+     * Standard Graph Execution
+     */
+    public async execute(inputs: Record<string, unknown>, context: any): Promise<any> {
+        const action = inputs['action_in'] as string;
+        if (action === 'increment' || action === 'decrement' || action === 'reset') {
+            const result = this.handleCounterAction({ action });
+            return {
+                outputs: {
+                    'exec_out': true,
+                    'value_out': result.value
+                }
+            };
+        }
+        return { outputs: {} };
+    }
+
+    /**
      * Execute Counter Action
      * @param input - Action to perform
      * @returns Current count value
      */
-    execute(input: { action: 'increment' | 'decrement' | 'reset' }): { value: number } {
+    handleCounterAction(input: { action: 'increment' | 'decrement' | 'reset' }): { value: number } {
         try {
             switch (input.action) {
                 case 'increment':
@@ -145,7 +162,7 @@ export class CounterNode extends NodeBase {
                 default:
                     throw new Error(`Unknown action: ${input.action}`);
             }
-            
+
             this.publishCurrentValue();
             return { value: this.count };
         } catch (error) {

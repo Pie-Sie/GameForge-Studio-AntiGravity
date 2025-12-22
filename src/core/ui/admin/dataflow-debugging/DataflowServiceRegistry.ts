@@ -154,6 +154,13 @@ const SERVICE_DEFINITIONS: DebugServiceEntry[] = [
   { id: 'local-feature-adapter', name: 'LocalFeatureAdapter', filePath: 'src/core/services/adapters/local/LocalFeatureAdapter.ts', category: 'data', lineCount: 240, debugFlagName: '__DEBUG_LOCAL_FEATURE_ADAPTER__', triggerFlagName: '__TRIGGER_LOCAL_FEATURE_ADAPTER__', autoTriggerDelay: 0, autoTriggerEnabled: false, isEnabled: false, logPrefixes: ['[LocalFeatureAdapter]'] },
   { id: 'local-ticket-adapter', name: 'LocalTicketAdapter', filePath: 'src/core/services/adapters/local/LocalTicketAdapter.ts', category: 'data', lineCount: 290, debugFlagName: '__DEBUG_LOCAL_TICKET_ADAPTER__', triggerFlagName: '__TRIGGER_LOCAL_TICKET_ADAPTER__', autoTriggerDelay: 0, autoTriggerEnabled: false, isEnabled: false, logPrefixes: ['[LocalTicketAdapter]'] },
 
+  // === Instantiation ===
+  { id: 'asset-instantiation-service', name: 'AssetInstantiationService', filePath: 'src/core/services/AssetInstantiationService.ts', category: 'data', lineCount: 350, debugFlagName: '__DEBUG_ASSET_INSTANTIATION__', triggerFlagName: '__TRIGGER_ASSET_INSTANTIATION__', autoTriggerDelay: 0, autoTriggerEnabled: false, isEnabled: false, logPrefixes: ['[AssetInstantiationService]'] },
+  { id: 'database-schema-service', name: 'DatabaseSchemaService', filePath: 'src/core/services/DatabaseSchemaService.ts', category: 'data', lineCount: 300, debugFlagName: '__DEBUG_DATABASE_SCHEMA_SERVICE__', triggerFlagName: '__TRIGGER_DATABASE_SCHEMA_SERVICE__', autoTriggerDelay: 0, autoTriggerEnabled: false, isEnabled: false, logPrefixes: ['[DatabaseSchemaService]'] },
+
+  // === Drop System ===
+  { id: 'drop-manager', name: 'DropManager', filePath: 'src/core/drop/DropManager.ts', category: 'data', lineCount: 500, debugFlagName: '__DEBUG_DROP_MANAGER__', triggerFlagName: '__TRIGGER_DROP_MANAGER__', autoTriggerDelay: 0, autoTriggerEnabled: false, isEnabled: false, logPrefixes: ['[drop-manager]'] },
+
   // === Logic Services (Business Logic) ===
   { id: 'logic-chat', name: 'ChatService', filePath: 'src/core/services/ChatService.ts', category: 'logic', lineCount: 260, debugFlagName: '__DEBUG_CHAT_SERVICE__', triggerFlagName: '__TRIGGER_CHAT_SERVICE__', autoTriggerDelay: 0, autoTriggerEnabled: false, isEnabled: false, logPrefixes: ['[ChatService]'] },
 
